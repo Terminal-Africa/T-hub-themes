@@ -3,12 +3,15 @@
 if(!defined('ABSPATH')){exit;}
 function forma_design_fields(){
  return array(
- 'forma_ink'=>array('palette',__('Text and heading color','forma-studio'),'color','#362206'),
- 'forma_paper'=>array('palette',__('Main background','forma-studio'),'color','#f6f5f0'),
- 'forma_muted'=>array('palette',__('Secondary text','forma-studio'),'color','#3b312b'),
- 'forma_line'=>array('palette',__('Borders and dividers','forma-studio'),'color','#dad7d1'),
- 'forma_lime'=>array('palette',__('Accent color','forma-studio'),'color','#e3ccad'),
- 'forma_surface'=>array('palette',__('Section background','forma-studio'),'color','#ebe4df'),
+ 'forma_ink'=>array('palette',__('Text and heading color','forma-studio'),'color','#1e0f00'),
+ 'forma_paper'=>array('palette',__('Main background','forma-studio'),'color','#f4eee8'),
+ 'forma_muted'=>array('palette',__('Secondary text','forma-studio'),'color','#3a3931'),
+ 'forma_line'=>array('palette',__('Borders and dividers','forma-studio'),'color','#f4ccab'),
+ 'forma_lime'=>array('palette',__('Accent color','forma-studio'),'color','#fd6902'),
+ 'forma_surface'=>array('palette',__('Section background','forma-studio'),'color','#f4e2d4'),
+ 'forma_btn_bg'=>array('palette',__('Primary button background','forma-studio'),'color','#fd6902'),
+ 'forma_btn_text'=>array('palette',__('Primary button text','forma-studio'),'color','#1e0f00'),
+ 'forma_btn_outline'=>array('palette',__('Secondary (outline) button color','forma-studio'),'color','#1e0f00'),
  'forma_body_font'=>array('typography',__('Body font','forma-studio'),'select','dm',array('dm'=>'DM Sans','manrope'=>'Manrope','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_heading_font'=>array('typography',__('Heading font','forma-studio'),'select','manrope',array('manrope'=>'Manrope','dm'=>'DM Sans','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_body_size'=>array('typography',__('Base text size (px)','forma-studio'),'range',14,array(12,20,1)),
@@ -52,7 +55,7 @@ add_action('customize_register','forma_design_customize',40);
 function forma_design_value($key){$fields=forma_design_fields();$def=$fields[$key];$value=get_theme_mod($key,$def[3]);if($def[2]==='select'){return is_string($value)&&isset($def[4][$value])?$value:$def[3];}if($def[2]==='range'){return is_numeric($value)?max($def[4][0],min($def[4][1],(int)$value)):$def[3];}if($def[2]==='color'){return is_string($value)?(sanitize_hex_color($value)?:$def[3]):$def[3];}return $value;}
 function forma_design_css(){
  $fonts=array('dm'=>"'DM Sans',sans-serif",'manrope'=>"'Manrope',sans-serif",'system'=>"system-ui,-apple-system,'Segoe UI',sans-serif",'georgia'=>"Georgia,'Times New Roman',serif");
- $css=':root{';foreach(array('ink','paper','muted','line','lime','surface') as $name){$css.='--'.$name.':'.forma_design_value('forma_'.$name).';';}
+ $css=':root{';foreach(array('ink','paper','muted','line','lime','surface') as $name){$css.='--'.$name.':'.forma_design_value('forma_'.$name).';';}foreach(array('btn_bg'=>'btn-bg','btn_text'=>'btn-text','btn_outline'=>'btn-outline') as $key=>$var){$css.='--'.$var.':'.forma_design_value('forma_'.$key).';';}
  $css.='--forma-body-font:'.$fonts[forma_design_value('forma_body_font')].';--forma-heading-font:'.$fonts[forma_design_value('forma_heading_font')].';--forma-button-radius:'.forma_design_value('forma_button_radius').'px;--forma-logo-width:'.forma_design_value('forma_logo_width').'px;}';
  if(forma_design_value('forma_body_size')!==14){$scale=forma_design_value('forma_body_size')/14;$css.='body{font-size:'.forma_design_value('forma_body_size').'px}.intro,.forma-landing .intro,.forma-landing-about p:not(.eyebrow),.forma-landing-services p:not(.eyebrow),.forma-landing-method p:not(.eyebrow){font-size:'.round(14*$scale,2).'px}.entry-content{font-size:'.round(17*$scale,2).'px}';}
  if(forma_design_value('forma_heading_size')!==82){$size=forma_design_value('forma_heading_size');$css.='body .hero h1,body.home .hero h1,body .forma-landing-hero h1,body .thub-hero h1,body .entry-header h1{font-size:clamp(40px,6vw,'.$size.'px)}';}

@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (Lekki)
 
+- lekki 1.2.0: new default palette (text #1E0F00, background #F4EEE8, secondary text #3A3931, borders #F4CCAB, accent #FD6902, section background #F4E2D4). New Customizer colours for primary button background, primary button text and the secondary (outline) button, applied to every button on the site.
 - lekki 1.1.2: header fixes. Log in now lines up with Sign up. When no menu is assigned, the header shows Services, About, Contact and Track shipment instead of Forma's demo links, and an existing "Main menu" is assigned automatically.
 - lekki 1.1.1: Customizer panels renamed from "Forma: ..." to "Lekki: ...".
 - lekki 1.1.0: livelier home page. Hero with a live-tracking card and route graphic, scrolling ticker of selling points, stats beside the About text, service cards with large numbers and hover lift, dark How it works band with numbered steps, customer quote, Track a package band, FAQ accordion. Sites still showing the untouched 1.0 home page get the new one on the next admin visit (old version kept as a revision).
