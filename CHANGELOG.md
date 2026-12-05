@@ -1,0 +1,37 @@
+# Changelog
+
+## 2026-12-05 (Lekki)
+
+- bole 2.1.0: its own design, based on the layout of the Roofing Maintenance Company theme (GPL): white header with centred menu, photo hero with rating and split headline, About with image badges and checklist, dark vision and mission cards, service cards with icons, navy How it works band, testimonial grid with a featured quote, FAQ cards, navy page banners and a dark footer with a quote card. Navy, orange and grey palette, Plus Jakarta Sans and Inter. Hero and About images are placeholders each site replaces in the editor. Still built on Lekki (pages, T-Hub blocks, Customizer).
+- lekki 1.7.0: Plus Jakarta Sans and Inter font choices. Child themes can ship their own page layouts.
+- bole 2.0.0: rebuilt as a child theme of Lekki with the Terminal look: black header and footer, orange pill buttons, cream sections, Hind font, 16px cards. Gets all of Lekki's editable pages, T-Hub blocks and Customizer settings. Replaces the old block-theme Bole (ACF blocks); pages made by old Bole are switched over on activation. Needs Lekki installed. ACF Pro is no longer required by the theme.
+- lekki 1.6.0: new Customizer options: Hind font, header colours (light or dark), footer colours (light or dark), card and panel corner radius. Button radius goes up to 30px. Child themes can set their own starting values.
+- lekki 1.5.0: home page services are short cards with an icon, title, one line and "Learn more"; each card links to that service on the Services page. The Services block has a "Short cards" toggle. Icons follow the icon chosen per service in T-Hub Core.
+- lekki 1.4.0: the editor now looks like the site (theme styles, Customizer colours and fonts loaded in the editor). New T-Hub blocks with a live preview replace the shortcodes and raw HTML: Services, Contact details and form, Legal text, Tracking card (route codes, tracking number and delivery time editable in the sidebar) and Scrolling ticker (items editable in the sidebar). Each block's sidebar says where its content is edited. Existing pages are switched to the new blocks on the next admin visit; shortcodes keep working.
+- lekki 1.3.1: primary button text defaults to white.
+- lekki 1.3.0: designed inner pages. About, Services and Contact now use the full-width layout with editable blocks: page hero, story, stats, values, steps, quote, contact cards beside the form, track band, FAQ and CTA (also available as patterns). Services grid no longer squeezed into the narrow text column. Privacy and Terms get a page hero and a readable single column with section dividers. Editors see a small link under each shortcode pointing to where its text is edited. Untouched starter pages on existing sites switch over on the next admin visit (old content kept as a revision). Fixed the quote size on the home page.
+- lekki 1.2.3: base text size default 16px (was 14px); menu 15px, landing text at least 15px, footer 14px.
+- lekki 1.2.2: buttons are 48px tall (primary and outline match) with 15px text; header Sign up 42px with 14px text.
+- lekki 1.2.1: menu links set to #track, #book, #quote, #login or #signup now go to the app (they did nothing before). Shortcuts also work with thub-core 1.0.0.
+- lekki 1.2.0: new default palette (text #1E0F00, background #F4EEE8, secondary text #3A3931, borders #F4CCAB, accent #FD6902, section background #F4E2D4). New Customizer colours for primary button background, primary button text and the secondary (outline) button, applied to every button on the site. Button corner radius defaults to 8px.
+- lekki 1.1.2: header fixes. Log in now lines up with Sign up. When no menu is assigned, the header shows Services, About, Contact and Track shipment instead of Forma's demo links, and an existing "Main menu" is assigned automatically.
+- lekki 1.1.1: Customizer panels renamed from "Forma: ..." to "Lekki: ...".
+- lekki 1.1.0: livelier home page. Hero with a live-tracking card and route graphic, scrolling ticker of selling points, stats beside the About text, service cards with large numbers and hover lift, dark How it works band with numbered steps, customer quote, Track a package band, FAQ accordion. Sites still showing the untouched 1.0 home page get the new one on the next admin visit (old version kept as a revision).
+- lekki 1.0.3: new default palette (warm brown and sand): text #362206, background #F6F5F0, secondary text #3B312B, borders #DAD7D1, accent #E3CCAD, section background #EBE4DF. All of Forma's green tints replaced to match.
+- lekki 1.0.2: all text and Customizer labels now in English (were Italian unless WordPress loaded the translation). Shop settings only show when WooCommerce is active.
+- lekki 1.0.1: pages left over from Bole (Home, About, Services, Contact, Privacy, Terms) are switched to Lekki content, so the editor no longer warns about missing acf/ blocks. The old content is kept as a revision. Runs once on the next admin visit.
+- lekki 1.0.0: new classic theme based on Forma Studio 0.11.3. Keeps Forma's Customizer design controls and adds the T-Hub variables: announcement bar, Log in / Sign up, app link shortcuts, contact details and socials in the footer, services, WPForms contact page and legal pages. Creates the standard pages and menu on activation. Runs on WordPress 6.4 and PHP 7.4.
+- thub-core 1.1.0: adds `thub_link()` so any theme can resolve `#book`, `#quote`, `#track`, `#login`, `#signup` and site paths.
+
+## 2026-12-05 (later)
+
+- bole 1.1.3: button text in normal case.
+- bole 1.1.2: "Learn more" links in normal case.
+- bole 1.1.1: stats show in 2 columns on mobile.
+
+- bole 1.1.0: new look based on demo.terminal.africa. Hind font, Terminal orange and cream, black sticky header with site name, photo hero with split headline, rounded card grids for services, steps and FAQ, dark CTA panel, black footer. New optional photo fields on Hero and How it works. The header is no longer copied per site on activation, so header changes in future updates reach every site.
+
+## 2026-12-05
+
+- bole 1.0.0: first version of the base theme, rebuilt from the TAD Global Connects theme ("Terminal Partner Sites" 1.0.0). Header Log in / Sign up and all quote, book and track buttons now come from the per-site App URL. TAD-specific fallback text removed. Contact form reads a WPForms shortcode from Site Settings.
+- thub-core 1.0.0: new plugin. Holds the Site Settings page (now with App URL, contact form and legal tabs), the Services post type and the shared Privacy Policy and Terms of Use, with country and data protection law set per site.

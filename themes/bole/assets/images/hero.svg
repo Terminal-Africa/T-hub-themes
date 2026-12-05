@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1420"/><stop offset=".55" stop-color="#101F30"/><stop offset="1" stop-color="#16333F"/></linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+    <radialGradient id="glow" cx=".78" cy=".3" r=".45"><stop offset="0" stop-color="#EF5F23" stop-opacity=".35"/><stop offset="1" stop-color="#EF5F23" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g fill="none" stroke="#EF5F23" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 14" opacity=".9">
+    <path d="M180 700 C 520 240, 980 180, 1300 300"/>
+    <path d="M420 820 C 700 520, 1100 520, 1460 600"/>
+    <path d="M900 860 C 1000 600, 1180 420, 1500 180"/>
+  </g>
+  <g fill="#EF5F23"><circle cx="180" cy="700" r="7"/><circle cx="1300" cy="300" r="7"/><circle cx="1460" cy="600" r="7"/><circle cx="1500" cy="180" r="7"/></g>
+  <g fill="none" stroke="#EF5F23" stroke-opacity=".35"><circle cx="1300" cy="300" r="20"/><circle cx="1300" cy="300" r="36"/></g>
+  <g transform="translate(1040 600)" opacity=".9">
+    <rect x="0" y="120" width="150" height="72" rx="4" fill="#1D3D4A"/><rect x="156" y="120" width="150" height="72" rx="4" fill="#EF5F23" fill-opacity=".85"/><rect x="312" y="120" width="150" height="72" rx="4" fill="#16333F"/>
+    <rect x="78" y="42" width="150" height="72" rx="4" fill="#EF5F23" fill-opacity=".55"/><rect x="234" y="42" width="150" height="72" rx="4" fill="#1D3D4A"/>
+    <g stroke="#ffffff" stroke-opacity=".12" stroke-width="2"><path d="M20 130v52M40 130v52M60 130v52M80 130v52M100 130v52M120 130v52M176 130v52M196 130v52M216 130v52M236 130v52M256 130v52M276 130v52M332 130v52M352 130v52M372 130v52M392 130v52M412 130v52M432 130v52M98 52v52M118 52v52M138 52v52M158 52v52M178 52v52M198 52v52M254 52v52M274 52v52M294 52v52M314 52v52M334 52v52M354 52v52"/></g>
+  </g>
+</svg>
