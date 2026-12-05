@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 (Lekki)
+
+- lekki 1.0.0: new classic theme based on Forma Studio 0.11.3. Keeps Forma's Customizer design controls and adds the T-Hub variables: announcement bar, Log in / Sign up, app link shortcuts, contact details and socials in the footer, services, WPForms contact page and legal pages. Creates the standard pages and menu on activation. Runs on WordPress 6.4 and PHP 7.4.
+- thub-core 1.1.0: adds `thub_link()` so any theme can resolve `#book`, `#quote`, `#track`, `#login`, `#signup` and site paths.
+
 ## 2026-12-05 (later)
 
 - bole 1.1.3: button text in normal case.

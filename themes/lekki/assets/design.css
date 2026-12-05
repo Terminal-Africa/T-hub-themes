@@ -1,0 +1,27 @@
+/* Design controls; unchanged defaults preserve the approved layout. */
+body{font-family:var(--forma-body-font,'DM Sans',sans-serif)}
+body h1,body h2,body h3,body h4,body h5,body h6,body .logo,body .entry-header h1,body.single-product div.product .product_title,body .forma-landing-hero h1{font-family:var(--forma-heading-font,'Manrope',sans-serif)}
+body .forma-editorial-title,body .woocommerce-loop-product__title,body .wp-block-button__link,body .forma-landing .wp-block-button__link{font-family:var(--forma-body-font,'DM Sans',sans-serif)!important}
+body .hero h1 em,body .forma-landing-hero h1 em{font-family:Georgia,serif}
+body .about,body .forma-landing-about,body .entry-content pre{background:var(--surface,#e9ecdf)}
+body .forma-site-header{background:var(--paper);border-bottom-color:var(--line)}
+body .custom-logo-link img{max-width:var(--forma-logo-width,180px)}
+body .btn,body .wp-block-button__link,body .forma-landing .wp-block-button__link,body.woocommerce a.button,body.woocommerce button.button,body .wc-block-components-button:not(.is-link),body .comment-form .submit,body .search-submit{border-radius:var(--forma-button-radius,0)!important}
+body .forma-header-cta{white-space:nowrap}
+.forma-header-static .forma-site-header{position:relative;top:auto}
+.forma-site-footer .forma-footer-contact{font-size:12px;line-height:1.9;margin-top:18px;max-width:420px;color:var(--muted)}
+.forma-site-footer .forma-footer-contact p{white-space:pre-line}
+.forma-site-footer .forma-footer-contact a{text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-right:16px}
+.forma-footer-social{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:11px}
+.forma-footer-social a{border-bottom:1px solid var(--line);padding-bottom:5px}
+.forma-site-footer>.forma-widgets:empty{display:none}
+.forma-footer-centered .footerrow{flex-direction:column;align-items:center;text-align:center;gap:25px}
+.forma-footer-centered .forma-footer-contact{margin-left:auto;margin-right:auto}
+.forma-footer-centered .forma-footer-social,.forma-footer-centered .forma-footer-menu{justify-content:center}
+.forma-footer-centered .bottom{justify-content:center;text-align:center;flex-wrap:wrap}
+.forma-footer-centered .forma-widgets{text-align:left}
+body.woocommerce-cart .cart-collaterals .cart_totals,body.woocommerce-checkout #payment,body.woocommerce-order-received .woocommerce-order-overview{background:var(--surface,#e9ecdf)}
+:is(.woocommerce-cart,.woocommerce-checkout) .wc-block-components-sidebar,.woocommerce-checkout .wc-block-components-radio-control-accordion-content{background:var(--surface,#e9ecdf)}
+.single-product div.product div.images .woocommerce-product-gallery__image,.single-product div.product div.images .flex-control-thumbs li{background:var(--surface,#e9ecdf)}
+@media(min-width:801px){.forma-header-centered .nav{position:relative;display:flex;flex-wrap:wrap;justify-content:center;padding-top:20px;gap:0}.forma-header-centered .branding{width:100%;text-align:center;min-height:55px}.forma-header-centered .links{display:flex;justify-content:center}.forma-header-centered .tools{position:absolute;right:0;top:28px}.forma-header-centered .forma-menu>li>a{padding-top:18px;padding-bottom:18px}.forma-header-centered .forma-menu .submenu-toggle{top:13px}}
+@media(max-width:800px){.forma-site-footer .forma-footer-contact{max-width:100%}.forma-footer-social{gap:12px}.forma-footer-centered .forma-widgets{text-align:left}}

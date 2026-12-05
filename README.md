@@ -5,6 +5,7 @@ WordPress themes and the shared core plugin for T-Hub customer sites on the Term
 | Folder | What it is | Upload in |
 | --- | --- | --- |
 | `themes/bole/` | Bole, the base block theme (from the TAD Global Connects design) | Network Admin > Themes |
+| `themes/lekki/` | Lekki, a classic theme based on Forma Studio with T-Hub settings wired in | Network Admin > Themes |
 | `plugins/thub-core/` | T-Hub Core: Site Settings page, Services, shared legal text | Network Admin > Plugins |
 
 The theme controls how a site looks. T-Hub Core holds what a site has (contact details, app link, services, legal text), so that content stays put if a site ever changes theme.
@@ -15,7 +16,7 @@ The theme controls how a site looks. T-Hub Core holds what a site has (contact d
 bin/build.sh
 ```
 
-This writes `dist/bole-<version>.zip` and `dist/thub-core-<version>.zip`.
+This writes `dist/bole-<version>.zip`, `dist/lekki-<version>.zip` and `dist/thub-core-<version>.zip`.
 
 ## Install on the network (once)
 
