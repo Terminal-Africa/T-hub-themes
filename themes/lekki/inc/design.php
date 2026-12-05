@@ -10,7 +10,7 @@ function forma_design_fields(){
  'forma_lime'=>array('palette',__('Accent color','forma-studio'),'color','#fd6902'),
  'forma_surface'=>array('palette',__('Section background','forma-studio'),'color','#f4e2d4'),
  'forma_btn_bg'=>array('palette',__('Primary button background','forma-studio'),'color','#fd6902'),
- 'forma_btn_text'=>array('palette',__('Primary button text','forma-studio'),'color','#1e0f00'),
+ 'forma_btn_text'=>array('palette',__('Primary button text','forma-studio'),'color','#ffffff'),
  'forma_btn_outline'=>array('palette',__('Secondary (outline) button color','forma-studio'),'color','#1e0f00'),
  'forma_body_font'=>array('typography',__('Body font','forma-studio'),'select','dm',array('dm'=>'DM Sans','manrope'=>'Manrope','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_heading_font'=>array('typography',__('Heading font','forma-studio'),'select','manrope',array('manrope'=>'Manrope','dm'=>'DM Sans','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
