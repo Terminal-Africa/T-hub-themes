@@ -58,10 +58,8 @@ h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
 	border-radius: var(--bole-radius-pill);
 	border: 1.5px solid transparent;
 	font-family: var(--wp--preset--font-family--body-font);
-	font-size: 14px;
+	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
 	text-decoration: none;
 	line-height: 1;
 	cursor: pointer;
@@ -74,7 +72,7 @@ h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
 .bole-btn--outline-light { border-color: rgba(255,255,255,.6); color: #fff; background: transparent; }
 .bole-btn--outline-light:hover, .bole-btn--outline-light:focus-visible { background: #fff; color: var(--bole-dark); }
 .bole-btn--dark { background: var(--bole-dark); color: #fff; }
-.bole-btn--sm { min-height: 38px; padding: 8px 20px; font-size: 13px; }
+.bole-btn--sm { min-height: 38px; padding: 8px 20px; font-size: 14px; }
 .bole-btn:focus-visible { outline: 2px solid var(--bole-accent); outline-offset: 2px; }
 
 .bole-section { padding: var(--bole-section-y) var(--bole-gutter); background: #fff; }
@@ -151,7 +149,7 @@ h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
 	text-decoration: none;
 }
 .bole-header__link:hover { color: var(--bole-accent); }
-.bole-header__actions .bole-btn { min-height: 38px; padding: 8px 20px; font-size: 13px; letter-spacing: 0.02em; text-transform: none; }
+.bole-header__actions .bole-btn { min-height: 38px; padding: 8px 20px; font-size: 14px; }
 @media (max-width: 600px) {
 	.bole-header .wp-block-site-title { display: none; }
 	.bole-header__link { display: none; }
@@ -398,7 +396,7 @@ h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
 }
 .bole-contact-form input:focus, .bole-contact-form textarea:focus { outline: 2px solid var(--bole-accent); outline-offset: 1px; }
 .bole-contact-form__field { display: flex; flex-direction: column; }
-.bole-contact-form .wpforms-submit { background: var(--bole-accent) !important; color: #fff !important; border-radius: var(--bole-radius-pill) !important; text-transform: uppercase; font-weight: 600 !important; }
+.bole-contact-form .wpforms-submit { background: var(--bole-accent) !important; color: #fff !important; border-radius: var(--bole-radius-pill) !important; font-weight: 600 !important; }
 
 /* ---- Footer ----------------------------------------------------------------- */
 .bole-footer { background: var(--bole-dark); color: var(--bole-muted-dark); padding: clamp(56px, 7vw, 88px) var(--bole-gutter) 32px; }

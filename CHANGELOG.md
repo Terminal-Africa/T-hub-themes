@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (later)
 
+- bole 1.1.3: button text in normal case.
 - bole 1.1.2: "Learn more" links in normal case.
 - bole 1.1.1: stats show in 2 columns on mobile.
 
