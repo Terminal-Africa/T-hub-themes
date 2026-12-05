@@ -255,6 +255,22 @@ function thub_lekki_activate() {
 		$existing = get_page_by_path( $slug );
 		if ( $existing ) {
 			$ids[ $slug ] = $existing->ID;
+			// Pages made by the Bole theme are built from ACF blocks that only
+			// Bole registers. Swap them for Lekki content; WordPress keeps the
+			// old version as a revision, so switching back can restore it.
+			if ( false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
+				wp_update_post(
+					array(
+						'ID'           => $existing->ID,
+						'post_content' => $page[2],
+					)
+				);
+				if ( $page[1] ) {
+					update_post_meta( $existing->ID, '_wp_page_template', $page[1] );
+				} else {
+					delete_post_meta( $existing->ID, '_wp_page_template' );
+				}
+			}
 			continue;
 		}
 		$id = wp_insert_post(
@@ -295,3 +311,17 @@ function thub_lekki_activate() {
 	}
 }
 add_action( 'after_switch_theme', 'thub_lekki_activate' );
+
+/**
+ * Re-runs the page setup once per site after a theme update, so fixes to the
+ * default pages reach sites where Lekki is already active.
+ */
+function thub_lekki_maybe_setup() {
+	$version = '1.0.1';
+	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	thub_lekki_activate();
+	set_theme_mod( 'thub_lekki_setup', $version );
+}
+add_action( 'admin_init', 'thub_lekki_maybe_setup' );
