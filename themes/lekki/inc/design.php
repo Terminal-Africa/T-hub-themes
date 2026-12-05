@@ -12,8 +12,8 @@ function forma_design_fields(){
  'forma_btn_bg'=>array('palette',__('Primary button background','forma-studio'),'color','#fd6902'),
  'forma_btn_text'=>array('palette',__('Primary button text','forma-studio'),'color','#ffffff'),
  'forma_btn_outline'=>array('palette',__('Secondary (outline) button color','forma-studio'),'color','#1e0f00'),
- 'forma_body_font'=>array('typography',__('Body font','forma-studio'),'select','dm',array('dm'=>'DM Sans','manrope'=>'Manrope','hind'=>'Hind','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
- 'forma_heading_font'=>array('typography',__('Heading font','forma-studio'),'select','manrope',array('dm'=>'DM Sans','manrope'=>'Manrope','hind'=>'Hind','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
+ 'forma_body_font'=>array('typography',__('Body font','forma-studio'),'select','dm',array('dm'=>'DM Sans','manrope'=>'Manrope','hind'=>'Hind','jakarta'=>'Plus Jakarta Sans','inter'=>'Inter','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
+ 'forma_heading_font'=>array('typography',__('Heading font','forma-studio'),'select','manrope',array('dm'=>'DM Sans','manrope'=>'Manrope','hind'=>'Hind','jakarta'=>'Plus Jakarta Sans','inter'=>'Inter','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_body_size'=>array('typography',__('Base text size (px)','forma-studio'),'range',16,array(12,20,1)),
  'forma_heading_size'=>array('typography',__('Cover heading size (px)','forma-studio'),'range',82,array(48,112,2)),
  'forma_site_width'=>array('layout',__('Maximum site width (px)','forma-studio'),'range',1420,array(1120,1920,20)),
@@ -60,7 +60,7 @@ function forma_design_customize($c){
 add_action('customize_register','forma_design_customize',40);
 function forma_design_value($key){$fields=forma_design_fields();$def=$fields[$key];$value=get_theme_mod($key,$def[3]);if($def[2]==='select'){return is_string($value)&&isset($def[4][$value])?$value:$def[3];}if($def[2]==='range'){return is_numeric($value)?max($def[4][0],min($def[4][1],(int)$value)):$def[3];}if($def[2]==='color'){return is_string($value)?(sanitize_hex_color($value)?:$def[3]):$def[3];}return $value;}
 function forma_design_css(){
- $fonts=array('dm'=>"'DM Sans',sans-serif",'manrope'=>"'Manrope',sans-serif",'system'=>"system-ui,-apple-system,'Segoe UI',sans-serif",'georgia'=>"Georgia,'Times New Roman',serif",'hind'=>"'Hind',sans-serif");
+ $fonts=array('dm'=>"'DM Sans',sans-serif",'manrope'=>"'Manrope',sans-serif",'system'=>"system-ui,-apple-system,'Segoe UI',sans-serif",'georgia'=>"Georgia,'Times New Roman',serif",'hind'=>"'Hind',sans-serif",'jakarta'=>"'Plus Jakarta Sans','Segoe UI',sans-serif",'inter'=>"Inter,'Segoe UI',sans-serif");
  $css=':root{';foreach(array('ink','paper','muted','line','lime','surface') as $name){$css.='--'.$name.':'.forma_design_value('forma_'.$name).';';}foreach(array('btn_bg'=>'btn-bg','btn_text'=>'btn-text','btn_outline'=>'btn-outline') as $key=>$var){$css.='--'.$var.':'.forma_design_value('forma_'.$key).';';}
  $css.='--forma-body-font:'.$fonts[forma_design_value('forma_body_font')].';--forma-heading-font:'.$fonts[forma_design_value('forma_heading_font')].';--forma-button-radius:'.forma_design_value('forma_button_radius').'px;--forma-card-radius:'.forma_design_value('forma_card_radius').'px;--forma-logo-width:'.forma_design_value('forma_logo_width').'px;}';
  if(forma_design_value('forma_body_size')!==14){$scale=forma_design_value('forma_body_size')/14;$css.='body{font-size:'.forma_design_value('forma_body_size').'px}.intro,.forma-landing .intro,.forma-landing-about p:not(.eyebrow),.forma-landing-services p:not(.eyebrow),.forma-landing-method p:not(.eyebrow){font-size:'.round(14*$scale,2).'px}.entry-content{font-size:'.round(17*$scale,2).'px}';}
@@ -72,7 +72,7 @@ function forma_design_assets(){wp_enqueue_style('forma-design',get_template_dire
 add_action('wp_enqueue_scripts','forma_design_assets',40);
 function forma_design_fonts(){
  $selected=array(forma_design_value('forma_body_font'),forma_design_value('forma_heading_font'));$css='';
- foreach(array('dm'=>array('DM Sans','dm-sans.ttf'),'manrope'=>array('Manrope','manrope.ttf')) as $key=>$font){if(in_array($key,$selected,true)){$css.="@font-face{font-family:'".$font[0]."';font-style:normal;font-weight:200 800;font-display:swap;src:url('".esc_url(get_template_directory_uri().'/assets/fonts/'.$font[1])."') format('truetype');}";}}
+ foreach(array('dm'=>array('DM Sans','dm-sans.ttf'),'manrope'=>array('Manrope','manrope.ttf'),'jakarta'=>array('Plus Jakarta Sans','plus-jakarta-sans.ttf'),'inter'=>array('Inter','inter.ttf')) as $key=>$font){if(in_array($key,$selected,true)){$css.="@font-face{font-family:'".$font[0]."';font-style:normal;font-weight:200 800;font-display:swap;src:url('".esc_url(get_template_directory_uri().'/assets/fonts/'.$font[1])."') format('truetype');}";}}
  if(in_array('hind',$selected,true)){wp_enqueue_style('lekki-hind','https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap',array(),null);}
  if($css){wp_register_style('forma-fonts',false,array(),wp_get_theme()->get('Version'));wp_enqueue_style('forma-fonts');wp_add_inline_style('forma-fonts',$css);}
 }

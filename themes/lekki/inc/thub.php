@@ -270,11 +270,17 @@ add_action( 'wp_enqueue_scripts', 'thub_lekki_assets', 50 );
 
 /** The T-Hub logistics landing page as a pattern. */
 function thub_lekki_landing_content() {
-	return (string) file_get_contents( get_template_directory() . '/patterns/landing-thub.html' );
+	return thub_lekki_pattern_file( 'landing-thub' );
 }
+/** A page layout from patterns/. A child theme (like Bole) can ship its own copy. */
 function thub_lekki_pattern_file( $name ) {
-	$file = get_template_directory() . '/patterns/' . $name . '.html';
-	return file_exists( $file ) ? (string) file_get_contents( $file ) : '';
+	foreach ( array( get_stylesheet_directory(), get_template_directory() ) as $dir ) {
+		$file = $dir . '/patterns/' . $name . '.html';
+		if ( file_exists( $file ) ) {
+			return str_replace( '{{theme_uri}}', get_stylesheet_directory_uri(), (string) file_get_contents( $file ) );
+		}
+	}
+	return '';
 }
 function thub_lekki_patterns() {
 	foreach ( array( 'page-about' => __( 'T-Hub About page', 'forma-studio' ), 'page-services' => __( 'T-Hub Services page', 'forma-studio' ), 'page-contact' => __( 'T-Hub Contact page', 'forma-studio' ) ) as $name => $title ) {

@@ -2,6 +2,8 @@
 
 ## 2026-12-05 (Lekki)
 
+- bole 2.1.0: its own design, based on the layout of the Roofing Maintenance Company theme (GPL): white header with centred menu, photo hero with rating and split headline, About with image badges and checklist, dark vision and mission cards, service cards with icons, navy How it works band, testimonial grid with a featured quote, FAQ cards, navy page banners and a dark footer with a quote card. Navy, orange and grey palette, Plus Jakarta Sans and Inter. Hero and About images are placeholders each site replaces in the editor. Still built on Lekki (pages, T-Hub blocks, Customizer).
+- lekki 1.7.0: Plus Jakarta Sans and Inter font choices. Child themes can ship their own page layouts.
 - bole 2.0.0: rebuilt as a child theme of Lekki with the Terminal look: black header and footer, orange pill buttons, cream sections, Hind font, 16px cards. Gets all of Lekki's editable pages, T-Hub blocks and Customizer settings. Replaces the old block-theme Bole (ACF blocks); pages made by old Bole are switched over on activation. Needs Lekki installed. ACF Pro is no longer required by the theme.
 - lekki 1.6.0: new Customizer options: Hind font, header colours (light or dark), footer colours (light or dark), card and panel corner radius. Button radius goes up to 30px. Child themes can set their own starting values.
 - lekki 1.5.0: home page services are short cards with an icon, title, one line and "Learn more"; each card links to that service on the Services page. The Services block has a "Short cards" toggle. Icons follow the icon chosen per service in T-Hub Core.

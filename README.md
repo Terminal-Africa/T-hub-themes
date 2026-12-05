@@ -4,7 +4,7 @@ WordPress themes and the shared core plugin for T-Hub customer sites on the Term
 
 | Folder | What it is | Upload in |
 | --- | --- | --- |
-| `themes/bole/` | Bole, the Terminal look (black, orange, cream, Hind). A child theme of Lekki, so Lekki must be installed too | Network Admin > Themes |
+| `themes/bole/` | Bole: its own layouts and look (photo hero, navy and orange, Plus Jakarta Sans). A child theme of Lekki, so Lekki must be installed too. Layout inspired by Roofing Maintenance Company by ScintillawpThemes (GPL) | Network Admin > Themes |
 | `themes/lekki/` | Lekki, the main theme: editable pages, T-Hub blocks, Customizer design settings. Based on Forma Studio | Network Admin > Themes |
 | `plugins/thub-core/` | T-Hub Core: Site Settings page, Services, shared legal text | Network Admin > Plugins |
 

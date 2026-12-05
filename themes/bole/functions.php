@@ -1,7 +1,8 @@
 <?php
 /**
- * Bole: Lekki with the Terminal look. Everything else (pages, blocks,
- * Customizer, T-Hub settings) comes from the parent theme, Lekki.
+ * Bole: its own header styling, footer, page layouts (patterns/) and look,
+ * built on Lekki. Pages, T-Hub blocks, Customizer and T-Hub settings come
+ * from the parent theme, so fixes there reach Bole too.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -12,20 +13,20 @@ function bole_design_defaults( $defaults ) {
 	return array_merge(
 		$defaults,
 		array(
-			'forma_ink'           => '#010101',
-			'forma_paper'         => '#fbf9f7',
-			'forma_muted'         => '#4a4744',
-			'forma_line'          => '#ece3d8',
-			'forma_lime'          => '#f47722',
-			'forma_surface'       => '#fdeedd',
-			'forma_btn_bg'        => '#f47722',
+			'forma_ink'           => '#0f1b27',
+			'forma_paper'         => '#ffffff',
+			'forma_muted'         => '#5b6b7a',
+			'forma_line'          => '#e4e7ec',
+			'forma_lime'          => '#ef5f23',
+			'forma_surface'       => '#f4f5f7',
+			'forma_btn_bg'        => '#ef5f23',
 			'forma_btn_text'      => '#ffffff',
-			'forma_btn_outline'   => '#010101',
-			'forma_body_font'     => 'hind',
-			'forma_heading_font'  => 'hind',
-			'forma_button_radius' => 30,
+			'forma_btn_outline'   => '#0f1b27',
+			'forma_body_font'     => 'inter',
+			'forma_heading_font'  => 'jakarta',
+			'forma_button_radius' => 8,
 			'forma_card_radius'   => 16,
-			'forma_header_style'  => 'dark',
+			'forma_header_style'  => 'light',
 			'forma_footer_style'  => 'dark',
 		)
 	);
