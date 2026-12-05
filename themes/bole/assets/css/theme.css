@@ -269,8 +269,11 @@ h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
 	max-width: var(--bole-max);
 	margin: 0 auto;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 32px;
+}
+@media (max-width: 781px) {
+	.bole-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 }
 .bole-stats__value {
 	font-family: var(--wp--preset--font-family--heading-font);
