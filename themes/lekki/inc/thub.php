@@ -148,6 +148,14 @@ function thub_lekki_resolve_menu_link( $atts ) {
 }
 add_filter( 'nav_menu_link_attributes', 'thub_lekki_resolve_menu_link' );
 
+/** Small link for logged-in editors showing where a shortcode's text is edited. */
+function thub_lekki_edit_hint( $label, $path ) {
+	if ( ! current_user_can( 'edit_pages' ) ) {
+		return '';
+	}
+	return '<p class="thub-edit-hint"><a href="' . esc_url( admin_url( $path ) ) . '">✎ ' . esc_html( $label ) . '</a></p>';
+}
+
 /** [thub_services] — every published service as a card grid. */
 function thub_lekki_services_shortcode() {
 	$services = thub_lekki_services();
@@ -175,7 +183,7 @@ function thub_lekki_services_shortcode() {
 		}
 		$html .= '</div>';
 	}
-	return $html . '</div>';
+	return $html . '</div>' . thub_lekki_edit_hint( __( 'Edit services under Services in the admin menu', 'forma-studio' ), 'edit.php?post_type=service' );
 }
 add_shortcode( 'thub_services', 'thub_lekki_services_shortcode' );
 
@@ -200,7 +208,8 @@ function thub_lekki_contact_shortcode() {
 	} elseif ( current_user_can( 'edit_posts' ) ) {
 		$html .= '<p class="thub-contact__note">' . esc_html__( 'Paste a WPForms shortcode into Site Settings > Contact form to show the form here.', 'forma-studio' ) . '</p>';
 	}
-	return $html . '</div>';
+	$html .= '</div>';
+	return $html . thub_lekki_edit_hint( __( 'Edit contact details in Site Settings', 'forma-studio' ), 'admin.php?page=site-settings' );
 }
 add_shortcode( 'thub_contact', 'thub_lekki_contact_shortcode' );
 
@@ -213,7 +222,7 @@ function thub_lekki_legal_shortcode( $atts ) {
 	}
 	$tokens                       = thub_legal_tokens();
 	$tokens['{{effective_date}}'] = get_the_date();
-	return '<div class="bole-legal thub-legal">' . wp_kses_post( strtr( call_user_func( $fn ), $tokens ) ) . '</div>';
+	return '<div class="bole-legal thub-legal">' . wp_kses_post( strtr( call_user_func( $fn ), $tokens ) ) . '</div>' . thub_lekki_edit_hint( __( 'Company name, country and data law come from Site Settings > Legal', 'forma-studio' ), 'admin.php?page=site-settings' );
 }
 add_shortcode( 'thub_legal', 'thub_lekki_legal_shortcode' );
 
@@ -227,7 +236,14 @@ add_action( 'wp_enqueue_scripts', 'thub_lekki_assets', 50 );
 function thub_lekki_landing_content() {
 	return (string) file_get_contents( get_template_directory() . '/patterns/landing-thub.html' );
 }
+function thub_lekki_pattern_file( $name ) {
+	$file = get_template_directory() . '/patterns/' . $name . '.html';
+	return file_exists( $file ) ? (string) file_get_contents( $file ) : '';
+}
 function thub_lekki_patterns() {
+	foreach ( array( 'page-about' => __( 'T-Hub About page', 'forma-studio' ), 'page-services' => __( 'T-Hub Services page', 'forma-studio' ), 'page-contact' => __( 'T-Hub Contact page', 'forma-studio' ) ) as $name => $title ) {
+		register_block_pattern( 'thub/lekki-' . $name, array( 'title' => $title, 'categories' => array( 'featured' ), 'content' => thub_lekki_pattern_file( $name ) ) );
+	}
 	register_block_pattern(
 		'thub/lekki-landing',
 		array(
@@ -258,9 +274,9 @@ add_action(
 function thub_lekki_activate() {
 	$pages = array(
 		'home'           => array( __( 'Home', 'forma-studio' ), 'template-landing.php', thub_lekki_landing_content() ),
-		'about'          => array( __( 'About', 'forma-studio' ), '', "<!-- wp:paragraph -->\n<p>" . __( 'Tell your story here: how long you have been shipping, what you specialise in, and why customers trust you.', 'forma-studio' ) . "</p>\n<!-- /wp:paragraph -->" ),
-		'services'       => array( __( 'Services', 'forma-studio' ), '', "<!-- wp:shortcode -->\n[thub_services]\n<!-- /wp:shortcode -->" ),
-		'contact'        => array( __( 'Contact', 'forma-studio' ), '', "<!-- wp:shortcode -->\n[thub_contact]\n<!-- /wp:shortcode -->" ),
+		'about'          => array( __( 'About', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-about' ) ),
+		'services'       => array( __( 'Services', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-services' ) ),
+		'contact'        => array( __( 'Contact', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-contact' ) ),
 		'privacy-policy' => array( __( 'Privacy Policy', 'forma-studio' ), '', "<!-- wp:shortcode -->\n[thub_legal type=\"privacy\"]\n<!-- /wp:shortcode -->" ),
 		'terms-of-use'   => array( __( 'Terms of Use', 'forma-studio' ), '', "<!-- wp:shortcode -->\n[thub_legal type=\"terms\"]\n<!-- /wp:shortcode -->" ),
 	);
@@ -272,8 +288,14 @@ function thub_lekki_activate() {
 			// Pages made by the Bole theme are built from ACF blocks that only
 			// Bole registers. Swap them for Lekki content; WordPress keeps the
 			// old version as a revision, so switching back can restore it.
+			$old_seeds   = array(
+				'about'    => 'Tell your story here: how long you have been shipping, what you specialise in, and why customers trust you.',
+				'services' => "<!-- wp:shortcode -->\n[thub_services]\n<!-- /wp:shortcode -->",
+				'contact'  => "<!-- wp:shortcode -->\n[thub_contact]\n<!-- /wp:shortcode -->",
+			);
+			$old_seed    = isset( $old_seeds[ $slug ] ) && ( trim( $existing->post_content ) === $old_seeds[ $slug ] || ( 'about' === $slug && false !== strpos( $existing->post_content, $old_seeds['about'] ) && strlen( $existing->post_content ) < 300 ) );
 			$old_landing = 'home' === $slug && false !== strpos( $existing->post_content, 'forma-landing-hero wrap' ) && false !== strpos( $existing->post_content, 'Tell your story here' );
-			if ( $old_landing || false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
+			if ( $old_seed || $old_landing || false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
 				wp_update_post(
 					array(
 						'ID'           => $existing->ID,
@@ -337,7 +359,7 @@ add_action( 'after_switch_theme', 'thub_lekki_activate' );
  * default pages reach sites where Lekki is already active.
  */
 function thub_lekki_maybe_setup() {
-	$version = '1.1.2';
+	$version = '1.3.0';
 	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}

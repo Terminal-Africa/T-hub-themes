@@ -15,21 +15,12 @@
 .thub-service__features li { padding: 6px 0 6px 18px; position: relative; }
 .thub-service__features li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .5; }
 
-.thub-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 7%; align-items: start; }
-.thub-contact__details { margin: 0; display: grid; gap: 22px; }
-.thub-contact__details dt { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-.thub-contact__details dd { margin: 0; font-size: 18px; }
-.thub-contact__note { color: var(--muted); font-size: 13px; }
-@media (max-width: 800px) { .thub-contact { grid-template-columns: 1fr; gap: 35px; } }
 
 .forma-site-footer .footerrow { flex-wrap: wrap; }
 .thub-footer-cols { display: flex; gap: 70px; flex-wrap: wrap; }
 .thub-footer-cols .footerlinks a { color: var(--ink); }
 .forma-footer-contact p { margin: 6px 0; }
 
-.thub-legal { max-width: 800px; }
-.thub-legal h2 { font-size: 22px !important; letter-spacing: -.02em; margin: 35px 0 12px !important; }
-.thub-legal p, .thub-legal li { color: var(--muted); }
 @media(max-width:600px){.forma-site-header .logo{font-size:26px;letter-spacing:-1.5px;white-space:nowrap}.forma-site-header .tools{gap:12px}.thub-signup{white-space:nowrap;padding:11px 14px}}
 
 /* ---------- Landing (T-Hub pattern) ---------- */
@@ -115,7 +106,7 @@
 .thub-quote { text-align: center; }
 .thub-quote .eyebrow { justify-content: center; }
 .thub-quote blockquote { border: 0; margin: 30px auto 0; padding: 0; max-width: 940px; }
-.thub-quote blockquote p { font: italic 400 clamp(26px, 3vw, 40px)/1.4 Georgia, serif; letter-spacing: -.01em; margin: 0; }
+body .forma-landing .thub-quote blockquote p { font: italic 400 clamp(26px, 3vw, 40px)/1.4 Georgia, serif; letter-spacing: -.01em; margin: 0; }
 .thub-quote cite { display: block; margin-top: 26px; font-style: normal; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
 /* Track band */
@@ -182,3 +173,65 @@ body .tools .thub-login { font-size: 14px; }
 body .forma-menu { font-size: 15px; }
 body .forma-landing p:not(.eyebrow), body .thub-service p:not(.eyebrow), body .thub-service__features { font-size: max(15px, 1em); }
 body footer p, body .footerlinks, body .thub-footer-cols { font-size: 14px; }
+
+/* ---------- Inner pages ---------- */
+.thub-page-hero { background: var(--surface, #f4e2d4); padding: 80px 0 70px; position: relative; overflow: hidden; }
+.thub-page-hero::after { content: ''; position: absolute; width: 420px; aspect-ratio: 1; right: -120px; top: -180px; border-radius: 50%; background: color-mix(in srgb, var(--lime) 22%, transparent); pointer-events: none; }
+.thub-page-hero .wrap { position: relative; z-index: 1; }
+.thub-page-hero h1 { font-size: clamp(40px, 5vw, 72px); line-height: 1.08; letter-spacing: -.045em; font-weight: 500; margin: 22px 0 18px; max-width: 900px; }
+.thub-page-hero h1 em { font-family: Georgia, serif; font-weight: 400; }
+.thub-page-hero .intro { max-width: 560px; font-size: 17px; line-height: 1.8; color: var(--muted); margin: 0; }
+.thub-page-hero .wp-block-buttons { margin-top: 32px; }
+.thub-page-hero--simple { padding: 60px 0 50px; }
+.thub-page-hero--simple h1 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 0; }
+.forma-content-page .forma-content { padding-top: 55px; padding-bottom: 80px; }
+.forma-content-page .entry-content > .thub-services, .forma-content-page .entry-content > .thub-contact { max-width: none; }
+
+.thub-story { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8%; align-items: start; }
+.thub-story p:not(.eyebrow) { font-size: 17px; line-height: 1.9; color: var(--muted); margin: 0 0 18px; }
+.thub-stats--row { grid-template-columns: repeat(4, 1fr); border-top: 0; }
+.thub-stats--row p, .thub-stats--row p:nth-child(odd), .thub-stats--row p:nth-child(even) { border: 0; border-left: 1px solid var(--line); padding: 10px 0 10px 28px; }
+.thub-stats--row p:first-child { border-left: 0; padding-left: 0; }
+.thub-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+.thub-value { border: 1px solid var(--line); border-radius: var(--forma-button-radius, 0); padding: 32px 28px; background: color-mix(in srgb, var(--surface, #f4e2d4) 45%, var(--paper)); position: relative; }
+.thub-value::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--lime); margin-bottom: 26px; }
+.thub-value h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 10px; }
+.thub-value p { color: var(--muted); line-height: 1.8; margin: 0; }
+.thub-page-cta { padding-top: 70px; padding-bottom: 20px; }
+
+/* Contact */
+.thub-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 6%; align-items: start; }
+.thub-contact__details { margin: 0; display: grid; gap: 14px; }
+.thub-contact__details > div { border: 1px solid var(--line); border-radius: var(--forma-button-radius, 0); padding: 20px 22px; background: color-mix(in srgb, var(--surface, #f4e2d4) 40%, var(--paper)); }
+.thub-contact__details dt { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.thub-contact__details dt::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+.thub-contact__details dd { margin: 0; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.thub-contact__form, .thub-contact__note { background: var(--paper); border: 1px solid var(--line); border-radius: var(--forma-button-radius, 0); padding: 36px; box-shadow: 0 20px 50px color-mix(in srgb, var(--ink) 7%, transparent); margin: 0; }
+.thub-contact__note { color: var(--muted); font-size: 15px; line-height: 1.8; }
+.thub-contact .wpforms-container input:not([type=checkbox]):not([type=radio]), .thub-contact .wpforms-container textarea, .thub-contact .wpforms-container select { border: 1px solid var(--line) !important; border-radius: var(--forma-button-radius, 0) !important; background: var(--paper) !important; padding: 12px 14px !important; font: inherit; color: var(--ink); max-width: 100% !important; }
+.thub-contact .wpforms-container button[type=submit] { background: var(--btn-bg, var(--ink)) !important; color: var(--btn-text, var(--paper)) !important; border: 0 !important; border-radius: var(--forma-button-radius, 0) !important; min-height: 48px; padding: 0 28px !important; font-size: 15px !important; }
+
+/* Legal */
+.thub-legal { max-width: 760px; }
+.thub-legal h2 { font-size: 24px !important; letter-spacing: -.02em; margin: 0 0 14px !important; }
+.thub-legal > * + * { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
+.forma-content-page .entry-content > .thub-legal, .forma-content-page .entry-content > .thub-edit-hint { margin-left: auto; margin-right: auto; max-width: 760px; }
+.thub-legal h3 { font-size: 18px !important; margin: 28px 0 10px; }
+.thub-legal p, .thub-legal li { color: var(--muted); font-size: 16px; line-height: 1.85; }
+.thub-legal ul { padding-left: 1.2em; }
+.thub-legal li::marker { color: var(--lime); }
+
+/* Editor hint (logged-in editors only) */
+.thub-edit-hint { margin: 22px 0 0; font-size: 13px; }
+.thub-edit-hint a { display: inline-flex; gap: 6px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); text-decoration: none !important; }
+.thub-edit-hint a:hover { color: var(--ink); border-color: var(--ink); }
+
+@media (max-width: 900px) {
+	.thub-story, .thub-contact { grid-template-columns: 1fr; gap: 30px; }
+	.thub-stats--row { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+	.thub-stats--row p:nth-child(3) { border-left: 0; padding-left: 0; }
+	.thub-values { grid-template-columns: 1fr; }
+	.thub-page-hero { padding: 55px 0 50px; }
+	.thub-page-hero::after { width: 200px; right: -100px; top: -110px; }
+	.thub-contact__form, .thub-contact__note { padding: 24px; }
+}

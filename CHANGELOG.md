@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (Lekki)
 
+- lekki 1.3.0: designed inner pages. About, Services and Contact now use the full-width layout with editable blocks: page hero, story, stats, values, steps, quote, contact cards beside the form, track band, FAQ and CTA (also available as patterns). Services grid no longer squeezed into the narrow text column. Privacy and Terms get a page hero and a readable single column with section dividers. Editors see a small link under each shortcode pointing to where its text is edited. Untouched starter pages on existing sites switch over on the next admin visit (old content kept as a revision). Fixed the quote size on the home page.
 - lekki 1.2.3: base text size default 16px (was 14px); menu 15px, landing text at least 15px, footer 14px.
 - lekki 1.2.2: buttons are 48px tall (primary and outline match) with 15px text; header Sign up 42px with 14px text.
 - lekki 1.2.1: menu links set to #track, #book, #quote, #login or #signup now go to the app (they did nothing before). Shortcuts also work with thub-core 1.0.0.
