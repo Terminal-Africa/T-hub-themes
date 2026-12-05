@@ -10,7 +10,7 @@ function forma_shop_hooks(){if(!class_exists('WooCommerce')){return;}remove_acti
 add_action('after_setup_theme','forma_shop_hooks',20);add_filter('loop_shop_columns',function(){return 3;});
 function forma_shop_customizer( $c ) {
  if ( ! class_exists( 'WooCommerce' ) ) { return; }
- $c->add_section( 'forma_shop', array( 'title' => __( 'Forma: shop', 'forma-studio' ), 'priority' => 31 ) );
+ $c->add_section( 'forma_shop', array( 'title' => __( 'Lekki: shop', 'forma-studio' ), 'priority' => 31 ) );
  $fields = array(
   'forma_shop_title' => array( __( 'Cover title', 'forma-studio' ), __( 'Surround yourself with what', 'forma-studio' ) ),
   'forma_shop_emphasis' => array( __( 'Italic word', 'forma-studio' ), __( 'feels like you.', 'forma-studio' ) ),

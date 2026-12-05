@@ -37,7 +37,7 @@ function forma_design_fields(){
 function forma_design_choice($value,$setting){$defs=forma_design_fields();$def=$defs[$setting->id]??null;return $def&&is_string($value)&&isset($def[4][$value])?$value:($def[3]??'');}
 function forma_design_number($value,$setting){$def=forma_design_fields()[$setting->id]??null;if(!$def){return 0;}if(!is_numeric($value)){return $def[3];}return max($def[4][0],min($def[4][1],(int)$value));}
 function forma_design_customize($c){
- $c->add_panel('forma_design',array('title'=>__('Forma: design','forma-studio'),'description'=>__('Global appearance for your blog, landing page and shop. Defaults preserve the Forma design.','forma-studio'),'priority'=>28));
+ $c->add_panel('forma_design',array('title'=>__('Lekki: design','forma-studio'),'description'=>__('Global appearance for your blog, landing page and shop. Defaults preserve the Forma design.','forma-studio'),'priority'=>28));
  foreach(array('palette'=>__('Color palette','forma-studio'),'typography'=>__('Fonts and sizes','forma-studio'),'layout'=>__('Layout and buttons','forma-studio'),'header'=>__('Header and navigation','forma-studio'),'footer'=>__('Footer, contact details and social links','forma-studio')) as $id=>$title){$c->add_section('forma_design_'.$id,array('title'=>$title,'panel'=>'forma_design'));}
  foreach(forma_design_fields() as $id=>$def){
   $type=$def[2];$callbacks=array('color'=>'sanitize_hex_color','select'=>'forma_design_choice','range'=>'forma_design_number','checkbox'=>'rest_sanitize_boolean','url'=>'esc_url_raw','email'=>'sanitize_email','textarea'=>'sanitize_textarea_field');$callback=isset($callbacks[$type])?$callbacks[$type]:'sanitize_text_field';
