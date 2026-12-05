@@ -39,7 +39,7 @@ add_action( 'enqueue_block_editor_assets', 'thub_lekki_editor_assets' );
 /** Dynamic blocks: rendered by PHP on the site and previewed live in the editor. */
 function thub_lekki_register_blocks() {
 	$blocks = array(
-		'services'    => array( 'thub_lekki_services_shortcode', array() ),
+		'services'    => array( 'thub_lekki_services_shortcode', array( 'compact' => array( 'type' => 'boolean', 'default' => false ) ) ),
 		'contact'     => array( 'thub_lekki_contact_shortcode', array() ),
 		'legal'       => array( 'thub_lekki_legal_shortcode', array( 'type' => array( 'type' => 'string', 'default' => 'privacy' ) ) ),
 		'hero-visual' => array( 'thub_lekki_hero_visual', array(
@@ -115,6 +115,9 @@ function thub_lekki_migrate_blocks() {
 		$content = strtr( $page->post_content, $map );
 		$content = preg_replace( '#<!-- wp:html -->\s*<div class="thub-hero__visual".*?<!-- /wp:html -->#s', '<!-- wp:thub/hero-visual /-->', $content );
 		$content = preg_replace( '#<!-- wp:html -->\s*<div class="thub-ticker".*?<!-- /wp:html -->#s', '<!-- wp:thub/ticker /-->', $content );
+		if ( (int) get_option( 'page_on_front' ) === (int) $page->ID ) {
+			$content = str_replace( '<!-- wp:thub/services /-->', '<!-- wp:thub/services {"compact":true} /-->', $content );
+		}
 		if ( $content !== $page->post_content ) {
 			wp_update_post( array( 'ID' => $page->ID, 'post_content' => $content ) );
 		}

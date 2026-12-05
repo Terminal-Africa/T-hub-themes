@@ -235,3 +235,15 @@ body footer p, body .footerlinks, body .thub-footer-cols { font-size: 14px; }
 	.thub-page-hero::after { width: 200px; right: -100px; top: -110px; }
 	.thub-contact__form, .thub-contact__note { padding: 24px; }
 }
+
+/* Compact service cards (home page): icon, title, one line, whole card links to Services */
+.thub-services--compact { gap: 18px !important; }
+a.thub-service--compact { display: flex; flex-direction: column; gap: 0; padding: 28px 26px 24px; text-decoration: none !important; color: var(--ink); }
+.thub-service__icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--lime) 14%, var(--paper)); color: var(--lime); margin-bottom: 22px; transition: background .25s, color .25s; }
+a.thub-service--compact h3 { margin: 0 0 8px; font-size: 21px; }
+body .forma-landing a.thub-service--compact p, a.thub-service--compact p { font-size: 15px; line-height: 1.65; color: var(--muted); margin: 0 0 20px; }
+.thub-service__more { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--ink); display: inline-flex; gap: 6px; }
+.thub-service__more span { transition: transform .2s; }
+a.thub-service--compact:hover .thub-service__icon { background: var(--lime); color: var(--paper); }
+a.thub-service--compact:hover .thub-service__more span { transform: translateX(4px); }
+a.thub-service--compact:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }

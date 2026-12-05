@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (Lekki)
 
+- lekki 1.5.0: home page services are short cards with an icon, title, one line and "Learn more"; each card links to that service on the Services page. The Services block has a "Short cards" toggle. Icons follow the icon chosen per service in T-Hub Core.
 - lekki 1.4.0: the editor now looks like the site (theme styles, Customizer colours and fonts loaded in the editor). New T-Hub blocks with a live preview replace the shortcodes and raw HTML: Services, Contact details and form, Legal text, Tracking card (route codes, tracking number and delivery time editable in the sidebar) and Scrolling ticker (items editable in the sidebar). Each block's sidebar says where its content is edited. Existing pages are switched to the new blocks on the next admin visit; shortcodes keep working.
 - lekki 1.3.1: primary button text defaults to white.
 - lekki 1.3.0: designed inner pages. About, Services and Contact now use the full-width layout with editable blocks: page hero, story, stats, values, steps, quote, contact cards beside the form, track band, FAQ and CTA (also available as patterns). Services grid no longer squeezed into the narrow text column. Privacy and Terms get a page hero and a readable single column with section dividers. Editors see a small link under each shortcode pointing to where its text is edited. Untouched starter pages on existing sites switch over on the next admin visit (old content kept as a revision). Fixed the quote size on the home page.

@@ -21,10 +21,10 @@
 			supports: { html: false },
 			edit: function ( props ) {
 				var controls = ( fields || [] ).map( function ( f ) {
-					var Ctrl = f.type === 'select' ? C.SelectControl : ( f.type === 'textarea' ? C.TextareaControl : C.TextControl );
+					var Ctrl = f.type === 'select' ? C.SelectControl : ( f.type === 'textarea' ? C.TextareaControl : ( f.type === 'toggle' ? C.ToggleControl : C.TextControl ) );
 					return el( Ctrl, {
 						key: f.key, label: f.label, help: f.help, options: f.options,
-						value: props.attributes[ f.key ],
+						value: props.attributes[ f.key ], checked: !! props.attributes[ f.key ],
 						onChange: function ( v ) { var o = {}; o[ f.key ] = v; props.setAttributes( o ); }
 					} );
 				} );
@@ -40,7 +40,9 @@
 		} );
 	}
 
-	reg( 'thub/services', __( 'T-Hub services', 'forma-studio' ), 'grid-view', __( 'Each card is a post under Services in the admin menu. Edit, add or remove services there.', 'forma-studio' ) );
+	reg( 'thub/services', __( 'T-Hub services', 'forma-studio' ), 'grid-view', __( 'Each card is a post under Services in the admin menu. Edit, add or remove services there. Pick each icon there too.', 'forma-studio' ), [
+		{ key: 'compact', label: __( 'Short cards with icons, linking to the Services page', 'forma-studio' ), type: 'toggle' }
+	] );
 	reg( 'thub/contact', __( 'T-Hub contact details and form', 'forma-studio' ), 'email', __( 'Phone, email, address and hours come from Site Settings > Contact. The form is the WPForms shortcode in Site Settings > Contact form.', 'forma-studio' ) );
 	reg( 'thub/legal', __( 'T-Hub legal text', 'forma-studio' ), 'media-text', __( 'Shared legal text. Company name, country and data law come from Site Settings > Legal.', 'forma-studio' ), [
 		{ key: 'type', label: __( 'Document', 'forma-studio' ), type: 'select', options: [ { label: __( 'Privacy Policy', 'forma-studio' ), value: 'privacy' }, { label: __( 'Terms of Use', 'forma-studio' ), value: 'terms' } ] }
