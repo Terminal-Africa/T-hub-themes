@@ -258,7 +258,8 @@ function thub_lekki_activate() {
 			// Pages made by the Bole theme are built from ACF blocks that only
 			// Bole registers. Swap them for Lekki content; WordPress keeps the
 			// old version as a revision, so switching back can restore it.
-			if ( false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
+			$old_landing = 'home' === $slug && false !== strpos( $existing->post_content, 'forma-landing-hero wrap' ) && false !== strpos( $existing->post_content, 'Tell your story here' );
+			if ( $old_landing || false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
 				wp_update_post(
 					array(
 						'ID'           => $existing->ID,
@@ -317,7 +318,7 @@ add_action( 'after_switch_theme', 'thub_lekki_activate' );
  * default pages reach sites where Lekki is already active.
  */
 function thub_lekki_maybe_setup() {
-	$version = '1.0.1';
+	$version = '1.1.0';
 	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}

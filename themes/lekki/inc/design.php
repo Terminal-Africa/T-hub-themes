@@ -55,7 +55,7 @@ function forma_design_css(){
  $css=':root{';foreach(array('ink','paper','muted','line','lime','surface') as $name){$css.='--'.$name.':'.forma_design_value('forma_'.$name).';';}
  $css.='--forma-body-font:'.$fonts[forma_design_value('forma_body_font')].';--forma-heading-font:'.$fonts[forma_design_value('forma_heading_font')].';--forma-button-radius:'.forma_design_value('forma_button_radius').'px;--forma-logo-width:'.forma_design_value('forma_logo_width').'px;}';
  if(forma_design_value('forma_body_size')!==14){$scale=forma_design_value('forma_body_size')/14;$css.='body{font-size:'.forma_design_value('forma_body_size').'px}.intro,.forma-landing .intro,.forma-landing-about p:not(.eyebrow),.forma-landing-services p:not(.eyebrow),.forma-landing-method p:not(.eyebrow){font-size:'.round(14*$scale,2).'px}.entry-content{font-size:'.round(17*$scale,2).'px}';}
- if(forma_design_value('forma_heading_size')!==82){$size=forma_design_value('forma_heading_size');$css.='body .hero h1,body.home .hero h1,body .forma-landing-hero h1,body .entry-header h1{font-size:clamp(40px,6vw,'.$size.'px)}';}
+ if(forma_design_value('forma_heading_size')!==82){$size=forma_design_value('forma_heading_size');$css.='body .hero h1,body.home .hero h1,body .forma-landing-hero h1,body .thub-hero h1,body .entry-header h1{font-size:clamp(40px,6vw,'.$size.'px)}';}
  if(forma_design_value('forma_site_width')!==1420){$css.='body .wrap{max-width:'.forma_design_value('forma_site_width').'px;}';}
  return $css;
 }
