@@ -170,3 +170,11 @@ body .btn.outline, body .is-style-outline .wp-block-button__link, body .forma-la
 body .btn.outline:hover, body .is-style-outline .wp-block-button__link:hover, body .forma-landing .is-style-outline .wp-block-button__link:hover {
 	background: var(--btn-outline, var(--ink)); color: var(--paper); filter: none;
 }
+
+/* Button size: same height for primary and outline, readable text */
+body .wp-block-button__link, body .forma-landing .wp-block-button__link, body .btn, body .tools .thub-signup,
+body.woocommerce a.button, body.woocommerce button.button, body .comment-form .submit, body .search-submit {
+	min-height: 48px; padding: 0 24px !important; display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; font-size: 15px !important;
+}
+body .tools .thub-signup { min-height: 42px; padding: 0 18px !important; font-size: 14px !important; }
+body .tools .thub-login { font-size: 14px; }
