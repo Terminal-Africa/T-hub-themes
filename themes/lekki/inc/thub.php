@@ -22,6 +22,11 @@ function thub_lekki_link( $url ) {
 		return thub_link( $url );
 	}
 	$url = (string) $url;
+	$key = strtolower( ltrim( $url, '#' ) );
+	if ( '' !== $url && '#' === $url[0] && function_exists( 'thub_app_link' ) && in_array( $key, array( 'book', 'quote', 'track', 'login', 'signup' ), true ) ) {
+		$app = thub_app_link( $key );
+		return $app ? $app : home_url( '/contact/' );
+	}
 	return ( '' !== $url && '/' === $url[0] && 0 !== strpos( $url, '//' ) ) ? home_url( $url ) : $url;
 }
 
@@ -133,6 +138,15 @@ function thub_lekki_resolve_block_links( $content ) {
 	);
 }
 add_filter( 'render_block', 'thub_lekki_resolve_block_links' );
+
+/** Menu items whose URL is a shortcut (#track, #book …) or a site path go to the right place. */
+function thub_lekki_resolve_menu_link( $atts ) {
+	if ( ! empty( $atts['href'] ) && preg_match( '/^#(book|quote|track|login|signup)$/i', $atts['href'] ) ) {
+		$atts['href'] = thub_lekki_link( strtolower( $atts['href'] ) );
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'thub_lekki_resolve_menu_link' );
 
 /** [thub_services] — every published service as a card grid. */
 function thub_lekki_services_shortcode() {
@@ -310,7 +324,7 @@ function thub_lekki_activate() {
 					wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-object-id' => $ids[ $slug ], 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
 				}
 			}
-			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => __( 'Track shipment', 'forma-studio' ), 'menu-item-url' => thub_lekki_link( '#track' ), 'menu-item-status' => 'publish' ) );
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => __( 'Track shipment', 'forma-studio' ), 'menu-item-url' => '#track' /* resolved when shown, so it follows App URL changes */, 'menu-item-status' => 'publish' ) );
 			$locations['primary'] = $menu_id;
 			set_theme_mod( 'nav_menu_locations', $locations );
 		}

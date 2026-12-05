@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (Lekki)
 
+- lekki 1.2.1: menu links set to #track, #book, #quote, #login or #signup now go to the app (they did nothing before). Shortcuts also work with thub-core 1.0.0.
 - lekki 1.2.0: new default palette (text #1E0F00, background #F4EEE8, secondary text #3A3931, borders #F4CCAB, accent #FD6902, section background #F4E2D4). New Customizer colours for primary button background, primary button text and the secondary (outline) button, applied to every button on the site. Button corner radius defaults to 8px.
 - lekki 1.1.2: header fixes. Log in now lines up with Sign up. When no menu is assigned, the header shows Services, About, Contact and Track shipment instead of Forma's demo links, and an existing "Main menu" is assigned automatically.
 - lekki 1.1.1: Customizer panels renamed from "Forma: ..." to "Lekki: ...".
