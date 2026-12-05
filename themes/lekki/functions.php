@@ -82,3 +82,4 @@ function forma_landing_pattern_content(){
  return file_get_contents(get_template_directory().'/patterns/'.$file);
 }
 require_once get_template_directory().'/inc/thub.php';
+require_once get_template_directory().'/inc/editor.php';

@@ -277,8 +277,8 @@ function thub_lekki_activate() {
 		'about'          => array( __( 'About', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-about' ) ),
 		'services'       => array( __( 'Services', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-services' ) ),
 		'contact'        => array( __( 'Contact', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-contact' ) ),
-		'privacy-policy' => array( __( 'Privacy Policy', 'forma-studio' ), '', "<!-- wp:shortcode -->\n[thub_legal type=\"privacy\"]\n<!-- /wp:shortcode -->" ),
-		'terms-of-use'   => array( __( 'Terms of Use', 'forma-studio' ), '', "<!-- wp:shortcode -->\n[thub_legal type=\"terms\"]\n<!-- /wp:shortcode -->" ),
+		'privacy-policy' => array( __( 'Privacy Policy', 'forma-studio' ), '', '<!-- wp:thub/legal /-->' ),
+		'terms-of-use'   => array( __( 'Terms of Use', 'forma-studio' ), '', '<!-- wp:thub/legal {"type":"terms"} /-->' ),
 	);
 	$ids = array();
 	foreach ( $pages as $slug => $page ) {
@@ -359,11 +359,14 @@ add_action( 'after_switch_theme', 'thub_lekki_activate' );
  * default pages reach sites where Lekki is already active.
  */
 function thub_lekki_maybe_setup() {
-	$version = '1.3.0';
+	$version = '1.4.0';
 	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}
 	thub_lekki_activate();
+	if ( function_exists( 'thub_lekki_migrate_blocks' ) ) {
+		thub_lekki_migrate_blocks();
+	}
 	set_theme_mod( 'thub_lekki_setup', $version );
 }
 add_action( 'admin_init', 'thub_lekki_maybe_setup' );
