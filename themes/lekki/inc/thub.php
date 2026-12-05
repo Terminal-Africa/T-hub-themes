@@ -297,7 +297,12 @@ function thub_lekki_activate() {
 	}
 
 	$locations = get_theme_mod( 'nav_menu_locations', array() );
-	if ( empty( $locations['primary'] ) && ! wp_get_nav_menu_object( 'Main menu' ) ) {
+	$existing_menu = wp_get_nav_menu_object( 'Main menu' );
+	if ( empty( $locations['primary'] ) && $existing_menu ) {
+		$locations['primary'] = $existing_menu->term_id;
+		set_theme_mod( 'nav_menu_locations', $locations );
+	}
+	if ( empty( $locations['primary'] ) && ! $existing_menu ) {
 		$menu_id = wp_create_nav_menu( 'Main menu' );
 		if ( ! is_wp_error( $menu_id ) ) {
 			foreach ( array( 'services', 'about', 'contact' ) as $slug ) {
@@ -318,7 +323,7 @@ add_action( 'after_switch_theme', 'thub_lekki_activate' );
  * default pages reach sites where Lekki is already active.
  */
 function thub_lekki_maybe_setup() {
-	$version = '1.1.0';
+	$version = '1.1.2';
 	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}

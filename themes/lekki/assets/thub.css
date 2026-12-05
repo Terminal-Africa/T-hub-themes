@@ -3,7 +3,7 @@
 .thub-announcement { background: var(--ink); color: var(--paper); font-size: 12px; text-align: center; padding: 9px 5%; }
 .thub-announcement a { color: var(--lime); margin-left: 8px; }
 
-.tools .thub-login { font-size: 12px; }
+.tools .thub-login { font-size: 12px; display: inline-flex; align-items: center; }
 .tools .thub-signup { padding: 12px 20px; font-size: 12px; border-radius: var(--forma-button-radius, 0); }
 @media (max-width: 700px) { .tools .thub-login { display: none; } .tools .thub-signup { padding: 10px 14px; } }
 
