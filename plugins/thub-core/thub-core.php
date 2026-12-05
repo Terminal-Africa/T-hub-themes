@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       T-Hub Core
  * Description:       Per-site settings, Services and shared legal text for T-Hub customer sites. Network-activate once; each site then fills in its own Site Settings. Works with any T-Hub theme (currently Bole).
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  advanced-custom-fields-pro
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'THUB_CORE_VERSION', '1.0.0' );
+define( 'THUB_CORE_VERSION', '1.1.0' );
 define( 'THUB_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once THUB_CORE_DIR . 'inc/settings.php';

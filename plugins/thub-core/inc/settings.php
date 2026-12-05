@@ -235,3 +235,32 @@ function thub_app_link( $key ) {
 
 	return '/' === $paths[ $key ] ? $base . '/' : $base . $paths[ $key ];
 }
+
+/**
+ * Turn a link typed into a field or block into a real URL. Shared by every
+ * T-Hub theme.
+ *
+ * - #book, #quote, #track, #login, #signup go to this site's app. If no app
+ *   address can be worked out they fall back to the Contact page.
+ * - Site paths like /contact/ get this site's home URL in front.
+ * - Anything else is returned as is.
+ */
+function thub_link( $url ) {
+	$url = trim( (string) $url );
+
+	if ( '' === $url ) {
+		return '#';
+	}
+
+	$key = strtolower( ltrim( $url, '#' ) );
+	if ( '#' === $url[0] && isset( thub_app_paths()[ $key ] ) ) {
+		$app_link = thub_app_link( $key );
+		return $app_link ? $app_link : home_url( '/contact/' );
+	}
+
+	if ( '/' === $url[0] && ( ! isset( $url[1] ) || '/' !== $url[1] ) ) {
+		return home_url( $url );
+	}
+
+	return $url;
+}
