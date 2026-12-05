@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (later)
 
+- bole 1.1.2: "Learn more" links in normal case.
 - bole 1.1.1: stats show in 2 columns on mobile.
 
 - bole 1.1.0: new look based on demo.terminal.africa. Hind font, Terminal orange and cream, black sticky header with site name, photo hero with split headline, rounded card grids for services, steps and FAQ, dark CTA panel, black footer. New optional photo fields on Hero and How it works. The header is no longer copied per site on activation, so header changes in future updates reach every site.

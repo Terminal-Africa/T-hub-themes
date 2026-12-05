@@ -105,10 +105,8 @@ h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
 .bole-card__link {
 	margin-top: auto;
 	padding-top: 12px;
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--bole-accent-text);
 	text-decoration: none;
 }
