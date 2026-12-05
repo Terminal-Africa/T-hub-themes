@@ -35,7 +35,7 @@
 .thub-hero__proof strong { font: 500 22px/1 var(--forma-heading-font, 'Manrope', sans-serif); color: var(--ink); letter-spacing: -.03em; }
 .thub-hero__proof::before { content: '★★★★★'; color: var(--lime); letter-spacing: 2px; font-size: 13px; order: -2; }
 .thub-hero__proof strong { order: -1; }
-.thub-hero__visual { position: relative; min-height: 520px; background: var(--surface, #ebe4df); overflow: hidden; border-radius: var(--forma-button-radius, 0); color: var(--ink); }
+.thub-hero__visual { position: relative; min-height: 520px; background: var(--surface, #ebe4df); overflow: hidden; border-radius: var(--forma-card-radius, 8px); color: var(--ink); }
 .thub-hero__visual::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--ink) 18%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; opacity: .55; }
 .thub-hero__visual::after { content: ''; position: absolute; width: 70%; aspect-ratio: 1; right: -18%; top: -22%; border-radius: 50%; background: color-mix(in srgb, var(--lime) 30%, var(--surface, #f4e2d4)); }
 .thub-hero__route { position: absolute; inset: 8% 6% 30% 6%; width: 88%; height: 62%; z-index: 1; opacity: .7; }
@@ -43,7 +43,7 @@
 .thub-hero__pin::after { content: ''; position: absolute; left: 50%; bottom: -14px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink) 15%, transparent); }
 .thub-hero__pin--from { left: 4%; top: 30%; }
 .thub-hero__pin--to { right: 6%; top: 13%; }
-.thub-track-card { position: absolute; z-index: 3; left: 9%; right: 9%; bottom: 8%; background: var(--paper); padding: 22px 24px; box-shadow: 0 24px 50px color-mix(in srgb, var(--ink) 16%, transparent); border-radius: var(--forma-button-radius, 0); }
+.thub-track-card { position: absolute; z-index: 3; left: 9%; right: 9%; bottom: 8%; background: var(--paper); padding: 22px 24px; box-shadow: 0 24px 50px color-mix(in srgb, var(--ink) 16%, transparent); border-radius: var(--forma-card-radius, 8px); }
 .thub-track-card__top, .thub-track-card__foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .thub-track-card__top b { background: color-mix(in srgb, var(--lime) 18%, var(--paper)); color: var(--ink); padding: 5px 9px; font-weight: 600; letter-spacing: .08em; }
 .thub-track-card__id { font: 500 22px var(--forma-heading-font, 'Manrope', sans-serif); letter-spacing: -.02em; margin: 10px 0 18px; }
@@ -193,7 +193,7 @@ body footer p, body .footerlinks, body .thub-footer-cols { font-size: 14px; }
 .thub-stats--row p, .thub-stats--row p:nth-child(odd), .thub-stats--row p:nth-child(even) { border: 0; border-left: 1px solid var(--line); padding: 10px 0 10px 28px; }
 .thub-stats--row p:first-child { border-left: 0; padding-left: 0; }
 .thub-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
-.thub-value { border: 1px solid var(--line); border-radius: var(--forma-button-radius, 0); padding: 32px 28px; background: color-mix(in srgb, var(--surface, #f4e2d4) 45%, var(--paper)); position: relative; }
+.thub-value { border: 1px solid var(--line); border-radius: var(--forma-card-radius, 8px); padding: 32px 28px; background: color-mix(in srgb, var(--surface, #f4e2d4) 45%, var(--paper)); position: relative; }
 .thub-value::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--lime); margin-bottom: 26px; }
 .thub-value h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 10px; }
 .thub-value p { color: var(--muted); line-height: 1.8; margin: 0; }
@@ -202,13 +202,13 @@ body footer p, body .footerlinks, body .thub-footer-cols { font-size: 14px; }
 /* Contact */
 .thub-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 6%; align-items: start; }
 .thub-contact__details { margin: 0; display: grid; gap: 14px; }
-.thub-contact__details > div { border: 1px solid var(--line); border-radius: var(--forma-button-radius, 0); padding: 20px 22px; background: color-mix(in srgb, var(--surface, #f4e2d4) 40%, var(--paper)); }
+.thub-contact__details > div { border: 1px solid var(--line); border-radius: var(--forma-card-radius, 8px); padding: 20px 22px; background: color-mix(in srgb, var(--surface, #f4e2d4) 40%, var(--paper)); }
 .thub-contact__details dt { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
 .thub-contact__details dt::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
 .thub-contact__details dd { margin: 0; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
-.thub-contact__form, .thub-contact__note { background: var(--paper); border: 1px solid var(--line); border-radius: var(--forma-button-radius, 0); padding: 36px; box-shadow: 0 20px 50px color-mix(in srgb, var(--ink) 7%, transparent); margin: 0; }
+.thub-contact__form, .thub-contact__note { background: var(--paper); border: 1px solid var(--line); border-radius: var(--forma-card-radius, 8px); padding: 36px; box-shadow: 0 20px 50px color-mix(in srgb, var(--ink) 7%, transparent); margin: 0; }
 .thub-contact__note { color: var(--muted); font-size: 15px; line-height: 1.8; }
-.thub-contact .wpforms-container input:not([type=checkbox]):not([type=radio]), .thub-contact .wpforms-container textarea, .thub-contact .wpforms-container select { border: 1px solid var(--line) !important; border-radius: var(--forma-button-radius, 0) !important; background: var(--paper) !important; padding: 12px 14px !important; font: inherit; color: var(--ink); max-width: 100% !important; }
+.thub-contact .wpforms-container input:not([type=checkbox]):not([type=radio]), .thub-contact .wpforms-container textarea, .thub-contact .wpforms-container select { border: 1px solid var(--line) !important; border-radius: min(var(--forma-card-radius, 8px), 12px) !important; background: var(--paper) !important; padding: 12px 14px !important; font: inherit; color: var(--ink); max-width: 100% !important; }
 .thub-contact .wpforms-container button[type=submit] { background: var(--btn-bg, var(--ink)) !important; color: var(--btn-text, var(--paper)) !important; border: 0 !important; border-radius: var(--forma-button-radius, 0) !important; min-height: 48px; padding: 0 28px !important; font-size: 15px !important; }
 
 /* Legal */
@@ -247,3 +247,17 @@ body .forma-landing a.thub-service--compact p, a.thub-service--compact p { font-
 a.thub-service--compact:hover .thub-service__icon { background: var(--lime); color: var(--paper); }
 a.thub-service--compact:hover .thub-service__more span { transform: translateX(4px); }
 a.thub-service--compact:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* Dark header / footer (Customizer: Header colours, Footer colours) */
+body.thub-header-dark .forma-site-header { background: var(--ink); color: var(--paper); border-bottom-color: transparent; }
+body.thub-header-dark .forma-site-header a, body.thub-header-dark .forma-site-header .logo, body.thub-header-dark .forma-nav-toggle { color: var(--paper); }
+body.thub-header-dark .forma-site-header .forma-menu .sub-menu { background: var(--ink); border-color: color-mix(in srgb, var(--paper) 15%, transparent); }
+body.thub-header-dark .forma-site-header .thub-signup { color: var(--btn-text, var(--paper)); }
+body.thub-header-dark .forma-site-header .btn.outline { color: var(--paper); border-color: var(--paper); }
+body.thub-header-dark .thub-announcement { background: color-mix(in srgb, var(--ink) 88%, var(--lime)); }
+@media (max-width: 800px) { body.thub-header-dark .forma-site-header .links { background: var(--ink); border-bottom-color: transparent; } }
+body.thub-footer-dark footer.forma-site-footer { background: var(--ink); color: var(--paper); margin-top: 60px; padding-top: 70px; box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+body.thub-footer-dark footer.forma-site-footer a, body.thub-footer-dark footer.forma-site-footer strong, body.thub-footer-dark footer.forma-site-footer .logo { color: var(--paper); }
+body.thub-footer-dark footer.forma-site-footer p, body.thub-footer-dark footer.forma-site-footer .bottom { color: color-mix(in srgb, var(--paper) 65%, transparent); }
+body.thub-footer-dark footer.forma-site-footer .bottom { border-top-color: color-mix(in srgb, var(--paper) 15%, transparent); }
+.forma-landing-cta, body .cta { border-radius: var(--forma-card-radius, 8px); }

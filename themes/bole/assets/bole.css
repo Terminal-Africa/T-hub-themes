@@ -1,0 +1,17 @@
+/* Bole: the Terminal look on top of Lekki. Colours still come from the Customizer. */
+body h1, body h2, body h3, body .logo { font-weight: 600; letter-spacing: -.025em; }
+body .logo { letter-spacing: -.03em; }
+body h1 em, body h2 em, body .forma-landing h1 em, body .forma-landing h2 em, body .thub-page-hero h1 em {
+	font-family: inherit; font-style: normal; font-weight: 600; color: color-mix(in srgb, var(--lime) 78%, var(--ink));
+}
+body .thub-steps h2 em, body .cta h2 em { color: var(--lime); }
+body .eyebrow { color: color-mix(in srgb, var(--lime) 70%, var(--ink)); font-weight: 600; }
+body .thub-steps .eyebrow { color: var(--lime); }
+body .thub-ticker span { font: 600 20px/1.2 var(--forma-heading-font, 'Hind', sans-serif); letter-spacing: -.01em; }
+body .thub-service .eyebrow { font: 700 34px/1 var(--forma-heading-font, 'Hind', sans-serif); letter-spacing: -.03em; }
+body .forma-landing .thub-quote blockquote p { font: 500 clamp(24px, 2.6vw, 36px)/1.45 var(--forma-heading-font, 'Hind', sans-serif); font-style: normal; letter-spacing: -.015em; }
+body .thub-hero__proof::before { color: var(--lime); }
+body .thub-hero__visual { background: var(--surface); }
+body .thub-page-hero { background: var(--surface); }
+body .wp-block-button__link, body .btn, body .tools .thub-signup { font-weight: 600; }
+body .thub-faq__list summary { font-weight: 600; }

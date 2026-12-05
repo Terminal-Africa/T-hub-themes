@@ -4,8 +4,8 @@ WordPress themes and the shared core plugin for T-Hub customer sites on the Term
 
 | Folder | What it is | Upload in |
 | --- | --- | --- |
-| `themes/bole/` | Bole, the base block theme (from the TAD Global Connects design) | Network Admin > Themes |
-| `themes/lekki/` | Lekki, a classic theme based on Forma Studio with T-Hub settings wired in | Network Admin > Themes |
+| `themes/bole/` | Bole, the Terminal look (black, orange, cream, Hind). A child theme of Lekki, so Lekki must be installed too | Network Admin > Themes |
+| `themes/lekki/` | Lekki, the main theme: editable pages, T-Hub blocks, Customizer design settings. Based on Forma Studio | Network Admin > Themes |
 | `plugins/thub-core/` | T-Hub Core: Site Settings page, Services, shared legal text | Network Admin > Plugins |
 
 The theme controls how a site looks. T-Hub Core holds what a site has (contact details, app link, services, legal text), so that content stays put if a site ever changes theme.
@@ -22,20 +22,20 @@ This writes `dist/bole-<version>.zip`, `dist/lekki-<version>.zip` and `dist/thub
 
 1. Network Admin > Plugins: make sure ACF Pro is network-activated.
 2. Network Admin > Plugins > Add New > Upload: upload `thub-core-<version>.zip`, then **Network Activate**.
-3. Network Admin > Themes > Add New > Upload: upload `bole-<version>.zip`, then **Network Enable** (not activate).
+3. Network Admin > Themes > Add New > Upload: upload `lekki-<version>.zip` and `bole-<version>.zip`, then **Network Enable** both (not activate). Bole needs Lekki installed.
 
 ## Set up a customer site
 
-1. Appearance > Themes: activate **Bole**. Starter pages, six services and the main menu are created automatically.
+1. Appearance > Themes: activate **Lekki** or **Bole**. Starter pages and the main menu are created automatically.
 2. Site Settings: fill in contact details, the WPForms shortcode and the legal details. The app address is worked out automatically as `app.<site domain>`; only set **App URL** to override it.
-3. Appearance > Editor > Styles: set colours and fonts. Site Identity: upload the logo.
-4. Edit the page copy in each section block and the services under Services.
+3. Appearance > Customize > Lekki: design: colours, button colours, fonts, sizes, corner radius, header and footer. Site Identity: upload the logo.
+4. Edit page text directly in the page editor. Services are edited under Services; contact details and legal details in Site Settings.
 
 Full onboarding steps will live in `docs/onboarding.md`.
 
-## Link shortcuts in block fields
+## Link shortcuts
 
-Any button URL field accepts these, and they point at the site's app, which is `https://app.<site domain>` unless Site Settings > App URL overrides it:
+Any button or menu link accepts these, and they point at the site's app, which is `https://app.<site domain>` unless Site Settings > App URL overrides it:
 
 | Type | Goes to |
 | --- | --- |

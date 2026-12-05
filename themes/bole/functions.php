@@ -1,53 +1,44 @@
 <?php
 /**
- * Terminal Partner Sites theme bootstrap.
- *
- * This theme is shared, network-activated, across every client site in the
- * Multisite install. Nothing in here should hold brand-specific content —
- * that all lives per-site in: Site Editor > Styles (colors/fonts), Site
- * Identity (logo/title), the "Site Settings" ACF options page, and the
- * "Service" custom post type. See /docs/onboarding-a-new-site.md.
+ * Bole: Lekki with the Terminal look. Everything else (pages, blocks,
+ * Customizer, T-Hub settings) comes from the parent theme, Lekki.
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BOLE_VERSION', '1.1.3' );
-define( 'BOLE_DIR', get_template_directory() );
-define( 'BOLE_URI', get_template_directory_uri() );
-
-require_once BOLE_DIR . '/inc/setup.php';
-require_once BOLE_DIR . '/inc/enqueue.php';
-require_once BOLE_DIR . '/inc/links.php';
-require_once BOLE_DIR . '/inc/icons.php';
-require_once BOLE_DIR . '/inc/hero-map-geometry.php';
-require_once BOLE_DIR . '/inc/blocks.php';
-require_once BOLE_DIR . '/inc/activation.php';
-
-/**
- * Content and settings (Site Settings page, Services, legal text) live in
- * the T-Hub Core plugin so they survive a theme switch. Block fields are
- * registered in PHP in inc/blocks.php, so they ship with the theme and are
- * identical on every site with no ACF JSON sync step.
- *
- * If T-Hub Core is missing, show admins a notice instead of a fatal error.
- */
-add_action( 'admin_notices', function () {
-	if ( function_exists( 'thub_site_setting' ) || ! current_user_can( 'manage_options' ) ) {
-		return;
-	}
-	printf(
-		'<div class="notice notice-error"><p>%s</p></div>',
-		esc_html__( 'The Bole theme needs the T-Hub Core plugin. Ask a network admin to network-activate it.', 'bole' )
+/** Starting values for the Customizer. Each site can still change them. */
+function bole_design_defaults( $defaults ) {
+	return array_merge(
+		$defaults,
+		array(
+			'forma_ink'           => '#010101',
+			'forma_paper'         => '#fbf9f7',
+			'forma_muted'         => '#4a4744',
+			'forma_line'          => '#ece3d8',
+			'forma_lime'          => '#f47722',
+			'forma_surface'       => '#fdeedd',
+			'forma_btn_bg'        => '#f47722',
+			'forma_btn_text'      => '#ffffff',
+			'forma_btn_outline'   => '#010101',
+			'forma_body_font'     => 'hind',
+			'forma_heading_font'  => 'hind',
+			'forma_button_radius' => 30,
+			'forma_card_radius'   => 16,
+			'forma_header_style'  => 'dark',
+			'forma_footer_style'  => 'dark',
+		)
 	);
-} );
-
-if ( ! function_exists( 'thub_site_setting' ) ) {
-	/**
-	 * Fallback so templates never fatal when T-Hub Core is off.
-	 */
-	function thub_site_setting( $field, $default = '' ) {
-		return $default;
-	}
 }
+add_filter( 'lekki_design_defaults', 'bole_design_defaults' );
+
+/** Bole's own touches, loaded after Lekki's styles. */
+function bole_assets() {
+	wp_enqueue_style( 'bole', get_stylesheet_directory_uri() . '/assets/bole.css', array( 'thub-lekki' ), wp_get_theme()->get( 'Version' ) );
+}
+add_action( 'wp_enqueue_scripts', 'bole_assets', 60 );
+
+function bole_editor_styles() {
+	add_editor_style( 'assets/bole.css' );
+}
+add_action( 'after_setup_theme', 'bole_editor_styles', 30 );
