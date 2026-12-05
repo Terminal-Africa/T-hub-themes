@@ -3,12 +3,12 @@
 if(!defined('ABSPATH')){exit;}
 function forma_design_fields(){
  return array(
- 'forma_ink'=>array('palette',__('Text and heading color','forma-studio'),'color','#203e35'),
- 'forma_paper'=>array('palette',__('Main background','forma-studio'),'color','#f6f5ef'),
- 'forma_muted'=>array('palette',__('Secondary text','forma-studio'),'color','#596653'),
- 'forma_line'=>array('palette',__('Borders and dividers','forma-studio'),'color','#d7dcd0'),
- 'forma_lime'=>array('palette',__('Accent color','forma-studio'),'color','#dbe9ab'),
- 'forma_surface'=>array('palette',__('Section background','forma-studio'),'color','#e9ecdf'),
+ 'forma_ink'=>array('palette',__('Text and heading color','forma-studio'),'color','#362206'),
+ 'forma_paper'=>array('palette',__('Main background','forma-studio'),'color','#f6f5f0'),
+ 'forma_muted'=>array('palette',__('Secondary text','forma-studio'),'color','#3b312b'),
+ 'forma_line'=>array('palette',__('Borders and dividers','forma-studio'),'color','#dad7d1'),
+ 'forma_lime'=>array('palette',__('Accent color','forma-studio'),'color','#e3ccad'),
+ 'forma_surface'=>array('palette',__('Section background','forma-studio'),'color','#ebe4df'),
  'forma_body_font'=>array('typography',__('Body font','forma-studio'),'select','dm',array('dm'=>'DM Sans','manrope'=>'Manrope','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_heading_font'=>array('typography',__('Heading font','forma-studio'),'select','manrope',array('manrope'=>'Manrope','dm'=>'DM Sans','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_body_size'=>array('typography',__('Base text size (px)','forma-studio'),'range',14,array(12,20,1)),

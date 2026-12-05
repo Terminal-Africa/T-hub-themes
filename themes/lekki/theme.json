@@ -11,22 +11,22 @@
         {
           "slug": "forest",
           "name": "Bosco",
-          "color": "#203e35"
+          "color": "#362206"
         },
         {
           "slug": "ivory",
           "name": "Avorio",
-          "color": "#f6f5ef"
+          "color": "#f6f5f0"
         },
         {
           "slug": "sage",
           "name": "Salvia",
-          "color": "#e9ecdf"
+          "color": "#ebe4df"
         },
         {
           "slug": "lime",
           "name": "Lime",
-          "color": "#dbe9ab"
+          "color": "#e3ccad"
         }
       ]
     },

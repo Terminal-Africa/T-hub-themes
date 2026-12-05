@@ -2,6 +2,7 @@
 
 ## 2026-12-05 (Lekki)
 
+- lekki 1.0.3: new default palette (warm brown and sand): text #362206, background #F6F5F0, secondary text #3B312B, borders #DAD7D1, accent #E3CCAD, section background #EBE4DF. All of Forma's green tints replaced to match.
 - lekki 1.0.2: all text and Customizer labels now in English (were Italian unless WordPress loaded the translation). Shop settings only show when WooCommerce is active.
 - lekki 1.0.1: pages left over from Bole (Home, About, Services, Contact, Privacy, Terms) are switched to Lekki content, so the editor no longer warns about missing acf/ blocks. The old content is kept as a revision. Runs once on the next admin visit.
 - lekki 1.0.0: new classic theme based on Forma Studio 0.11.3. Keeps Forma's Customizer design controls and adds the T-Hub variables: announcement bar, Log in / Sign up, app link shortcuts, contact details and socials in the footer, services, WPForms contact page and legal pages. Creates the standard pages and menu on activation. Runs on WordPress 6.4 and PHP 7.4.

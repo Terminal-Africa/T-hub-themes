@@ -18,7 +18,7 @@ function forma_assets() {
  if(is_child_theme()){wp_enqueue_style('forma-child',get_stylesheet_uri(),array('forma'),wp_get_theme()->get('Version'));}
  if ( ! function_exists('is_amp_endpoint') || ! is_amp_endpoint() ) { wp_enqueue_script('forma',get_template_directory_uri().'/assets/theme.js',array(),$theme->get('Version'),true); }
  if (is_singular() && comments_open() && get_option('thread_comments')) { wp_enqueue_script('comment-reply'); }
- $ink=sanitize_hex_color(get_theme_mod('forma_ink','#203e35')); $paper=sanitize_hex_color(get_theme_mod('forma_paper','#f6f5ef'));
+ $ink=sanitize_hex_color(get_theme_mod('forma_ink','#362206')); $paper=sanitize_hex_color(get_theme_mod('forma_paper','#f6f5f0'));
  if ($ink && $paper) { wp_add_inline_style('forma',':root{--ink:'.$ink.';--paper:'.$paper.';}'); }
 }
 add_action('wp_enqueue_scripts','forma_assets');
@@ -33,7 +33,7 @@ function forma_customizer($wp_customize) {
  foreach($fields as $key=>$field) { $wp_customize->add_setting($key,array('default'=>$field[1],'sanitize_callback'=>$field[3])); $wp_customize->add_control($key,array('section'=>'forma_home','label'=>$field[0],'type'=>$field[2])); }
  $wp_customize->add_setting('forma_hero_image',array('sanitize_callback'=>'absint'));
  $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize,'forma_hero_image',array('section'=>'forma_home','label'=>__('Cover image','forma-studio'),'mime_type'=>'image')));
- foreach(array('forma_ink'=>array(__('Text color','forma-studio'),'#203e35'),'forma_paper'=>array(__('Background color','forma-studio'),'#f6f5ef')) as $key=>$value) { $wp_customize->add_setting($key,array('default'=>$value[1],'sanitize_callback'=>'sanitize_hex_color')); $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize,$key,array('section'=>'forma_home','label'=>$value[0]))); }
+ foreach(array('forma_ink'=>array(__('Text color','forma-studio'),'#362206'),'forma_paper'=>array(__('Background color','forma-studio'),'#f6f5f0')) as $key=>$value) { $wp_customize->add_setting($key,array('default'=>$value[1],'sanitize_callback'=>'sanitize_hex_color')); $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize,$key,array('section'=>'forma_home','label'=>$value[0]))); }
 }
 add_action('customize_register','forma_customizer');
 function forma_card() { get_template_part('template-parts/card'); }
