@@ -238,7 +238,10 @@ function thub_bole_create_default_navigation() {
 		return;
 	}
 
-	thub_bole_point_header_at_navigation( $nav_id );
+	// No header copy is saved: the header's Navigation block has no fixed
+	// menu, so it picks up the most recent menu (this one). That keeps the
+	// theme's own header in use, so header changes in theme updates reach
+	// every site.
 }
 
 /**

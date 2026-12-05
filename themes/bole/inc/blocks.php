@@ -208,6 +208,7 @@ add_action( 'acf/init', function () {
 			[ 'key' => 'field_hero_cta1_url', 'label' => 'Primary button URL', 'name' => 'cta1_url', 'type' => 'text', 'default_value' => '#book', 'wrapper' => [ 'width' => '50' ] ],
 			[ 'key' => 'field_hero_cta2_label', 'label' => 'Secondary button label', 'name' => 'cta2_label', 'type' => 'text', 'default_value' => 'Track a package', 'wrapper' => [ 'width' => '50' ] ],
 			[ 'key' => 'field_hero_cta2_url', 'label' => 'Secondary button URL', 'name' => 'cta2_url', 'type' => 'text', 'default_value' => '#track', 'wrapper' => [ 'width' => '50' ] ],
+			[ 'key' => 'field_hero_image', 'label' => 'Hero photo', 'name' => 'image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'medium', 'instructions' => 'A wide photo shown full width above the headline. Leave empty to show the shipment map instead.' ],
 			[ 'key' => 'field_hero_show_map', 'label' => 'Show interactive shipment map', 'name' => 'show_map', 'type' => 'true_false', 'ui' => true, 'default_value' => 1 ],
 			[
 				'key' => 'field_hero_origin_label', 'label' => 'Origin label', 'name' => 'origin_label', 'type' => 'text',
@@ -330,6 +331,7 @@ add_action( 'acf/init', function () {
 		'fields'   => [
 			[ 'key' => 'field_how_eyebrow', 'label' => 'Eyebrow', 'name' => 'eyebrow', 'type' => 'text', 'default_value' => 'How It Works' ],
 			[ 'key' => 'field_how_heading', 'label' => 'Heading', 'name' => 'heading', 'type' => 'text', 'default_value' => 'Four steps from booking to doorstep' ],
+			[ 'key' => 'field_how_image', 'label' => 'Photo (optional)', 'name' => 'image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'medium', 'instructions' => 'Shown beside the steps on wide screens. Leave empty for a card grid.' ],
 			[
 				'key' => 'field_how_steps', 'label' => 'Steps', 'name' => 'steps', 'type' => 'repeater',
 				'layout' => 'block', 'button_label' => 'Add step', 'min' => 2, 'max' => 6,

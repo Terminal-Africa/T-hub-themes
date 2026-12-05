@@ -5,8 +5,8 @@
   "settings": {
     "appearanceTools": true,
     "layout": {
-      "contentSize": "1280px",
-      "wideSize": "1280px"
+      "contentSize": "1200px",
+      "wideSize": "1200px"
     },
     "color": {
       "custom": false,
@@ -15,16 +15,61 @@
       "defaultPalette": false,
       "defaultGradients": false,
       "palette": [
-        { "slug": "brand-primary", "name": "Brand Primary (dark)", "color": "#141414" },
-        { "slug": "brand-accent", "name": "Brand Accent", "color": "#FD6500" },
-        { "slug": "brand-accent-text", "name": "Brand Accent (text/links)", "color": "#C2410C" },
-        { "slug": "brand-success", "name": "Delivered / success", "color": "#16A34A" },
-        { "slug": "neutral-ink", "name": "Ink (body text)", "color": "#141414" },
-        { "slug": "neutral-text", "name": "Muted text", "color": "#57534E" },
-        { "slug": "neutral-text-soft", "name": "Soft text (on dark)", "color": "#D6D3D1" },
-        { "slug": "neutral-border", "name": "Border", "color": "#E7E5E4" },
-        { "slug": "neutral-surface", "name": "Surface tint", "color": "#FAFAF9" },
-        { "slug": "white", "name": "White", "color": "#FFFFFF" }
+        {
+          "slug": "brand-primary",
+          "name": "Brand dark (header, footer, dark panels)",
+          "color": "#010101"
+        },
+        {
+          "slug": "brand-accent",
+          "name": "Brand accent (buttons, highlights)",
+          "color": "#F47722"
+        },
+        {
+          "slug": "brand-accent-text",
+          "name": "Brand accent for text and links",
+          "color": "#A64A0B"
+        },
+        {
+          "slug": "brand-soft",
+          "name": "Brand soft (tinted sections)",
+          "color": "#FDEEDD"
+        },
+        {
+          "slug": "brand-success",
+          "name": "Delivered / success",
+          "color": "#16A34A"
+        },
+        {
+          "slug": "neutral-ink",
+          "name": "Ink (body text)",
+          "color": "#010101"
+        },
+        {
+          "slug": "neutral-text",
+          "name": "Muted text",
+          "color": "#4A4744"
+        },
+        {
+          "slug": "neutral-text-soft",
+          "name": "Soft text (on dark)",
+          "color": "#B9B4AE"
+        },
+        {
+          "slug": "neutral-border",
+          "name": "Border",
+          "color": "#ECE3D8"
+        },
+        {
+          "slug": "neutral-surface",
+          "name": "Card surface",
+          "color": "#FBF9F7"
+        },
+        {
+          "slug": "white",
+          "name": "White",
+          "color": "#FFFFFF"
+        }
       ]
     },
     "typography": {
@@ -32,36 +77,90 @@
       "fontFamilies": [
         {
           "slug": "heading-font",
-          "name": "Heading font (Montserrat, loaded from Google Fonts — see inc/enqueue.php)",
-          "fontFamily": "\"Montserrat\", sans-serif"
+          "name": "Heading font (Hind, from Google Fonts, see inc/enqueue.php)",
+          "fontFamily": "\"Hind\", sans-serif"
         },
         {
           "slug": "body-font",
-          "name": "Body font (Inter, loaded from Google Fonts — see inc/enqueue.php)",
-          "fontFamily": "\"Inter\", sans-serif"
+          "name": "Body font (Hind, from Google Fonts, see inc/enqueue.php)",
+          "fontFamily": "\"Hind\", sans-serif"
         }
       ],
       "fontSizes": [
-        { "slug": "small", "name": "Small", "size": "14px" },
-        { "slug": "medium", "name": "Medium", "size": "17px" },
-        { "slug": "large", "name": "Large", "size": "22px" },
-        { "slug": "x-large", "name": "X-Large", "size": "32px" },
-        { "slug": "xx-large", "name": "XX-Large", "size": "44px" },
-        { "slug": "huge", "name": "Huge", "size": "56px" }
+        {
+          "slug": "small",
+          "name": "Small",
+          "size": "14px"
+        },
+        {
+          "slug": "medium",
+          "name": "Medium",
+          "size": "17.6px"
+        },
+        {
+          "slug": "large",
+          "name": "Large",
+          "size": "20px"
+        },
+        {
+          "slug": "x-large",
+          "name": "X-Large",
+          "size": "clamp(28px, 3vw, 36px)"
+        },
+        {
+          "slug": "xx-large",
+          "name": "XX-Large",
+          "size": "clamp(32px, 4vw, 45px)"
+        },
+        {
+          "slug": "huge",
+          "name": "Huge",
+          "size": "clamp(38px, 5vw, 56px)"
+        }
       ]
     },
     "spacing": {
-      "units": ["px", "%", "em", "rem", "vh"],
+      "units": [
+        "px",
+        "%",
+        "em",
+        "rem",
+        "vh"
+      ],
       "spacingScale": {
         "steps": 0
       },
       "spacingSizes": [
-        { "slug": "20", "name": "XS", "size": "8px" },
-        { "slug": "30", "name": "S", "size": "16px" },
-        { "slug": "40", "name": "M", "size": "24px" },
-        { "slug": "50", "name": "L", "size": "40px" },
-        { "slug": "60", "name": "XL", "size": "56px" },
-        { "slug": "70", "name": "XXL", "size": "96px" }
+        {
+          "slug": "20",
+          "name": "XS",
+          "size": "8px"
+        },
+        {
+          "slug": "30",
+          "name": "S",
+          "size": "16px"
+        },
+        {
+          "slug": "40",
+          "name": "M",
+          "size": "24px"
+        },
+        {
+          "slug": "50",
+          "name": "L",
+          "size": "40px"
+        },
+        {
+          "slug": "60",
+          "name": "XL",
+          "size": "56px"
+        },
+        {
+          "slug": "70",
+          "name": "XXL",
+          "size": "96px"
+        }
       ]
     },
     "custom": {
@@ -75,34 +174,61 @@
   },
   "styles": {
     "color": {
-      "background": "#FFFFFF",
-      "text": "#141414"
+      "background": "var(--wp--preset--color--white)",
+      "text": "var(--wp--preset--color--neutral-ink)"
     },
     "typography": {
-      "fontFamily": "var(--wp--preset--font-family--body-font)"
+      "fontFamily": "var(--wp--preset--font-family--body-font)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.6"
     },
     "elements": {
       "heading": {
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--heading-font)",
-          "fontWeight": "700",
-          "letterSpacing": "-0.02em"
+          "fontWeight": "600",
+          "letterSpacing": "-0.025em",
+          "lineHeight": "1.15"
         }
       },
       "link": {
-        "color": { "text": "var(--wp--preset--color--neutral-ink)" },
+        "color": {
+          "text": "var(--wp--preset--color--neutral-ink)"
+        },
         ":hover": {
-          "color": { "text": "var(--wp--preset--color--brand-accent-text)" }
+          "color": {
+            "text": "var(--wp--preset--color--brand-accent-text)"
+          }
         }
       }
     }
   },
   "templateParts": [
-    { "name": "header", "title": "Header", "area": "header" },
-    { "name": "footer", "title": "Footer", "area": "footer" }
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
   ],
   "customTemplates": [
-    { "name": "page-no-title", "title": "Page (no title)", "postTypes": ["page"] },
-    { "name": "legal-page", "title": "Legal page (narrow)", "postTypes": ["page"] }
+    {
+      "name": "page-no-title",
+      "title": "Page (no title)",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "legal-page",
+      "title": "Legal page (narrow)",
+      "postTypes": [
+        "page"
+      ]
+    }
   ]
 }

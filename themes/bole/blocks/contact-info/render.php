@@ -13,9 +13,9 @@ $hours   = thub_site_setting( 'hours' );
 ?>
 <section class="bole-contact">
 	<div class="bole-contact__details">
-		<?php if ( $eyebrow ) : ?><p class="bole-hero__eyebrow"><?php echo esc_html( $eyebrow ); ?></p><?php endif; ?>
-		<?php if ( $heading ) : ?><h1 class="bole-hero__heading" style="font-size:40px"><?php echo esc_html( $heading ); ?></h1><?php endif; ?>
-		<?php if ( $intro ) : ?><p class="bole-hero__subheading"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
+		<?php if ( $eyebrow ) : ?><p class="bole-eyebrow"><?php echo esc_html( $eyebrow ); ?></p><?php endif; ?>
+		<?php if ( $heading ) : ?><h1 class="bole-page-intro__heading"><?php echo esc_html( $heading ); ?></h1><?php endif; ?>
+		<?php if ( $intro ) : ?><p class="bole-page-intro__body"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
 
 		<?php if ( $phone ) : ?>
 			<div><p class="bole-contact__label">Phone</p><p class="bole-contact__value"><?php echo esc_html( $phone ); ?></p></div>

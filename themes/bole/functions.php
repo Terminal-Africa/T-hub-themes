@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BOLE_VERSION', '1.0.0' );
+define( 'BOLE_VERSION', '1.1.0' );
 define( 'BOLE_DIR', get_template_directory() );
 define( 'BOLE_URI', get_template_directory_uri() );
 

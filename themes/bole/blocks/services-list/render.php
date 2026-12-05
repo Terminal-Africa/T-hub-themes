@@ -14,10 +14,10 @@ $services = get_posts( [
 ] );
 ?>
 <?php if ( $eyebrow || $heading || $intro ) : ?>
-<div class="bole-services-intro">
-	<?php if ( $eyebrow ) : ?><p class="bole-hero__eyebrow"><?php echo esc_html( $eyebrow ); ?></p><?php endif; ?>
-	<?php if ( $heading ) : ?><h1 class="bole-hero__heading" style="font-size:44px"><?php echo esc_html( $heading ); ?></h1><?php endif; ?>
-	<?php if ( $intro ) : ?><p class="bole-hero__subheading" style="max-width:640px"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
+<div class="bole-page-intro bole-services-intro">
+	<?php if ( $eyebrow ) : ?><p class="bole-eyebrow"><?php echo esc_html( $eyebrow ); ?></p><?php endif; ?>
+	<?php if ( $heading ) : ?><h1 class="bole-page-intro__heading"><?php echo esc_html( $heading ); ?></h1><?php endif; ?>
+	<?php if ( $intro ) : ?><p class="bole-page-intro__body"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
 </div>
 <?php endif; ?>
 
@@ -32,18 +32,18 @@ $services = get_posts( [
 	$icon     = get_field( 'icon', $post->ID ) ?: 'package';
 	$body     = get_field( 'body', $post->ID );
 	$features = get_field( 'features', $post->ID ) ?: [];
-	$bg  = $i % 2 === 0 ? '#fff' : 'var(--wp--preset--color--neutral-surface)';
+	$bg  = $i % 2 === 0 ? 'var(--wp--preset--color--white)' : 'var(--wp--preset--color--brand-soft)';
 	$dir = $i % 2 === 0 ? 'row' : 'row-reverse';
 	?>
 	<section id="<?php echo esc_attr( $post->post_name ); ?>" class="bole-service-block" style="background:<?php echo esc_attr( $bg ); ?>">
 		<div class="bole-service-block__row" style="flex-direction:<?php echo esc_attr( $dir ); ?>">
 			<div style="flex:1 1 420px;min-width:0">
-				<div class="bole-service-block__icon">
-					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--wp--preset--color--brand-accent-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo esc_attr( thub_bole_service_icon_path( $icon ) ); ?>"/></svg>
+				<div class="bole-card__icon bole-service-block__icon">
+					<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo esc_attr( thub_bole_service_icon_path( $icon ) ); ?>"/></svg>
 				</div>
 				<h2 class="bole-service-block__title"><?php echo esc_html( get_the_title( $post ) ); ?></h2>
 				<?php if ( $body ) : ?><p class="bole-service-block__body"><?php echo esc_html( $body ); ?></p><?php endif; ?>
-				<a class="bole-service-block__link" href="<?php echo esc_url( thub_bole_link( '#quote' ) ); ?>">Get a quote →</a>
+				<a class="bole-btn bole-btn--primary bole-service-block__link" href="<?php echo esc_url( thub_bole_link( '#quote' ) ); ?>">Get a quote</a>
 			</div>
 			<?php if ( ! empty( $features ) ) : ?>
 			<div style="flex:1 1 380px;min-width:0">

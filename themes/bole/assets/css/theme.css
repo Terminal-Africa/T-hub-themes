@@ -1,137 +1,230 @@
 /* ==========================================================================
    Bole — shared stylesheet
-   Every color/font reads from the theme.json presets (--wp--preset--*), so
-   a site that repoints those presets in Site Editor > Styles restyles every
-   block below with zero CSS edits.
+   Look: bold black header and footer, warm cream sections, rounded cards,
+   pill buttons, Hind type (after demo.terminal.africa).
+   Every colour and font reads from the theme.json presets, so a site that
+   changes them in Site Editor > Styles restyles every block with no CSS edits.
    ========================================================================== */
 
 :root {
+	--bole-dark: var(--wp--preset--color--brand-primary);
+	--bole-accent: var(--wp--preset--color--brand-accent);
+	--bole-accent-text: var(--wp--preset--color--brand-accent-text);
+	--bole-soft: var(--wp--preset--color--brand-soft);
+	--bole-ink: var(--wp--preset--color--neutral-ink);
+	--bole-muted: var(--wp--preset--color--neutral-text);
+	--bole-muted-dark: var(--wp--preset--color--neutral-text-soft);
+	--bole-border: var(--wp--preset--color--neutral-border);
+	--bole-surface: var(--wp--preset--color--neutral-surface);
 	--bole-radius-s: var(--wp--custom--radius--small, 8px);
 	--bole-radius-m: var(--wp--custom--radius--medium, 12px);
 	--bole-radius-l: var(--wp--custom--radius--large, 16px);
 	--bole-radius-pill: var(--wp--custom--radius--pill, 999px);
+	--bole-max: var(--wp--style--global--content-size, 1200px);
+	--bole-gutter: max(20px, 4vw);
+	--bole-section-y: clamp(64px, 9vw, 112px);
+	--bole-max-padded: calc(var(--bole-max) + 2 * var(--bole-gutter));
 }
+
+[class*="bole-"], [class*="bole-"] *, [class*="bole-"]::before, [class*="bole-"]::after { box-sizing: border-box; }
 
 body {
 	font-family: var(--wp--preset--font-family--body-font);
-	color: var(--wp--preset--color--neutral-ink);
+	color: var(--bole-ink);
+	-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--wp--preset--font-family--heading-font); }
+.wp-site-blocks { padding: 0; }
+.wp-site-blocks > * + * { margin-block-start: 0; }
+.entry-content > *, .wp-block-post-content > * { margin-block: 0; }
+
+/* ---- Shared pieces ---------------------------------------------------- */
+.bole-eyebrow, .bole-hero__eyebrow {
+	margin: 0 0 16px;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--bole-accent-text);
 }
 
-/* ---- Buttons -------------------------------------------------------- */
 .bole-btn {
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 10px 24px;
+	border-radius: var(--bole-radius-pill);
+	border: 1.5px solid transparent;
+	font-family: var(--wp--preset--font-family--body-font);
+	font-size: 14px;
 	font-weight: 600;
-	font-size: 16px;
-	padding: 16px 28px;
-	border-radius: var(--bole-radius-s);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 	text-decoration: none;
 	line-height: 1;
+	cursor: pointer;
+	transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.bole-btn--primary {
-	background: var(--wp--preset--color--brand-accent);
-	color: var(--wp--preset--color--brand-primary);
+.bole-btn--primary { background: var(--bole-accent); color: #fff; }
+.bole-btn--primary:hover, .bole-btn--primary:focus-visible { background: var(--bole-dark); color: #fff; }
+.bole-btn--outline { border-color: currentColor; color: var(--bole-ink); background: transparent; }
+.bole-btn--outline:hover, .bole-btn--outline:focus-visible { background: var(--bole-ink); border-color: var(--bole-ink); color: #fff; }
+.bole-btn--outline-light { border-color: rgba(255,255,255,.6); color: #fff; background: transparent; }
+.bole-btn--outline-light:hover, .bole-btn--outline-light:focus-visible { background: #fff; color: var(--bole-dark); }
+.bole-btn--dark { background: var(--bole-dark); color: #fff; }
+.bole-btn--sm { min-height: 38px; padding: 8px 20px; font-size: 13px; }
+.bole-btn:focus-visible { outline: 2px solid var(--bole-accent); outline-offset: 2px; }
+
+.bole-section { padding: var(--bole-section-y) var(--bole-gutter); background: #fff; }
+.bole-section--soft { background: var(--bole-soft); }
+.bole-section__inner { max-width: var(--bole-max); margin: 0 auto; }
+.bole-section__header { max-width: 680px; margin-bottom: clamp(40px, 5vw, 64px); }
+.bole-section__heading {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--xx-large);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
 }
-.bole-btn--outline {
-	border: 1px solid currentColor;
-	color: var(--wp--preset--color--neutral-ink);
+.bole-section__intro { margin: 20px 0 0; font-size: 17.6px; line-height: 1.6; color: var(--bole-muted); }
+
+.bole-card {
+	background: var(--bole-surface);
+	border-radius: var(--bole-radius-l);
+	padding: 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
 }
-.bole-btn--dark {
-	background: var(--wp--preset--color--brand-primary);
+.bole-section--soft .bole-card { background: rgba(255,255,255,.6); }
+.bole-card__icon { color: var(--bole-ink); margin-bottom: 18px; display: block; line-height: 0; }
+.bole-card__title { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.bole-card__body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--bole-muted); }
+.bole-card__link {
+	margin-top: auto;
+	padding-top: 12px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--bole-accent-text);
+	text-decoration: none;
+}
+.bole-card__link:hover { text-decoration: underline; }
+
+/* ---- Header ----------------------------------------------------------- */
+.bole-header { background: var(--bole-dark); color: #fff; position: sticky; top: 0; z-index: 100; }
+.admin-bar .bole-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .bole-header { top: 0; position: relative; } }
+.bole-header__row {
+	max-width: var(--bole-max-padded);
+	margin: 0 auto;
+	padding: 14px var(--bole-gutter);
+	gap: 24px;
+	align-items: center;
+}
+.bole-header__brand { gap: 12px; align-items: center; }
+.bole-header .wp-block-site-logo img { max-height: 40px; width: auto; }
+.bole-header .wp-block-site-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.bole-header .wp-block-site-title a { color: #fff; text-decoration: none; }
+.bole-header .wp-block-navigation { margin-left: auto; gap: 36px; }
+.bole-header .wp-block-navigation-item__content {
 	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	text-decoration: none;
 }
-.bole-btn--sm {
-	font-size: 15px;
-	padding: 12px 20px;
+.bole-header .wp-block-navigation-item__content:hover { color: var(--bole-accent); }
+.bole-header .wp-block-navigation__responsive-container-open,
+.bole-header .wp-block-navigation__responsive-container-close { color: #fff; }
+.bole-header .wp-block-navigation__responsive-container.is-menu-open { background: var(--bole-dark) !important; color: #fff !important; }
+.bole-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-size: 16px; padding: 10px 0; }
+.bole-header__actions { display: flex; align-items: center; gap: 20px; }
+.bole-header__link {
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	text-decoration: none;
 }
-.bole-btn--sm.bole-btn--outline {
-	padding: 11px 18px; /* 1px less each side to offset the border, so it lines up with the filled button */
+.bole-header__link:hover { color: var(--bole-accent); }
+.bole-header__actions .bole-btn { min-height: 38px; padding: 8px 20px; font-size: 13px; letter-spacing: 0.02em; text-transform: none; }
+@media (max-width: 600px) {
+	.bole-header .wp-block-site-title { display: none; }
+	.bole-header__link { display: none; }
+	.bole-header__row { gap: 12px; }
 }
 
-/* ---- Announcement bar ------------------------------------------------ */
+/* ---- Announcement bar ------------------------------------------------- */
 .bole-announcement {
-	background: var(--wp--preset--color--brand-primary);
-	color: #fff;
+	background: var(--bole-soft);
+	color: var(--bole-ink);
 	font-size: 14px;
-	padding: 10px 24px;
+	padding: 8px var(--bole-gutter);
 	display: flex;
 	justify-content: center;
 	gap: 12px;
 	flex-wrap: wrap;
 	text-align: center;
 }
-.bole-announcement a {
-	color: var(--wp--preset--color--brand-accent);
-	font-weight: 600;
-}
+.bole-announcement a { color: var(--bole-accent-text); font-weight: 600; text-decoration: none; }
+.bole-announcement a:hover { text-decoration: underline; }
 
-/* ---- Page intro (About and other plain content pages) ------------------ */
+/* ---- Page intro (About, Services, Contact) ---------------------------- */
 .bole-page-intro {
-	max-width: var(--wp--style--global--content-size, 1280px);
+	max-width: var(--bole-max-padded);
 	margin: 0 auto;
-	padding: 96px 32px 40px;
+	padding: clamp(64px, 9vw, 112px) var(--bole-gutter) clamp(40px, 5vw, 64px);
 }
-.bole-page-intro__eyebrow {
-	margin: 0 0 20px;
-	font-family: var(--wp--preset--font-family--heading-font);
-	font-size: 13px;
+.bole-page-intro h1, .bole-page-intro__heading {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--huge);
 	font-weight: 600;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--brand-accent-text);
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+	max-width: 820px;
 }
-.bole-page-intro__body {
-	margin: 24px 0 0;
-	font-size: 19px;
-	line-height: 1.6;
-	color: var(--wp--preset--color--neutral-text);
-	max-width: 640px;
-}
+.bole-page-intro__eyebrow { margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--bole-accent-text); }
+.bole-page-intro__body { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: var(--bole-muted); max-width: 640px; }
 
-/* ---- Hero -------------------------------------------------------------- */
-.bole-hero {
-	max-width: var(--wp--style--global--content-size, 1280px);
-	margin: 0 auto;
-	padding: 96px 32px 72px;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 56px;
-	align-items: center;
+/* ---- Hero ------------------------------------------------------------- */
+.bole-hero { background: #fff; }
+.bole-hero__media {
+	position: relative;
+	height: clamp(280px, 52vw, 620px);
+	overflow: hidden;
+	background: var(--bole-soft);
 }
-.bole-hero__content { flex: 1 1 520px; min-width: 0; }
-.bole-hero__eyebrow {
-	margin: 0 0 20px;
-	font-family: var(--wp--preset--font-family--heading-font);
-	font-size: 13px;
-	font-weight: 600;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--brand-accent-text);
+.bole-hero__image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bole-hero__map-col { display: flex; align-items: center; justify-content: center; height: auto; padding: clamp(24px, 4vw, 56px) var(--bole-gutter); }
+.bole-hero__intro {
+	max-width: var(--bole-max-padded);
+	margin: 0 auto;
+	padding: clamp(40px, 6vw, 80px) var(--bole-gutter) clamp(56px, 8vw, 104px);
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	gap: clamp(24px, 5vw, 80px);
+	align-items: start;
 }
 .bole-hero__heading {
 	margin: 0;
-	font-size: 56px;
-	line-height: 1.07;
-	font-weight: 700;
-	letter-spacing: -0.02em;
+	font-size: var(--wp--preset--font-size--huge);
+	font-weight: 600;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
 }
-.bole-hero__subheading {
-	margin: 24px 0 0;
-	font-size: 19px;
-	line-height: 1.6;
-	color: var(--wp--preset--color--neutral-text);
-	max-width: 540px;
+.bole-hero__intro-side { padding-top: 6px; }
+.bole-hero__subheading { margin: 0; font-size: 17.6px; line-height: 1.6; color: var(--bole-ink); max-width: 520px; }
+.bole-hero__ctas { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+@media (max-width: 781px) {
+	.bole-hero__intro { grid-template-columns: 1fr; }
 }
-.bole-hero__ctas { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
 
-.bole-hero__map-col {
-	flex: 1 1 440px;
-	min-width: 0;
-	display: flex;
-	justify-content: center;
-	background-color: var(--wp--preset--color--neutral-surface);
-	border: 1px solid var(--wp--preset--color--neutral-border);
-	border-radius: var(--bole-radius-s);
-}
 .bole-hero__map-wrap { position: relative; width: 100%; max-width: 480px; }
 .bole-hero__map-wrap svg.bole-hero__map-svg { width: 100%; height: auto; display: block; }
 /* The rule above used to match every svg in the map (bare "svg" selector),
@@ -171,209 +264,176 @@ body {
 .bole-hero__card-origin-caption { margin-top: 8px; font-size: 12px; color: var(--wp--preset--color--neutral-text-soft); }
 
 /* ---- Stats bar -------------------------------------------------------- */
-.bole-stats {
-	border-top: 1px solid var(--wp--preset--color--neutral-border);
-	border-bottom: 1px solid var(--wp--preset--color--neutral-border);
-}
+.bole-stats { padding-block: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--bole-border); }
 .bole-stats__grid {
-	max-width: var(--wp--style--global--content-size, 1280px);
+	max-width: var(--bole-max);
 	margin: 0 auto;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 32px;
 }
-.bole-stats__item { padding: 40px 32px; border-right: 1px solid var(--wp--preset--color--neutral-border); }
-.bole-stats__item:last-child { border-right: none; }
 .bole-stats__value {
 	font-family: var(--wp--preset--font-family--heading-font);
-	font-size: 48px; font-weight: 700; letter-spacing: -0.02em;
+	font-size: clamp(36px, 4.5vw, 52px);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.03em;
 }
-.bole-stats__value--accent { color: var(--wp--preset--color--brand-accent); }
-.bole-stats__label { margin: 8px 0 0; font-size: 15px; color: var(--wp--preset--color--neutral-text); }
+.bole-stats__value--accent { color: var(--bole-accent); }
+.bole-stats__label { margin: 10px 0 0; font-size: 15px; color: var(--bole-muted); }
 
-/* ---- Trusted couriers --------------------------------------------------- */
-.bole-couriers { max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 56px 32px; }
-.bole-couriers__heading {
-	margin: 0 0 28px; text-align: center; font-size: 14px; font-weight: 600;
-	letter-spacing: .14em; text-transform: uppercase; color: var(--wp--preset--color--neutral-text);
-}
-.bole-couriers__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-.bole-couriers__item {
-	height: 64px; border: 1px solid var(--wp--preset--color--neutral-border); border-radius: var(--bole-radius-s);
-	display: flex; align-items: center; justify-content: center;
-	font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--wp--preset--color--neutral-text);
-}
+/* ---- Trusted couriers -------------------------------------------------- */
+.bole-couriers { max-width: var(--bole-max-padded); margin: 0 auto; padding: clamp(40px, 5vw, 56px) var(--bole-gutter); text-align: center; }
+.bole-couriers__heading { margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bole-muted); }
+.bole-couriers__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px; }
+.bole-couriers__item { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: #8c8782; }
 
 /* ---- Services teaser (homepage grid) ------------------------------------ */
-.bole-services-teaser {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 96px 32px;
-}
-.bole-services-teaser__header {
-	display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px;
-}
-.bole-services-teaser__heading { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; max-width: 620px; line-height: 1.1; }
-.bole-services-teaser__intro { margin: 0; font-size: 17px; line-height: 1.6; color: var(--wp--preset--color--neutral-text); max-width: 420px; }
-.bole-services-teaser__grid {
-	display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px;
-	background: var(--wp--preset--color--neutral-border); border: 1px solid var(--wp--preset--color--neutral-border);
-	border-radius: var(--bole-radius-l); overflow: hidden;
-}
-.bole-services-teaser__card { background: #fff; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; }
-.bole-services-teaser__icon {
-	width: 44px; height: 44px; border-radius: var(--bole-radius-m);
-	background: color-mix(in srgb, var(--wp--preset--color--brand-accent) 15%, white);
-	display: flex; align-items: center; justify-content: center;
-}
-.bole-services-teaser__title { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
-.bole-services-teaser__body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--wp--preset--color--neutral-text); }
-.bole-services-teaser__link { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--wp--preset--color--brand-accent-text); }
+.bole-services-teaser__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.bole-services-teaser__card { min-height: 240px; }
 
 /* ---- Services list ------------------------------------------------------ */
-.bole-services-intro {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 96px 32px 64px;
-}
-.bole-service-block { border-top: 1px solid var(--wp--preset--color--neutral-border); }
-.bole-service-block__row {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 72px 32px;
-	display: flex; gap: 56px; align-items: center; flex-wrap: wrap;
-}
-.bole-service-block__icon {
-	width: 56px; height: 56px; border-radius: var(--bole-radius-m);
-	background: color-mix(in srgb, var(--wp--preset--color--brand-accent) 15%, white);
-	display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
-}
-.bole-service-block__title { margin: 0 0 16px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
-.bole-service-block__body { margin: 0; font-size: 17px; line-height: 1.6; color: var(--wp--preset--color--neutral-text); }
-.bole-service-block__link { display: inline-block; margin-top: 24px; font-size: 15px; font-weight: 600; color: var(--wp--preset--color--brand-accent-text); }
-.bole-service-block__features {
-	background: #fff; border: 1px solid var(--wp--preset--color--neutral-border); border-radius: var(--bole-radius-l);
-	padding: 32px; display: flex; flex-direction: column; gap: 16px;
-}
-.bole-service-block__feature { display: flex; align-items: flex-start; gap: 12px; }
+.bole-service-block { padding: clamp(56px, 7vw, 88px) var(--bole-gutter); }
+.bole-service-block__row { max-width: var(--bole-max); margin: 0 auto; display: flex; gap: clamp(32px, 5vw, 72px); align-items: center; flex-wrap: wrap; }
+.bole-service-block__icon { margin-bottom: 20px; }
+.bole-service-block__title { margin: 0 0 16px; font-size: var(--wp--preset--font-size--x-large); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+.bole-service-block__body { margin: 0; font-size: 17.6px; line-height: 1.6; color: var(--bole-muted); max-width: 520px; }
+.bole-service-block__link { margin-top: 28px; }
+.bole-service-block__features { background: var(--bole-surface); border-radius: var(--bole-radius-l); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.bole-service-block[style*="brand-soft"] .bole-service-block__features { background: #fff; }
+.bole-service-block__feature { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
 
-/* ---- How it works (dark) ------------------------------------------------ */
-.bole-how { background: var(--wp--preset--color--brand-primary); color: #fff; }
-.bole-how__inner { max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 96px 32px; }
-.bole-how__eyebrow {
-	margin: 0 0 16px; font-family: var(--wp--preset--font-family--heading-font); font-size: 13px; font-weight: 600;
-	letter-spacing: .18em; text-transform: uppercase; color: var(--wp--preset--color--brand-accent);
+/* ---- How it works ------------------------------------------------------- */
+.bole-how__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.bole-step { gap: 0; }
+.bole-step .bole-card__title { margin-bottom: 8px; }
+.bole-step__number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 18px;
+	border-radius: 50%;
+	background: var(--bole-accent);
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
 }
-.bole-how__heading { margin: 0 0 56px; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; max-width: 640px; line-height: 1.1; }
-.bole-how__wrap { position: relative; }
-.bole-steps-connector {
-	display: none; position: absolute; top: 27px; left: 28px; right: 28px; height: 0;
-	border-top: 2px dashed rgba(255, 255, 255, .2);
-}
-@media (min-width: 880px) { .bole-steps-connector { display: block; } }
-.bole-steps { display: flex; flex-wrap: wrap; gap: 40px; position: relative; }
-.bole-step { flex: 1 1 220px; min-width: 200px; }
-.bole-step__circle {
-	width: 56px; height: 56px; border-radius: 50%; background: var(--wp--preset--color--brand-accent);
-	display: flex; align-items: center; justify-content: center;
-	font-family: var(--wp--preset--font-family--heading-font); font-weight: 700; font-size: 18px;
-	color: var(--wp--preset--color--brand-primary); position: relative; z-index: 1;
-}
-.bole-step__title { margin: 20px 0 8px; font-size: 20px; font-weight: 700; }
-.bole-step__body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--wp--preset--color--neutral-text-soft); }
+.bole-how__body--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.bole-how__body--split .bole-how__steps { grid-template-columns: 1fr; gap: 16px; }
+.bole-how__body--split .bole-step { flex-direction: row; gap: 20px; align-items: flex-start; }
+.bole-how__body--split .bole-step__number { margin-bottom: 0; flex-shrink: 0; }
+.bole-how__image { width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: var(--bole-radius-l); display: block; }
+@media (max-width: 781px) { .bole-how__body--split { grid-template-columns: 1fr; } }
 
 /* ---- Testimonial --------------------------------------------------------- */
-.bole-testimonial { max-width: 960px; margin: 0 auto; padding: 112px 32px; text-align: center; }
+.bole-testimonial { text-align: center; }
+.bole-testimonial > svg { display: block; margin: 0 auto; }
 .bole-testimonial__quote {
-	margin: 24px 0 0; font-family: var(--wp--preset--font-family--heading-font);
-	font-size: 32px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em;
+	max-width: 860px;
+	margin: 28px auto 0;
+	font-family: var(--wp--preset--font-family--heading-font);
+	font-size: clamp(24px, 3vw, 34px);
+	font-weight: 500;
+	line-height: 1.35;
+	letter-spacing: -0.015em;
 }
-.bole-testimonial__byline { margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 14px; }
-.bole-testimonial__avatar {
-	width: 48px; height: 48px; border-radius: 50%; background: var(--wp--preset--color--neutral-border);
-	background-size: cover; background-position: center;
-}
+.bole-testimonial__byline { display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; }
+.bole-testimonial__avatar { width: 48px; height: 48px; border-radius: 50%; background-size: cover; background-position: center; }
 .bole-testimonial__name { font-weight: 600; }
-.bole-testimonial__role { font-size: 14px; color: var(--wp--preset--color--neutral-text); }
+.bole-testimonial__role { font-size: 15px; color: var(--bole-muted); }
 
 /* ---- FAQ ------------------------------------------------------------------ */
-.bole-faq__inner {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 96px 32px;
-	display: flex; gap: 56px; flex-wrap: wrap;
-}
-.bole-faq__intro { flex: 1 1 320px; min-width: 0; }
-.bole-faq__heading { margin: 16px 0 0; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-.bole-faq__list { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.bole-faq__item {
-	border: 1px solid var(--wp--preset--color--neutral-border); border-radius: var(--bole-radius-m);
-	padding: 4px 24px; background: #fff;
-}
-.bole-faq__question {
-	list-style: none; cursor: pointer; padding: 20px 0; display: flex; align-items: center;
-	justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 600;
-}
-.bole-faq__question::-webkit-details-marker { display: none; }
-.bole-faq__chevron { flex-shrink: 0; transition: transform 0.15s ease; color: var(--wp--preset--color--neutral-text); }
-.bole-faq__item[open] .bole-faq__chevron { transform: rotate(180deg); }
-.bole-faq__answer { padding: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--wp--preset--color--neutral-text); }
+.bole-faq__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
 
 /* ---- CTA panel ------------------------------------------------------------ */
-.bole-cta { padding: 0 32px 96px; }
+.bole-cta { padding: var(--bole-section-y) var(--bole-gutter); }
 .bole-cta__panel {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; background: var(--wp--preset--color--brand-accent);
-	border-radius: var(--bole-radius-l); padding: 72px 48px; display: flex; flex-wrap: wrap; gap: 32px;
-	align-items: center; justify-content: space-between;
+	max-width: var(--bole-max);
+	margin: 0 auto;
+	background: var(--bole-dark);
+	color: #fff;
+	border-radius: calc(var(--bole-radius-l) * 1.5);
+	padding: clamp(40px, 6vw, 72px);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	align-items: center;
+	justify-content: space-between;
 }
-.bole-cta__heading { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--wp--preset--color--brand-primary); }
-.bole-cta__body { margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: var(--wp--preset--color--brand-primary); max-width: 520px; }
+.bole-cta__heading { margin: 0; color: #fff; font-size: var(--wp--preset--font-size--xx-large); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+.bole-cta__body { margin: 14px 0 0; color: var(--bole-muted-dark); font-size: 17.6px; max-width: 560px; }
 .bole-cta__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---- Contact info / form -------------------------------------------------- */
-.bole-contact { max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; }
-.bole-contact__details { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-.bole-contact__label {
-	font-family: var(--wp--preset--font-family--heading-font); font-weight: 700; font-size: 13px;
-	letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--neutral-text); margin-bottom: 8px;
-}
-.bole-contact__value { font-size: 18px; font-weight: 600; }
+.bole-contact { max-width: var(--bole-max-padded); margin: 0 auto; padding: var(--bole-section-y) var(--bole-gutter); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); }
+.bole-contact__details { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.bole-contact__details .bole-page-intro__heading { font-size: var(--wp--preset--font-size--xx-large); }
+.bole-contact__details .bole-page-intro__body { margin-top: 0; }
+.bole-contact__details .bole-eyebrow { margin: 0 0 -8px; }
+.bole-contact__label { margin: 0 0 6px; font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--bole-muted); }
+.bole-contact__value { margin: 0; font-size: 18px; font-weight: 600; }
 .bole-contact-form {
-	flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px;
-	background: var(--wp--preset--color--neutral-surface); border: 1px solid var(--wp--preset--color--neutral-border);
-	border-radius: var(--bole-radius-l); padding: 40px;
+	flex: 1 1 480px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	background: var(--bole-soft);
+	border-radius: var(--bole-radius-l);
+	padding: clamp(28px, 4vw, 44px);
 }
 .bole-contact-form label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
-.bole-contact-form input, .bole-contact-form textarea {
-	width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--wp--preset--color--neutral-border);
-	border-radius: var(--bole-radius-s); font-size: 15px; font-family: var(--wp--preset--font-family--body-font);
+.bole-contact-form input, .bole-contact-form textarea, .bole-contact-form select {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 12px 16px;
+	border: 1px solid var(--bole-border);
+	border-radius: var(--bole-radius-s);
+	background: #fff;
+	font-size: 16px;
+	font-family: var(--wp--preset--font-family--body-font);
 }
-.bole-contact-form input:focus, .bole-contact-form textarea:focus {
-	outline: 2px solid var(--wp--preset--color--brand-accent); outline-offset: 1px;
-}
+.bole-contact-form input:focus, .bole-contact-form textarea:focus { outline: 2px solid var(--bole-accent); outline-offset: 1px; }
 .bole-contact-form__field { display: flex; flex-direction: column; }
+.bole-contact-form .wpforms-submit { background: var(--bole-accent) !important; color: #fff !important; border-radius: var(--bole-radius-pill) !important; text-transform: uppercase; font-weight: 600 !important; }
 
 /* ---- Footer ----------------------------------------------------------------- */
-.bole-footer { border-top: 1px solid var(--wp--preset--color--neutral-border); }
+.bole-footer { background: var(--bole-dark); color: var(--bole-muted-dark); padding: clamp(56px, 7vw, 88px) var(--bole-gutter) 32px; }
+.bole-footer a { color: var(--bole-muted-dark); text-decoration: none; }
+.bole-footer a:hover { color: #fff; }
+.bole-footer__inner { max-width: var(--bole-max); margin: 0 auto; }
+.bole-footer__brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.bole-footer__brand .custom-logo { max-height: 48px; width: auto; }
+.bole-footer__name { color: #fff; font-family: var(--wp--preset--font-family--heading-font); font-size: 22px; font-weight: 500; }
+.bole-footer__tagline { margin: 0; font-size: 15px; }
 .bole-footer__grid {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 72px 32px 40px;
-	display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 32px;
+	margin-top: clamp(40px, 5vw, 56px);
+	padding-top: clamp(32px, 4vw, 48px);
+	border-top: 1px solid rgba(255,255,255,.14);
 }
-.bole-footer__tagline { margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: var(--wp--preset--color--neutral-text); }
-.bole-footer__col-title {
-	font-family: var(--wp--preset--font-family--heading-font); font-weight: 700; font-size: 13px;
-	letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px;
-}
-.bole-footer__links { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
-.bole-footer__reach { display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--wp--preset--color--neutral-text); }
+.bole-footer__col-title { margin: 0 0 14px; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.bole-footer__links { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
 .bole-footer__bottom {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 24px 32px;
-	border-top: 1px solid var(--wp--preset--color--neutral-border); display: flex; justify-content: space-between;
-	gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--wp--preset--color--neutral-text);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: clamp(40px, 5vw, 56px);
+	padding-top: 24px;
+	border-top: 1px solid rgba(255,255,255,.14);
+	font-size: 14px;
 }
+.bole-footer__socials { display: flex; gap: 20px; }
+.bole-footer__socials a { color: var(--bole-accent); font-weight: 600; font-size: 14px; }
 
-/* ---- Site header (template part uses mostly core blocks) ------------------- */
-.bole-header { border-bottom: 1px solid var(--wp--preset--color--neutral-border); }
-.bole-header__row {
-	max-width: var(--wp--style--global--content-size, 1280px); margin: 0 auto; padding: 16px 32px;
-	display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-}
-.bole-header__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.bole-header__link {
-	font-size: 15px; font-weight: 600; color: var(--wp--preset--color--neutral-ink); text-decoration: none;
-}
-.bole-header__link:hover { color: var(--wp--preset--color--brand-accent-text); }
+/* ---- Single service page (classic template) ------------------------------ */
+.bole-single-service { padding: var(--bole-section-y) var(--bole-gutter); }
 
 /* ---- Legal content (Privacy Policy / Terms of Use) ---------------------- */
 .bole-legal__effective {

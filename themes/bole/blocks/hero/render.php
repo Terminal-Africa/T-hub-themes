@@ -28,6 +28,9 @@ $origin_dot_size = (int) get_field( 'origin_dot_size' ) ?: 20;
 $dest_dot_size   = (int) get_field( 'dest_dot_size' ) ?: 16;
 $card_icon_size  = (int) get_field( 'card_icon_size' ) ?: 16;
 $destinations    = get_field( 'destinations' );
+$image           = get_field( 'image' );
+$image_url       = is_array( $image ) ? ( $image['sizes']['2048x2048'] ?? $image['url'] ?? '' ) : (string) $image;
+$image_alt       = is_array( $image ) ? ( $image['alt'] ?? '' ) : '';
 if ( ! is_array( $destinations ) || empty( $destinations ) ) {
 	$destinations = [
 		[ 'label' => 'Accra, GH', 'shipment_id' => 'SH-4471', 'status' => 'in_transit', 'position' => 'nw' ],
@@ -42,26 +45,14 @@ $block_id = 'bole-hero-' . ( $block['id'] ?? wp_unique_id() );
 $origin_xy = thub_bole_compass_point( $origin_position );
 ?>
 <section class="bole-hero" id="<?php echo esc_attr( $block_id ); ?>">
-	<div class="bole-hero__content">
-		<?php if ( $eyebrow ) : ?>
-			<p class="bole-hero__eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
-		<?php endif; ?>
-		<h1 class="bole-hero__heading"><?php echo nl2br( esc_html( $heading ) ); ?></h1>
-		<?php if ( $subheading ) : ?>
-			<p class="bole-hero__subheading"><?php echo esc_html( $subheading ); ?></p>
-		<?php endif; ?>
-		<div class="bole-hero__ctas">
-			<?php if ( $cta1_label ) : ?>
-				<a class="bole-btn bole-btn--primary" href="<?php echo esc_url( thub_bole_link( $cta1_url ) ); ?>"><?php echo esc_html( $cta1_label ); ?></a>
-			<?php endif; ?>
-			<?php if ( $cta2_label ) : ?>
-				<a class="bole-btn bole-btn--outline" href="<?php echo esc_url( thub_bole_link( $cta2_url ) ); ?>"><?php echo esc_html( $cta2_label ); ?></a>
-			<?php endif; ?>
-		</div>
+	<?php if ( $image_url ) : ?>
+	<div class="bole-hero__media">
+		<img class="bole-hero__image" src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" loading="eager" fetchpriority="high">
 	</div>
+	<?php endif; ?>
 
-	<?php if ( $show_map ) : ?>
-	<div class="bole-hero__map-col">
+	<?php if ( $show_map && ! $image_url ) : ?>
+	<div class="bole-hero__media bole-hero__map-col">
 		<div class="bole-hero__map-wrap" data-bole-hero-map>
 			<svg class="bole-hero__map-svg" viewBox="0 0 480 480" aria-hidden="true">
 				<circle cx="240" cy="240" r="200" fill="none" stroke="var(--wp--preset--color--neutral-border)" stroke-width="1.5"/>
@@ -127,4 +118,25 @@ $origin_xy = thub_bole_compass_point( $origin_position );
 		</div>
 	</div>
 	<?php endif; ?>
+	<div class="bole-hero__intro">
+		<div class="bole-hero__intro-main">
+			<?php if ( $eyebrow ) : ?>
+				<p class="bole-eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
+			<?php endif; ?>
+			<h1 class="bole-hero__heading"><?php echo nl2br( esc_html( $heading ) ); ?></h1>
+		</div>
+		<div class="bole-hero__intro-side">
+			<?php if ( $subheading ) : ?>
+				<p class="bole-hero__subheading"><?php echo esc_html( $subheading ); ?></p>
+			<?php endif; ?>
+			<div class="bole-hero__ctas">
+				<?php if ( $cta1_label ) : ?>
+					<a class="bole-btn bole-btn--primary" href="<?php echo esc_url( thub_bole_link( $cta1_url ) ); ?>"><?php echo esc_html( $cta1_label ); ?></a>
+				<?php endif; ?>
+				<?php if ( $cta2_label ) : ?>
+					<a class="bole-btn bole-btn--outline" href="<?php echo esc_url( thub_bole_link( $cta2_url ) ); ?>"><?php echo esc_html( $cta2_label ); ?></a>
+				<?php endif; ?>
+			</div>
+		</div>
+	</div>
 </section>

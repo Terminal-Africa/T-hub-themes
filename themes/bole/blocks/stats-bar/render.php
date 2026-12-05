@@ -11,7 +11,7 @@ if ( ! is_array( $stats ) || empty( $stats ) ) {
 	];
 }
 ?>
-<section class="bole-stats">
+<section class="bole-section bole-stats">
 	<div class="bole-stats__grid">
 		<?php foreach ( $stats as $s ) : ?>
 			<div class="bole-stats__item">

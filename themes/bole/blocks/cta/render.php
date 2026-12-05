@@ -16,10 +16,10 @@ $btn2_url    = get_field( 'btn2_url' ) ?: '#';
 		</div>
 		<div class="bole-cta__actions">
 			<?php if ( $btn1_label ) : ?>
-				<a class="bole-btn bole-btn--dark" href="<?php echo esc_url( thub_bole_link( $btn1_url ) ); ?>"><?php echo esc_html( $btn1_label ); ?></a>
+				<a class="bole-btn bole-btn--primary" href="<?php echo esc_url( thub_bole_link( $btn1_url ) ); ?>"><?php echo esc_html( $btn1_label ); ?></a>
 			<?php endif; ?>
 			<?php if ( $btn2_label ) : ?>
-				<a class="bole-btn bole-btn--outline" style="background:transparent;border-color:var(--wp--preset--color--brand-primary);color:var(--wp--preset--color--brand-primary)" href="<?php echo esc_url( thub_bole_link( $btn2_url ) ); ?>"><?php echo esc_html( $btn2_label ); ?></a>
+				<a class="bole-btn bole-btn--outline-light" href="<?php echo esc_url( thub_bole_link( $btn2_url ) ); ?>"><?php echo esc_html( $btn2_label ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

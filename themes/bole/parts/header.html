@@ -4,9 +4,13 @@
 
 	<!-- wp:group {"className":"bole-header__row","layout":{"type":"flex","justifyContent":"space-between"}} -->
 	<div class="wp-block-group bole-header__row">
-		<!-- wp:site-logo {"width":140} /-->
+		<!-- wp:group {"className":"bole-header__brand","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+		<div class="wp-block-group bole-header__brand"><!-- wp:site-logo {"width":40} /-->
 
-		<!-- wp:navigation {"layout":{"type":"flex","justifyContent":"right"}} /-->
+		<!-- wp:site-title {"level":0} /--></div>
+		<!-- /wp:group -->
+
+		<!-- wp:navigation {"overlayBackgroundColor":"brand-primary","overlayTextColor":"white","layout":{"type":"flex","justifyContent":"right"}} /-->
 
 		<!-- wp:acf/header-actions /-->
 	</div>

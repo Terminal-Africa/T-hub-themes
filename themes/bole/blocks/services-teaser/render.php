@@ -21,10 +21,11 @@ $services = get_posts( [
 	'post_status'    => 'publish',
 ] );
 ?>
-<section class="bole-services-teaser">
-	<div class="bole-services-teaser__header">
-		<?php if ( $heading ) : ?><h2 class="bole-services-teaser__heading"><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
-		<?php if ( $intro ) : ?><p class="bole-services-teaser__intro"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
+<section class="bole-section bole-section--soft bole-services-teaser">
+	<div class="bole-section__inner">
+	<div class="bole-section__header">
+		<?php if ( $heading ) : ?><h2 class="bole-section__heading"><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
+		<?php if ( $intro ) : ?><p class="bole-section__intro"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
 	</div>
 
 	<?php if ( empty( $services ) ) : ?>
@@ -37,15 +38,16 @@ $services = get_posts( [
 			$icon = get_field( 'icon', $post->ID ) ?: 'package';
 			$body = get_field( 'body', $post->ID );
 			?>
-			<div class="bole-services-teaser__card">
-				<div class="bole-services-teaser__icon">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--wp--preset--color--brand-accent-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo esc_attr( thub_bole_service_icon_path( $icon ) ); ?>"/></svg>
+			<div class="bole-card bole-services-teaser__card">
+				<div class="bole-card__icon">
+					<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo esc_attr( thub_bole_service_icon_path( $icon ) ); ?>"/></svg>
 				</div>
-				<h3 class="bole-services-teaser__title"><?php echo esc_html( get_the_title( $post ) ); ?></h3>
-				<?php if ( $body ) : ?><p class="bole-services-teaser__body"><?php echo esc_html( $body ); ?></p><?php endif; ?>
-				<a class="bole-services-teaser__link" href="<?php echo esc_url( home_url( '/services/#' . $post->post_name ) ); ?>">Learn more →</a>
+				<h3 class="bole-card__title"><?php echo esc_html( get_the_title( $post ) ); ?></h3>
+				<?php if ( $body ) : ?><p class="bole-card__body"><?php echo esc_html( $body ); ?></p><?php endif; ?>
+				<a class="bole-card__link" href="<?php echo esc_url( home_url( '/services/#' . $post->post_name ) ); ?>">Learn more →</a>
 			</div>
 		<?php endforeach; ?>
 	</div>
 	<?php endif; ?>
+</div>
 </section>
