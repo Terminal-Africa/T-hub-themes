@@ -14,7 +14,7 @@ function forma_design_fields(){
  'forma_btn_outline'=>array('palette',__('Secondary (outline) button color','forma-studio'),'color','#1e0f00'),
  'forma_body_font'=>array('typography',__('Body font','forma-studio'),'select','dm',array('dm'=>'DM Sans','manrope'=>'Manrope','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
  'forma_heading_font'=>array('typography',__('Heading font','forma-studio'),'select','manrope',array('manrope'=>'Manrope','dm'=>'DM Sans','system'=>__('System','forma-studio'),'georgia'=>'Georgia')),
- 'forma_body_size'=>array('typography',__('Base text size (px)','forma-studio'),'range',14,array(12,20,1)),
+ 'forma_body_size'=>array('typography',__('Base text size (px)','forma-studio'),'range',16,array(12,20,1)),
  'forma_heading_size'=>array('typography',__('Cover heading size (px)','forma-studio'),'range',82,array(48,112,2)),
  'forma_site_width'=>array('layout',__('Maximum site width (px)','forma-studio'),'range',1420,array(1120,1920,20)),
  'forma_button_radius'=>array('layout',__('Button corner radius (px)','forma-studio'),'range',8,array(0,24,1)),

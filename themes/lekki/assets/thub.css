@@ -178,3 +178,7 @@ body.woocommerce a.button, body.woocommerce button.button, body .comment-form .s
 }
 body .tools .thub-signup { min-height: 42px; padding: 0 18px !important; font-size: 14px !important; }
 body .tools .thub-login { font-size: 14px; }
+/* Slightly larger small text */
+body .forma-menu { font-size: 15px; }
+body .forma-landing p:not(.eyebrow), body .thub-service p:not(.eyebrow), body .thub-service__features { font-size: max(15px, 1em); }
+body footer p, body .footerlinks, body .thub-footer-cols { font-size: 14px; }
