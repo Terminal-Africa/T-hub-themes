@@ -1,1 +1,1 @@
-<div class="pageintro"><h2><?php esc_html_e('Nessun contenuto trovato.','forma-studio'); ?></h2><p><?php esc_html_e('Prova con una ricerca diversa.','forma-studio'); ?></p><?php get_search_form(); ?></div>
+<div class="pageintro"><h2><?php esc_html_e('No content found.','forma-studio'); ?></h2><p><?php esc_html_e('Try a different search.','forma-studio'); ?></p><?php get_search_form(); ?></div>

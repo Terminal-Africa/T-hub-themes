@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function forma_welcome_menu() {
 	add_theme_page(
-		__( 'Benvenuto in Forma', 'forma-studio' ),
+		__( 'Welcome to Forma', 'forma-studio' ),
 		__( 'Forma Studio', 'forma-studio' ),
 		'edit_theme_options',
 		'forma-studio',
@@ -36,19 +36,19 @@ function forma_welcome_screen() {
 	}
 	?>
 	<div class="wrap forma-setup">
-		<h1><?php esc_html_e( 'Benvenuto in Forma', 'forma-studio' ); ?></h1>
-		<p><?php esc_html_e( 'Scegli come impostare la pagina iniziale del tuo sito.', 'forma-studio' ); ?></p>
+		<h1><?php esc_html_e( 'Welcome to Forma', 'forma-studio' ); ?></h1>
+		<p><?php esc_html_e( 'Choose how to set up your homepage.', 'forma-studio' ); ?></p>
 		<ul class="ul-disc">
-			<li><strong>Blog.</strong> <?php esc_html_e( 'In Impostazioni → Lettura, scegli «Gli ultimi articoli».', 'forma-studio' ); ?></li>
-			<li><strong>Landing.</strong> <?php esc_html_e( 'Crea una pagina con il modello Landing, inserisci il pattern «Landing Forma completa» e seleziona la pagina in Impostazioni → Lettura.', 'forma-studio' ); ?></li>
-			<li><strong>Shop.</strong> <?php esc_html_e( 'Se usi WooCommerce, puoi selezionare la pagina Negozio come homepage in Impostazioni → Lettura.', 'forma-studio' ); ?></li>
+			<li><strong>Blog.</strong> <?php esc_html_e( 'In Settings → Reading, choose “Your latest posts”.', 'forma-studio' ); ?></li>
+			<li><strong>Landing.</strong> <?php esc_html_e( 'Create a page with the Landing template, insert the “Complete Forma landing” pattern, and select the page in Settings → Reading.', 'forma-studio' ); ?></li>
+			<li><strong>Shop.</strong> <?php esc_html_e( 'If you use WooCommerce, you can select the Shop page as your homepage in Settings → Reading.', 'forma-studio' ); ?></li>
 		</ul>
 		<p>
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
-				<a class="button" href="<?php echo esc_url( admin_url( 'options-reading.php' ) ); ?>"><?php esc_html_e( 'Impostazioni di lettura', 'forma-studio' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'options-reading.php' ) ); ?>"><?php esc_html_e( 'Reading settings', 'forma-studio' ); ?></a>
 			<?php endif; ?>
-			<a class="button" href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Menu', 'forma-studio' ); ?></a>
-			<a class="button" href="<?php echo esc_url( wp_customize_url() ); ?>"><?php esc_html_e( 'Personalizza', 'forma-studio' ); ?></a>
+			<a class="button" href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Menus', 'forma-studio' ); ?></a>
+			<a class="button" href="<?php echo esc_url( wp_customize_url() ); ?>"><?php esc_html_e( 'Customize', 'forma-studio' ); ?></a>
 		</p>
 	</div>
 	<?php

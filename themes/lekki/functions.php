@@ -9,7 +9,7 @@ function forma_setup() {
  add_theme_support( 'align-wide' ); add_theme_support( 'responsive-embeds' ); add_theme_support( 'editor-styles' ); add_editor_style( 'editor-style.css' );
  add_theme_support( 'woocommerce', array('product_grid'=>array('default_columns'=>3,'min_columns'=>1,'max_columns'=>4)) );
  foreach (array('zoom','lightbox','slider') as $feature) { add_theme_support('wc-product-gallery-'.$feature); }
- register_nav_menus( array('primary'=>__('Menu principale','forma-studio'),'footer'=>__('Menu footer','forma-studio')) );
+ register_nav_menus( array('primary'=>__('Main menu','forma-studio'),'footer'=>__('Footer menu','forma-studio')) );
  $GLOBALS['content_width'] = 800;
 }
 add_action('after_setup_theme','forma_setup');
@@ -26,14 +26,14 @@ function forma_widgets() {
  register_sidebar(array('name'=>__('Footer','forma-studio'),'id'=>'footer','before_widget'=>'<section id="%1$s" class="widget %2$s">','after_widget'=>'</section>','before_title'=>'<h2 class="widget-title">','after_title'=>'</h2>'));
 }
 add_action('widgets_init','forma_widgets');
-function forma_fallback_menu() { echo '<ul class="forma-menu"><li><a href="'.esc_url(home_url('/')).'">'.esc_html__('Home','forma-studio').'</a></li><li class="menu-item-has-children"><a href="#forma-projects">'.esc_html__('Esplora','forma-studio').'</a><ul class="sub-menu">'; echo str_replace('class="children"','class="sub-menu"',wp_list_pages(array('title_li'=>'','depth'=>0,'echo'=>false))); echo '</ul></li><li><a href="'.esc_url(home_url('/#forma-approach')).'">'.esc_html__('Il nostro approccio','forma-studio').'</a></li><li><a href="'.esc_url(home_url('/#forma-journal')).'">'.esc_html__('Journal','forma-studio').'</a></li></ul>'; }
+function forma_fallback_menu() { echo '<ul class="forma-menu"><li><a href="'.esc_url(home_url('/')).'">'.esc_html__('Home','forma-studio').'</a></li><li class="menu-item-has-children"><a href="#forma-projects">'.esc_html__('Explore','forma-studio').'</a><ul class="sub-menu">'; echo str_replace('class="children"','class="sub-menu"',wp_list_pages(array('title_li'=>'','depth'=>0,'echo'=>false))); echo '</ul></li><li><a href="'.esc_url(home_url('/#forma-approach')).'">'.esc_html__('Our approach','forma-studio').'</a></li><li><a href="'.esc_url(home_url('/#forma-journal')).'">'.esc_html__('Journal','forma-studio').'</a></li></ul>'; }
 function forma_customizer($wp_customize) {
- $wp_customize->add_section('forma_home',array('title'=>__('Forma: copertina e colori','forma-studio'),'priority'=>30));
- $fields=array('forma_hero_title'=>array(__('Titolo copertina','forma-studio'),__('Le idee prendono una nuova forma.','forma-studio'),'text','sanitize_text_field'),'forma_hero_text'=>array(__('Testo copertina','forma-studio'),__('Storie, idee e nuove prospettive. Uno spazio per ciò che conta.','forma-studio'),'textarea','sanitize_textarea_field'),'forma_hero_button'=>array(__('Testo pulsante','forma-studio'),__('Esplora il journal','forma-studio'),'text','sanitize_text_field'),'forma_hero_url'=>array(__('Link pulsante (facoltativo)','forma-studio'),'','url','esc_url_raw'));
+ $wp_customize->add_section('forma_home',array('title'=>__('Forma: cover and colors','forma-studio'),'priority'=>30));
+ $fields=array('forma_hero_title'=>array(__('Cover title','forma-studio'),__('Ideas take a new shape.','forma-studio'),'text','sanitize_text_field'),'forma_hero_text'=>array(__('Cover text','forma-studio'),__('Stories, ideas and fresh perspectives. A place for what matters.','forma-studio'),'textarea','sanitize_textarea_field'),'forma_hero_button'=>array(__('Button text','forma-studio'),__('Explore the journal','forma-studio'),'text','sanitize_text_field'),'forma_hero_url'=>array(__('Button link (optional)','forma-studio'),'','url','esc_url_raw'));
  foreach($fields as $key=>$field) { $wp_customize->add_setting($key,array('default'=>$field[1],'sanitize_callback'=>$field[3])); $wp_customize->add_control($key,array('section'=>'forma_home','label'=>$field[0],'type'=>$field[2])); }
  $wp_customize->add_setting('forma_hero_image',array('sanitize_callback'=>'absint'));
- $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize,'forma_hero_image',array('section'=>'forma_home','label'=>__('Immagine copertina','forma-studio'),'mime_type'=>'image')));
- foreach(array('forma_ink'=>array(__('Colore testo','forma-studio'),'#203e35'),'forma_paper'=>array(__('Colore sfondo','forma-studio'),'#f6f5ef')) as $key=>$value) { $wp_customize->add_setting($key,array('default'=>$value[1],'sanitize_callback'=>'sanitize_hex_color')); $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize,$key,array('section'=>'forma_home','label'=>$value[0]))); }
+ $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize,'forma_hero_image',array('section'=>'forma_home','label'=>__('Cover image','forma-studio'),'mime_type'=>'image')));
+ foreach(array('forma_ink'=>array(__('Text color','forma-studio'),'#203e35'),'forma_paper'=>array(__('Background color','forma-studio'),'#f6f5ef')) as $key=>$value) { $wp_customize->add_setting($key,array('default'=>$value[1],'sanitize_callback'=>'sanitize_hex_color')); $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize,$key,array('section'=>'forma_home','label'=>$value[0]))); }
 }
 add_action('customize_register','forma_customizer');
 function forma_card() { get_template_part('template-parts/card'); }
@@ -47,11 +47,11 @@ add_action('after_setup_theme','forma_wc_integration');
 
 function forma_studio_fields( $c ) {
  $fields = array(
-  'forma_brand' => array( __( 'Marchio testuale', 'forma-studio' ), '' ),
-  'forma_kicker' => array( __( 'Sopratitolo copertina', 'forma-studio' ), __( 'Design consapevole. Visioni concrete.', 'forma-studio' ) ),
-  'forma_cta_title' => array( __( 'Titolo invito finale', 'forma-studio' ), __( 'Le cose belle iniziano da una conversazione.', 'forma-studio' ) ),
-  'forma_contact_url' => array( __( 'URL contatto', 'forma-studio' ), '' ),
-  'forma_approach_title' => array( __( 'Titolo approccio', 'forma-studio' ), __( 'La bellezza funziona. Quando ha qualcosa da raccontare.', 'forma-studio' ) ),
+  'forma_brand' => array( __( 'Text brand', 'forma-studio' ), '' ),
+  'forma_kicker' => array( __( 'Cover eyebrow text', 'forma-studio' ), __( 'Thoughtful design. Clear visions.', 'forma-studio' ) ),
+  'forma_cta_title' => array( __( 'Closing call to action title', 'forma-studio' ), __( 'Good things start with a conversation.', 'forma-studio' ) ),
+  'forma_contact_url' => array( __( 'Contact URL', 'forma-studio' ), '' ),
+  'forma_approach_title' => array( __( 'Approach title', 'forma-studio' ), __( 'Beauty works when it has a story to tell.', 'forma-studio' ) ),
  );
  foreach ( $fields as $key => $value ) {
   $is_url = 'forma_contact_url' === $key;
@@ -63,7 +63,7 @@ add_action( 'customize_register', 'forma_studio_fields' );
 
 require_once get_template_directory().'/inc/shop.php';
 
-function forma_landing_pattern(){register_block_pattern('forma/landing-completa',array('title'=>__('Landing Forma completa','forma-studio'),'description'=>__('Copertina, presentazione, servizi, metodo e contatti. Tutte le sezioni sono modificabili.','forma-studio'),'categories'=>array('featured'),'content'=>forma_landing_pattern_content()));}
+function forma_landing_pattern(){register_block_pattern('forma/landing-completa',array('title'=>__('Complete Forma landing page','forma-studio'),'description'=>__('Cover, introduction, services, approach and contact details. All sections are editable.','forma-studio'),'categories'=>array('featured'),'content'=>forma_landing_pattern_content()));}
 add_action('init','forma_landing_pattern');
 
 require_once get_template_directory().'/inc/welcome.php';
@@ -78,7 +78,7 @@ require_once get_template_directory().'/inc/blog.php';
 require_once get_template_directory().'/inc/quality.php';
 
 function forma_landing_pattern_content(){
- $file=strpos(determine_locale(), 'en_') === 0?'landing-content-en.html':'landing-content.html';
+ $file='landing-content-en.html';
  return file_get_contents(get_template_directory().'/patterns/'.$file);
 }
 require_once get_template_directory().'/inc/thub.php';
