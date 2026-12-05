@@ -3,8 +3,8 @@
  * One place that turns a link typed into a block field into a real URL.
  *
  * - App shortcuts (#book, #quote, #track, #login, #signup) go to this
- *   site's app, built from Site Settings > App URL in T-Hub Core. If the
- *   App URL is empty, they fall back to the Contact page so no button is
+ *   site's app, app.<site domain> by default (see thub_app_url() in T-Hub Core). If
+ *   T-Hub Core is off, they fall back to the Contact page so no button is
  *   ever dead.
  * - Site paths like /contact/ get this site's home URL in front, so they
  *   work on subdirectory and subdomain networks alike.

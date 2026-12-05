@@ -1,7 +1,7 @@
 <?php
 /**
  * Header Log in / Sign up buttons. The links go to this site's app
- * (Site Settings > App URL), so nothing here changes per customer.
+ * (app.<site domain>, from T-Hub Core), so nothing here changes per customer.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

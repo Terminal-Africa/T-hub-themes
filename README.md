@@ -26,7 +26,7 @@ This writes `dist/bole-<version>.zip` and `dist/thub-core-<version>.zip`.
 ## Set up a customer site
 
 1. Appearance > Themes: activate **Bole**. Starter pages, six services and the main menu are created automatically.
-2. Site Settings: fill in contact details, **App URL** (e.g. `https://app.example.com`), the WPForms shortcode and the legal details.
+2. Site Settings: fill in contact details, the WPForms shortcode and the legal details. The app address is worked out automatically as `app.<site domain>`; only set **App URL** to override it.
 3. Appearance > Editor > Styles: set colours and fonts. Site Identity: upload the logo.
 4. Edit the page copy in each section block and the services under Services.
 
@@ -34,7 +34,7 @@ Full onboarding steps will live in `docs/onboarding.md`.
 
 ## Link shortcuts in block fields
 
-Any button URL field accepts these, and they point at the site's app:
+Any button URL field accepts these, and they point at the site's app, which is `https://app.<site domain>` unless Site Settings > App URL overrides it:
 
 | Type | Goes to |
 | --- | --- |
@@ -44,4 +44,4 @@ Any button URL field accepts these, and they point at the site's app:
 | `#login` | App URL `/auth/login` |
 | `#signup` | App URL `/auth/register` |
 
-Site paths like `/contact/` get the site's address in front automatically. If App URL is empty, the shortcuts go to the Contact page.
+Site paths like `/contact/` get the site's address in front automatically. 

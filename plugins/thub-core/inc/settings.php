@@ -119,10 +119,10 @@ add_action( 'acf/init', function () {
 			],
 			[
 				'key'   => 'field_ss_app_url',
-				'label' => 'App URL',
+				'label' => 'App URL (override)',
 				'name'  => 'app_url',
 				'type'  => 'url',
-				'instructions' => 'This customer\'s T-Hub app, e.g. https://app.example.com. Buttons for Book, Get a quote, Track, Log in and Sign up are built from it. Leave blank and those buttons go to the Contact page.',
+				'instructions' => 'Leave blank in most cases: the app is assumed to be at app.<this site\'s domain>, e.g. https://app.example.com. Only fill this in if the app lives somewhere else, or while the site is still on a temporary address before its domain is mapped.',
 			],
 			[
 				'key'   => 'field_ss_tab_form',
@@ -201,11 +201,32 @@ function thub_app_paths() {
 }
 
 /**
+ * This site's app address. T-Hub apps always live at app.<site domain>,
+ * so for https://www.example.com this is https://app.example.com. The
+ * App URL setting overrides it, e.g. while a site is still on a
+ * temporary network address before its own domain is mapped.
+ */
+function thub_app_url() {
+	$override = untrailingslashit( trim( (string) thub_site_setting( 'app_url', '' ) ) );
+	if ( '' !== $override ) {
+		return $override;
+	}
+
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( ! $host ) {
+		return '';
+	}
+	$host = preg_replace( '/^www\./i', '', $host );
+
+	return apply_filters( 'thub_app_url', 'https://app.' . $host, $host );
+}
+
+/**
  * Full URL for one app page on this site, e.g. thub_app_link( 'track' ).
  * Returns '' when the App URL is not set or the key is unknown.
  */
 function thub_app_link( $key ) {
-	$base  = untrailingslashit( (string) thub_site_setting( 'app_url', '' ) );
+	$base  = thub_app_url();
 	$paths = thub_app_paths();
 
 	if ( '' === $base || ! isset( $paths[ $key ] ) ) {
