@@ -192,11 +192,11 @@ function thub_site_setting( $field, $default = '' ) {
  */
 function thub_app_paths() {
 	return apply_filters( 'thub_app_paths', [
-		'book'   => '/',
-		'quote'  => '/quote',
+		'book'   => '/shipments/book',
+		'quote'  => '/quotes',
 		'track'  => '/track',
-		'login'  => '/login',
-		'signup' => '/signup',
+		'login'  => '/auth/login',
+		'signup' => '/auth/register',
 	] );
 }
 

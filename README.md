@@ -38,10 +38,10 @@ Any button URL field accepts these, and they point at the site's app:
 
 | Type | Goes to |
 | --- | --- |
-| `#book` | App URL `/` |
-| `#quote` | App URL `/quote` |
+| `#book` | App URL `/shipments/book` |
+| `#quote` | App URL `/quotes` |
 | `#track` | App URL `/track` |
-| `#login` | App URL `/login` |
-| `#signup` | App URL `/signup` |
+| `#login` | App URL `/auth/login` |
+| `#signup` | App URL `/auth/register` |
 
 Site paths like `/contact/` get the site's address in front automatically. If App URL is empty, the shortcuts go to the Contact page.
