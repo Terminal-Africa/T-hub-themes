@@ -17,7 +17,7 @@ function forma_design_fields(){
  'forma_body_size'=>array('typography',__('Base text size (px)','forma-studio'),'range',14,array(12,20,1)),
  'forma_heading_size'=>array('typography',__('Cover heading size (px)','forma-studio'),'range',82,array(48,112,2)),
  'forma_site_width'=>array('layout',__('Maximum site width (px)','forma-studio'),'range',1420,array(1120,1920,20)),
- 'forma_button_radius'=>array('layout',__('Button corner radius (px)','forma-studio'),'range',0,array(0,24,1)),
+ 'forma_button_radius'=>array('layout',__('Button corner radius (px)','forma-studio'),'range',8,array(0,24,1)),
  'forma_header_layout'=>array('header',__('Header layout','forma-studio'),'select','inline',array('inline'=>__('Logo on the left, inline menu','forma-studio'),'centered'=>__('Centered logo and menu','forma-studio'))),
  'forma_header_sticky'=>array('header',__('Keep header visible while scrolling','forma-studio'),'checkbox',true),
  'forma_logo_width'=>array('header',__('Maximum logo image width (px)','forma-studio'),'range',180,array(80,300,10)),
