@@ -2,6 +2,7 @@
 
 ## 2026-12-21
 
+- lekki 1.9.1: Appearance > Menus has a "T-Hub app links" box with Track a package, Get a quote, Book a shipment, Log in and Sign up. Each points to the site's app (app.<domain>) automatically.
 - bole 2.2.0 and lekki 1.9.0: new FAQ page, built from editable blocks, with questions grouped by topic (booking and prices, pickup and delivery, tracking, payments, international and customs) and a contact call to action. Created on the next wp-admin visit when the site has no FAQ page; an existing FAQ page made with Elementor or the other theme appears in the layout notice. Also available as the T-Hub FAQ page pattern.
 - bole 2.2.0: the hero background is animated: a glowing dot travels slowly along each dotted route (16 to 20 seconds a trip). It stops for visitors who turn off motion in their device settings. Sites that replaced the hero image with a photo are not affected.
 - lekki 1.8.1: pages built with Elementor (Home, About, Services or What we offer, Contact, Contact us or Get in touch) show up in the wp-admin notice too, and the button turns them into the theme's editable block layout. Elementor's own data is kept, so Edit with Elementor can bring a design back.

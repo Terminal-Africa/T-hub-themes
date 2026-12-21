@@ -551,3 +551,41 @@ add_action(
 		exit;
 	}
 );
+
+/*
+ * Appearance > Menus: a "T-Hub app links" box. Each link is saved as a
+ * shortcut (#track, #quote...) and points to app.<site domain> when shown,
+ * so it follows the site's domain and App URL setting automatically.
+ */
+add_action(
+	'admin_head-nav-menus.php',
+	static function () {
+		add_meta_box( 'thub-app-links', __( 'T-Hub app links', 'forma-studio' ), 'thub_lekki_app_links_box', 'nav-menus', 'side', 'high' );
+	}
+);
+
+function thub_lekki_app_links_box() {
+	$links = array(
+		'#track'  => __( 'Track a package', 'forma-studio' ),
+		'#quote'  => __( 'Get a quote', 'forma-studio' ),
+		'#book'   => __( 'Book a shipment', 'forma-studio' ),
+		'#login'  => __( 'Log in', 'forma-studio' ),
+		'#signup' => __( 'Sign up', 'forma-studio' ),
+	);
+	echo '<p class="description">' . esc_html__( 'These open the right page on this site\'s app (app.your-domain). You can rename them after adding.', 'forma-studio' ) . '</p>';
+	echo '<div id="posttype-thub-app" class="posttypediv"><div id="tabs-panel-thub-app" class="tabs-panel tabs-panel-active"><ul id="thub-app-checklist" class="categorychecklist form-no-clear">';
+	$i = -1;
+	foreach ( $links as $url => $title ) {
+		$target = thub_lekki_link( $url );
+		printf(
+			'<li><label class="menu-item-title"><input type="checkbox" class="menu-item-checkbox" name="menu-item[%1$d][menu-item-object-id]" value="%1$d"> %2$s</label> <small style="color:#787c82">%5$s</small><input type="hidden" class="menu-item-type" name="menu-item[%1$d][menu-item-type]" value="custom"><input type="hidden" class="menu-item-title" name="menu-item[%1$d][menu-item-title]" value="%3$s"><input type="hidden" class="menu-item-url" name="menu-item[%1$d][menu-item-url]" value="%4$s"><input type="hidden" class="menu-item-classes" name="menu-item[%1$d][menu-item-classes]" value=""></li>',
+			(int) $i,
+			esc_html( $title ),
+			esc_attr( $title ),
+			esc_attr( $url ),
+			esc_html( preg_replace( '#^https?://#', '', (string) $target ) )
+		);
+		$i--;
+	}
+	echo '</ul></div><p class="button-controls wp-clearfix" data-items-type="posttype-thub-app"><span class="list-controls hide-if-no-js"><input type="checkbox" id="thub-app-select-all" class="select-all"> <label for="thub-app-select-all">' . esc_html__( 'Select all', 'forma-studio' ) . '</label></span><span class="add-to-menu"><input type="submit" class="button submit-add-to-menu right" value="' . esc_attr__( 'Add to Menu', 'forma-studio' ) . '" name="add-post-type-menu-item" id="submit-posttype-thub-app"><span class="spinner"></span></span></p></div>';
+}
