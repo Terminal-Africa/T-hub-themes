@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21
+
+- lekki 1.8.0: switching between Lekki and Bole now swaps the Home, About, Services and Contact pages to the new theme's own layout on the next wp-admin visit, when they still hold the other theme's untouched layout (old version kept as a revision). If those pages were edited, wp-admin shows a notice with a "Use this theme's page layouts" button instead. Bole needs no update for this.
+
 ## 2026-12-05 (Lekki)
 
 - bole 2.1.0: its own design, based on the layout of the Roofing Maintenance Company theme (GPL): white header with centred menu, photo hero with rating and split headline, About with image badges and checklist, dark vision and mission cards, service cards with icons, navy How it works band, testimonial grid with a featured quote, FAQ cards, navy page banners and a dark footer with a quote card. Navy, orange and grey palette, Plus Jakarta Sans and Inter. Hero and About images are placeholders each site replaces in the editor. Still built on Lekki (pages, T-Hub blocks, Customizer).

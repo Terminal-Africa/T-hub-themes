@@ -322,14 +322,17 @@ function thub_lekki_activate() {
 		'privacy-policy' => array( __( 'Privacy Policy', 'forma-studio' ), '', '<!-- wp:thub/legal /-->' ),
 		'terms-of-use'   => array( __( 'Terms of Use', 'forma-studio' ), '', '<!-- wp:thub/legal {"type":"terms"} /-->' ),
 	);
-	$ids = array();
+	$layouts = array( 'home' => 'landing-thub', 'about' => 'page-about', 'services' => 'page-services', 'contact' => 'page-contact' );
+	$ids     = array();
 	foreach ( $pages as $slug => $page ) {
-		$existing = get_page_by_path( $slug );
+		$existing = 'home' === $slug && get_option( 'page_on_front' ) ? get_post( (int) get_option( 'page_on_front' ) ) : null;
+		$existing = $existing ? $existing : get_page_by_path( $slug );
 		if ( $existing ) {
 			$ids[ $slug ] = $existing->ID;
-			// Pages made by the Bole theme are built from ACF blocks that only
-			// Bole registers. Swap them for Lekki content; WordPress keeps the
-			// old version as a revision, so switching back can restore it.
+			// Swap content the theme itself made for this theme's layout:
+			// pages from the old ACF-block theme, old starter text, and the
+			// untouched layout of another T-Hub theme (Lekki <-> Bole).
+			// WordPress keeps the old version as a revision.
 			$old_seeds   = array(
 				'about'    => 'Tell your story here: how long you have been shipping, what you specialise in, and why customers trust you.',
 				'services' => "<!-- wp:shortcode -->\n[thub_services]\n<!-- /wp:shortcode -->",
@@ -337,18 +340,9 @@ function thub_lekki_activate() {
 			);
 			$old_seed    = isset( $old_seeds[ $slug ] ) && ( trim( $existing->post_content ) === $old_seeds[ $slug ] || ( 'about' === $slug && false !== strpos( $existing->post_content, $old_seeds['about'] ) && strlen( $existing->post_content ) < 300 ) );
 			$old_landing = 'home' === $slug && false !== strpos( $existing->post_content, 'forma-landing-hero wrap' ) && false !== strpos( $existing->post_content, 'Tell your story here' );
-			if ( $old_seed || $old_landing || false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
-				wp_update_post(
-					array(
-						'ID'           => $existing->ID,
-						'post_content' => $page[2],
-					)
-				);
-				if ( $page[1] ) {
-					update_post_meta( $existing->ID, '_wp_page_template', $page[1] );
-				} else {
-					delete_post_meta( $existing->ID, '_wp_page_template' );
-				}
+			$other_theme = isset( $layouts[ $slug ] ) && thub_lekki_is_other_layout( $existing->post_content ) && thub_lekki_is_default_layout( $existing->post_content, $layouts[ $slug ] );
+			if ( $old_seed || $old_landing || $other_theme || false !== strpos( $existing->post_content, '<!-- wp:acf/' ) ) {
+				thub_lekki_apply_layout( $existing->ID, $page[2], $page[1] );
 			}
 			continue;
 		}
@@ -401,7 +395,7 @@ add_action( 'after_switch_theme', 'thub_lekki_activate' );
  * default pages reach sites where Lekki is already active.
  */
 function thub_lekki_maybe_setup() {
-	$version = '1.5.0';
+	$version = '1.8.0';
 	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}
@@ -412,3 +406,124 @@ function thub_lekki_maybe_setup() {
 	set_theme_mod( 'thub_lekki_setup', $version );
 }
 add_action( 'admin_init', 'thub_lekki_maybe_setup' );
+
+/*
+ * Page layouts across T-Hub themes. Lekki and its child themes (like Bole)
+ * each ship their own page layouts in patterns/. When a site switches theme,
+ * pages still holding the other theme's untouched layout are swapped on the
+ * next wp-admin visit; edited ones get a notice with a one-click switch.
+ */
+
+/** Which theme's layout a page holds: 'bole', 'lekki' or '' (none we know). */
+function thub_lekki_layout_owner( $content ) {
+	if ( false !== strpos( $content, 'bole-' ) ) {
+		return 'bole';
+	}
+	if ( false !== strpos( $content, 'thub-hero' ) || false !== strpos( $content, 'thub-page-hero' ) ) {
+		return 'lekki';
+	}
+	return '';
+}
+
+/** The layout family of the active theme. */
+function thub_lekki_current_layout() {
+	$child = get_stylesheet_directory();
+	return ( get_template_directory() !== $child && file_exists( $child . '/patterns/landing-thub.html' ) ) ? 'bole' : 'lekki';
+}
+
+function thub_lekki_is_other_layout( $content ) {
+	$owner = thub_lekki_layout_owner( $content );
+	return '' !== $owner && thub_lekki_current_layout() !== $owner;
+}
+
+/** True when the content is one of the themes' layouts, unchanged. */
+function thub_lekki_is_default_layout( $content, $name ) {
+	$norm = static function ( $html ) {
+		return preg_replace( '/\s+/', '', (string) $html );
+	};
+	$have = $norm( $content );
+	$uris = array_unique( array( get_stylesheet_directory_uri(), get_template_directory_uri(), content_url( 'themes/bole' ), content_url( 'themes/lekki' ) ) );
+	$dirs = array_unique( array( get_stylesheet_directory(), get_template_directory(), get_theme_root() . '/bole', get_theme_root() . '/lekki' ) );
+	foreach ( $dirs as $dir ) {
+		$file = $dir . '/patterns/' . $name . '.html';
+		if ( ! file_exists( $file ) ) {
+			continue;
+		}
+		$raw = (string) file_get_contents( $file );
+		foreach ( $uris as $uri ) {
+			$html = str_replace( '{{theme_uri}}', $uri, $raw );
+			if ( $have === $norm( $html ) || $have === $norm( str_replace( '<!-- wp:thub/services /-->', '<!-- wp:thub/services {"compact":true} /-->', $html ) ) ) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+function thub_lekki_apply_layout( $id, $content, $template = 'template-landing.php' ) {
+	wp_update_post( array( 'ID' => $id, 'post_content' => $content ) );
+	if ( $template ) {
+		update_post_meta( $id, '_wp_page_template', $template );
+	} else {
+		delete_post_meta( $id, '_wp_page_template' );
+	}
+}
+
+/** Main pages that still hold another theme's layout. */
+function thub_lekki_pages_with_other_layout() {
+	$out  = array();
+	$home = get_option( 'page_on_front' ) ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( 'home' );
+	$map  = array(
+		'landing-thub'  => $home,
+		'page-about'    => get_page_by_path( 'about' ),
+		'page-services' => get_page_by_path( 'services' ),
+		'page-contact'  => get_page_by_path( 'contact' ),
+	);
+	foreach ( $map as $name => $post ) {
+		if ( $post && 'page' === $post->post_type && thub_lekki_is_other_layout( $post->post_content ) ) {
+			$out[ $name ] = $post;
+		}
+	}
+	return $out;
+}
+
+add_action(
+	'admin_notices',
+	static function () {
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			return;
+		}
+		if ( isset( $_GET['thub_layouts'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Done. Your main pages now use this theme\'s layout. The previous versions are in each page\'s Revisions.', 'forma-studio' ) . '</p></div>';
+			return;
+		}
+		$pages = thub_lekki_pages_with_other_layout();
+		if ( ! $pages ) {
+			return;
+		}
+		$titles = implode( ', ', wp_list_pluck( $pages, 'post_title' ) );
+		$url    = wp_nonce_url( admin_url( 'admin-post.php?action=thub_lekki_use_layouts' ), 'thub_lekki_use_layouts' );
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html( sprintf( /* translators: %s: theme name */ __( 'These pages still use the previous theme\'s layout, not %s\'s:', 'forma-studio' ), wp_get_theme()->get( 'Name' ) ) ) . '</strong> ' . esc_html( $titles ) . '</p><p>' . esc_html__( 'Switching replaces their content with this theme\'s layout. Any text you changed on them is replaced too, but the current version stays in each page\'s Revisions.', 'forma-studio' ) . '</p><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Use this theme\'s page layouts', 'forma-studio' ) . '</a></p></div>';
+	}
+);
+
+add_action(
+	'admin_post_thub_lekki_use_layouts',
+	static function () {
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'forma-studio' ) );
+		}
+		check_admin_referer( 'thub_lekki_use_layouts' );
+		foreach ( thub_lekki_pages_with_other_layout() as $name => $post ) {
+			$content = thub_lekki_pattern_file( $name );
+			if ( 'landing-thub' === $name ) {
+				$content = str_replace( '<!-- wp:thub/services /-->', '<!-- wp:thub/services {"compact":true} /-->', $content );
+			}
+			if ( '' !== $content ) {
+				thub_lekki_apply_layout( $post->ID, $content );
+			}
+		}
+		wp_safe_redirect( add_query_arg( 'thub_layouts', '1', wp_get_referer() ? wp_get_referer() : admin_url() ) );
+		exit;
+	}
+);
