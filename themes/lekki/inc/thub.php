@@ -469,18 +469,37 @@ function thub_lekki_apply_layout( $id, $content, $template = 'template-landing.p
 	}
 }
 
-/** Main pages that still hold another theme's layout. */
+/** The first page that exists at one of these addresses. */
+function thub_lekki_first_page( $slugs ) {
+	foreach ( $slugs as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page ) {
+			return $page;
+		}
+	}
+	return null;
+}
+
+/** True when Elementor builds the page (its content lives in Elementor, not the page). */
+function thub_lekki_is_elementor_page( $id ) {
+	return 'builder' === get_post_meta( $id, '_elementor_edit_mode', true );
+}
+
+/**
+ * Main pages that still hold another theme's layout, or that were built with
+ * Elementor (which Lekki and Bole don't style; their pages are block pages).
+ */
 function thub_lekki_pages_with_other_layout() {
 	$out  = array();
 	$home = get_option( 'page_on_front' ) ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( 'home' );
 	$map  = array(
 		'landing-thub'  => $home,
-		'page-about'    => get_page_by_path( 'about' ),
-		'page-services' => get_page_by_path( 'services' ),
-		'page-contact'  => get_page_by_path( 'contact' ),
+		'page-about'    => thub_lekki_first_page( array( 'about', 'about-us' ) ),
+		'page-services' => thub_lekki_first_page( array( 'services', 'what-we-offer' ) ),
+		'page-contact'  => thub_lekki_first_page( array( 'contact', 'contact-us', 'get-in-touch' ) ),
 	);
 	foreach ( $map as $name => $post ) {
-		if ( $post && 'page' === $post->post_type && thub_lekki_is_other_layout( $post->post_content ) ) {
+		if ( $post && 'page' === $post->post_type && ( thub_lekki_is_other_layout( $post->post_content ) || thub_lekki_is_elementor_page( $post->ID ) ) ) {
 			$out[ $name ] = $post;
 		}
 	}
@@ -503,7 +522,7 @@ add_action(
 		}
 		$titles = implode( ', ', wp_list_pluck( $pages, 'post_title' ) );
 		$url    = wp_nonce_url( admin_url( 'admin-post.php?action=thub_lekki_use_layouts' ), 'thub_lekki_use_layouts' );
-		echo '<div class="notice notice-warning"><p><strong>' . esc_html( sprintf( /* translators: %s: theme name */ __( 'These pages still use the previous theme\'s layout, not %s\'s:', 'forma-studio' ), wp_get_theme()->get( 'Name' ) ) ) . '</strong> ' . esc_html( $titles ) . '</p><p>' . esc_html__( 'Switching replaces their content with this theme\'s layout. Any text you changed on them is replaced too, but the current version stays in each page\'s Revisions.', 'forma-studio' ) . '</p><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Use this theme\'s page layouts', 'forma-studio' ) . '</a></p></div>';
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html( sprintf( /* translators: %s: theme name */ __( 'These pages use Elementor or the previous theme\'s layout, not %s\'s, so they may look empty or out of place:', 'forma-studio' ), wp_get_theme()->get( 'Name' ) ) ) . '</strong> ' . esc_html( $titles ) . '</p><p>' . esc_html__( 'Switching gives them this theme\'s editable layout. Text you changed on them is replaced, but the current version stays in each page\'s Revisions. Elementor designs are kept too: choose Edit with Elementor on the page to bring one back.', 'forma-studio' ) . '</p><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Use this theme\'s page layouts', 'forma-studio' ) . '</a></p></div>';
 	}
 );
 
@@ -521,6 +540,9 @@ add_action(
 			}
 			if ( '' !== $content ) {
 				thub_lekki_apply_layout( $post->ID, $content );
+				// Hand the page back to the block editor. Elementor's own data
+				// (_elementor_data) stays, so Edit with Elementor can restore it.
+				delete_post_meta( $post->ID, '_elementor_edit_mode' );
 			}
 		}
 		wp_safe_redirect( add_query_arg( 'thub_layouts', '1', wp_get_referer() ? wp_get_referer() : admin_url() ) );

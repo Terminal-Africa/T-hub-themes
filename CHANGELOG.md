@@ -2,6 +2,7 @@
 
 ## 2026-12-21
 
+- lekki 1.8.1: pages built with Elementor (Home, About, Services or What we offer, Contact, Contact us or Get in touch) show up in the wp-admin notice too, and the button turns them into the theme's editable block layout. Elementor's own data is kept, so Edit with Elementor can bring a design back.
 - lekki 1.8.0: switching between Lekki and Bole now swaps the Home, About, Services and Contact pages to the new theme's own layout on the next wp-admin visit, when they still hold the other theme's untouched layout (old version kept as a revision). If those pages were edited, wp-admin shows a notice with a "Use this theme's page layouts" button instead. Bole needs no update for this.
 
 ## 2026-12-05 (Lekki)
