@@ -283,7 +283,7 @@ function thub_lekki_pattern_file( $name ) {
 	return '';
 }
 function thub_lekki_patterns() {
-	foreach ( array( 'page-about' => __( 'T-Hub About page', 'forma-studio' ), 'page-services' => __( 'T-Hub Services page', 'forma-studio' ), 'page-contact' => __( 'T-Hub Contact page', 'forma-studio' ) ) as $name => $title ) {
+	foreach ( array( 'page-about' => __( 'T-Hub About page', 'forma-studio' ), 'page-services' => __( 'T-Hub Services page', 'forma-studio' ), 'page-contact' => __( 'T-Hub Contact page', 'forma-studio' ), 'page-faq' => __( 'T-Hub FAQ page', 'forma-studio' ) ) as $name => $title ) {
 		register_block_pattern( 'thub/lekki-' . $name, array( 'title' => $title, 'categories' => array( 'featured' ), 'content' => thub_lekki_pattern_file( $name ) ) );
 	}
 	register_block_pattern(
@@ -319,10 +319,11 @@ function thub_lekki_activate() {
 		'about'          => array( __( 'About', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-about' ) ),
 		'services'       => array( __( 'Services', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-services' ) ),
 		'contact'        => array( __( 'Contact', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-contact' ) ),
+		'faq'            => array( __( 'FAQ', 'forma-studio' ), 'template-landing.php', thub_lekki_pattern_file( 'page-faq' ) ),
 		'privacy-policy' => array( __( 'Privacy Policy', 'forma-studio' ), '', '<!-- wp:thub/legal /-->' ),
 		'terms-of-use'   => array( __( 'Terms of Use', 'forma-studio' ), '', '<!-- wp:thub/legal {"type":"terms"} /-->' ),
 	);
-	$layouts = array( 'home' => 'landing-thub', 'about' => 'page-about', 'services' => 'page-services', 'contact' => 'page-contact' );
+	$layouts = array( 'home' => 'landing-thub', 'about' => 'page-about', 'services' => 'page-services', 'contact' => 'page-contact', 'faq' => 'page-faq' );
 	$ids     = array();
 	foreach ( $pages as $slug => $page ) {
 		$existing = 'home' === $slug && get_option( 'page_on_front' ) ? get_post( (int) get_option( 'page_on_front' ) ) : null;
@@ -395,7 +396,7 @@ add_action( 'after_switch_theme', 'thub_lekki_activate' );
  * default pages reach sites where Lekki is already active.
  */
 function thub_lekki_maybe_setup() {
-	$version = '1.8.0';
+	$version = '1.9.0';
 	if ( get_theme_mod( 'thub_lekki_setup' ) === $version || ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}
@@ -497,6 +498,7 @@ function thub_lekki_pages_with_other_layout() {
 		'page-about'    => thub_lekki_first_page( array( 'about', 'about-us' ) ),
 		'page-services' => thub_lekki_first_page( array( 'services', 'what-we-offer' ) ),
 		'page-contact'  => thub_lekki_first_page( array( 'contact', 'contact-us', 'get-in-touch' ) ),
+		'page-faq'      => thub_lekki_first_page( array( 'faq', 'faqs' ) ),
 	);
 	foreach ( $map as $name => $post ) {
 		if ( $post && 'page' === $post->post_type && ( thub_lekki_is_other_layout( $post->post_content ) || thub_lekki_is_elementor_page( $post->ID ) ) ) {
