@@ -1,0 +1,1030 @@
+msgid ""
+msgstr "Project-Id-Version: Forma Studio 0.10.0\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: inc/welcome.php
+msgid "01 / EDITORIALE"
+msgstr ""
+
+#: home.php
+msgid "01 / Pensiero essenziale"
+msgstr ""
+
+#: inc/welcome.php
+msgid "02 / AZIENDALE"
+msgstr ""
+
+#: home.php
+msgid "02 / Cura progettuale"
+msgstr ""
+
+#: inc/welcome.php
+msgid "03 / ECOMMERCE"
+msgstr ""
+
+#: inc/blog.php
+msgid "A destra"
+msgstr ""
+
+#: inc/blog.php
+msgid "A sinistra"
+msgstr ""
+
+#: template-landing.php
+msgid "Aggiungi le sezioni della tua landing dall’editor: apri Pattern e cerca Landing Forma completa."
+msgstr ""
+
+#: inc/blog.php
+msgid "Altre storie, nuove prospettive."
+msgstr ""
+
+#: home.php
+msgid "Appunti dal nostro mondo"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Apri il sito"
+msgstr ""
+
+#: header.php
+msgid "Apri menu"
+msgstr ""
+
+#: inc/quality.php
+msgid "Apri o chiudi il sottomenu"
+msgstr ""
+
+#: inc/design.php
+msgid "Arrotondamento pulsanti (px)"
+msgstr ""
+
+#: inc/design.php
+msgid "Aspetto globale di blog, landing e negozio. I valori iniziali mantengono il design Forma."
+msgstr ""
+
+#: inc/blog.php
+msgid "Avatar di %s"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Benvenuto in Forma"
+msgstr ""
+
+#: inc/design.php
+msgid "Bordi e separatori"
+msgstr ""
+
+#: header.php
+msgid "Carrello"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Categorie, archivi e ricerca"
+msgstr ""
+
+#: sidebar-blog.php
+msgid "Cerca una storia"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Chiedi a un amministratore di attivare WooCommerce."
+msgstr ""
+
+#: inc/shop.php template-parts/shop-hero.php
+msgid "Circondati di ciò che ti"
+msgstr ""
+
+#: inc/blog.php
+msgid "Colonne della griglia su desktop"
+msgstr ""
+
+#: inc/design.php
+msgid "Colore accento"
+msgstr ""
+
+#: functions.php
+msgid "Colore sfondo"
+msgstr ""
+
+#: functions.php
+msgid "Colore testo"
+msgstr ""
+
+#: inc/design.php
+msgid "Colore testo e titoli"
+msgstr ""
+
+#: inc/blog.php
+msgid "Compatto, contenuto centrato"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Configura Forma"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Configura la pagina Negozio"
+msgstr ""
+
+#: inc/design.php
+msgid "Contenuti centrati"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Contenuti del footer"
+msgstr ""
+
+#: inc/blog.php
+msgid "Continua a esplorare"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Copertina del blog"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Copertina e catalogo coordinati"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Copertina editoriale e articoli organizzati in una griglia pulita."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Copertina personalizzabile"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Copertina, presentazione e servizi"
+msgstr ""
+
+#: functions.php
+msgid "Copertina, presentazione, servizi, metodo e contatti. Tutte le sezioni sono modificabili."
+msgstr ""
+
+#: inc/design.php
+msgid "Copyright: usa {anno} e {sito}"
+msgstr ""
+
+#: functions.php home.php
+msgid "Crediamo nelle cose fatte bene. Nei dettagli che fanno la differenza, nelle idee che durano e nelle connessioni che nascono da una visione condivisa."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Dai il tuo carattere al sito"
+msgstr ""
+
+#: sidebar-blog.php
+msgid "Dal journal"
+msgstr ""
+
+#: inc/shop.php
+msgid "Descrizione collezione"
+msgstr ""
+
+#: footer.php
+msgid "Design Forma"
+msgstr ""
+
+#: functions.php template-parts/hero.php
+msgid "Design consapevole. Visioni concrete."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Diamo forma"
+msgstr ""
+
+#: inc/design.php
+msgid "Dimensione testo di base (px)"
+msgstr ""
+
+#: inc/design.php
+msgid "Dimensione titoli di copertina (px)"
+msgstr ""
+
+#: inc/design.php
+msgid "Disposizione footer"
+msgstr ""
+
+#: inc/design.php
+msgid "Disposizione header"
+msgstr ""
+
+#: inc/blog.php
+msgid "Due"
+msgstr ""
+
+#: inc/blog.php
+msgid "Due colonne"
+msgstr ""
+
+#: template-parts/hero.php template-parts/shop-hero.php
+msgid "ESTETICA / ESSENZIALITÀ / EQUILIBRIO"
+msgstr ""
+
+#: inc/blog.php
+msgid "Editoriale, copertina ampia"
+msgstr ""
+
+#: inc/blog.php
+msgid "Elenco"
+msgstr ""
+
+#: inc/design.php
+msgid "Email di contatto"
+msgstr ""
+
+#: functions.php search.php
+msgid "Esplora"
+msgstr ""
+
+#: template-parts/hero.php
+msgid "Esplora i progetti"
+msgstr ""
+
+#: archive.php functions.php
+msgid "Esplora il journal"
+msgstr ""
+
+#: home.php
+msgid "Esplora il journal ↗"
+msgstr ""
+
+#: sidebar-blog.php
+msgid "Esplora le categorie"
+msgstr ""
+
+#: inc/design.php
+msgid "Facebook: URL completo"
+msgstr ""
+
+#: inc/design.php
+msgid "Font dei titoli"
+msgstr ""
+
+#: inc/design.php
+msgid "Font del testo"
+msgstr ""
+
+#: inc/design.php inc/welcome.php
+msgid "Font e dimensioni"
+msgstr ""
+
+#: functions.php
+msgid "Footer"
+msgstr ""
+
+#: inc/design.php inc/welcome.php
+msgid "Footer, contatti e social"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Forma Studio"
+msgstr ""
+
+#: home.php
+msgid "Forma è il nostro modo di guardare il mondo: aperto, essenziale, sempre in evoluzione."
+msgstr ""
+
+#: inc/blog.php
+msgid "Forma: blog e articoli"
+msgstr ""
+
+#: functions.php
+msgid "Forma: copertina e colori"
+msgstr ""
+
+#: inc/design.php
+msgid "Forma: design"
+msgstr ""
+
+#: inc/shop.php
+msgid "Forma: negozio"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Gestisci gli articoli"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Gestisci i prodotti"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Grafica del negozio"
+msgstr ""
+
+#: inc/blog.php
+msgid "Griglia"
+msgstr ""
+
+#: inc/design.php
+msgid "Header e navigazione"
+msgstr ""
+
+#: functions.php
+msgid "Home"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Homepage attuale: %s"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Homepage configurata. I contenuti esistenti sono stati conservati."
+msgstr ""
+
+#: comments.php
+msgid "I commenti sono chiusi."
+msgstr ""
+
+#: inc/welcome.php
+msgid "I pulsanti qui sotto cambiano la homepage. Articoli, pagine e prodotti non vengono eliminati. Nessun contenuto demo viene importato automaticamente."
+msgstr ""
+
+#: template-parts/hero.php
+msgid "IN PRIMO PIANO / INTERIOR DESIGN"
+msgstr ""
+
+#: home.php index.php
+msgid "Idee da portare con sé."
+msgstr ""
+
+#: home.php
+msgid "Identità."
+msgstr ""
+
+#: index.php
+msgid "Il journal"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Il modello landing non è disponibile."
+msgstr ""
+
+#: functions.php
+msgid "Il nostro approccio"
+msgstr ""
+
+#: template-parts/hero.php
+msgid "Il nostro mondo"
+msgstr ""
+
+#: template-parts/shop-hero.php
+msgid "Il nostro mondo ↗"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Il tuo sito, nella sua forma."
+msgstr ""
+
+#: functions.php
+msgid "Immagine copertina"
+msgstr ""
+
+#: inc/shop.php
+msgid "Immagine copertina negozio"
+msgstr ""
+
+#: template-parts/hero.php template-parts/shop-hero.php
+msgid "Indipendenti per scelta. Creativi per natura."
+msgstr ""
+
+#: inc/blog.php
+msgid "Informazioni sull’autore"
+msgstr ""
+
+#: home.php
+msgid "Iniziamo da qui ↗"
+msgstr ""
+
+#: inc/design.php
+msgid "Instagram: URL completo"
+msgstr ""
+
+#: template-parts/hero.php
+msgid "Interno luminoso con arredi naturali"
+msgstr ""
+
+#: template-parts/shop-hero.php
+msgid "Interno luminoso: immagine della copertina dimostrativa"
+msgstr ""
+
+#: functions.php
+msgid "Journal"
+msgstr ""
+
+#: template-parts/shop-hero.php
+msgid "LA COLLEZIONE / FORMA"
+msgstr ""
+
+#: functions.php home.php
+msgid "La bellezza funziona. Quando ha qualcosa da raccontare."
+msgstr ""
+
+#: inc/shop.php
+msgid "La collezione"
+msgstr ""
+
+#: comments.php
+msgid "La conversazione"
+msgstr ""
+
+#: 404.php
+msgid "La pagina che cerchi non è disponibile. Prova una ricerca o torna alla home."
+msgstr ""
+
+#: inc/welcome.php
+msgid "La precedente pagina iniziale non è più pubblicata. Scegli una pagina da Impostazioni → Lettura."
+msgstr ""
+
+#: inc/welcome.php
+msgid "La presentazione Forma con prodotti, varianti e carrello WooCommerce."
+msgstr ""
+
+#: inc/blog.php
+msgid "La sidebar si gestisce in Aspetto → Widget → Sidebar blog. I correlati mostrano soltanto articoli pubblicati nelle stesse categorie."
+msgstr ""
+
+#: inc/welcome.php
+msgid "La tua configurazione"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Landing Forma"
+msgstr ""
+
+#: functions.php
+msgid "Landing Forma completa"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Landing demo: disponibile"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Landing demo: verrà creata quando scegli la modalità"
+msgstr ""
+
+#: inc/design.php
+msgid "Larghezza massima logo immagine (px)"
+msgstr ""
+
+#: inc/design.php
+msgid "Larghezza massima sito (px)"
+msgstr ""
+
+#: inc/design.php
+msgid "Layout e pulsanti"
+msgstr ""
+
+#: functions.php home.php
+msgid "Le cose belle iniziano da una conversazione."
+msgstr ""
+
+#: template-parts/hero.php
+msgid "Le idee prendono"
+msgstr ""
+
+#: functions.php
+msgid "Le idee prendono una nuova forma."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Le precedenti impostazioni della homepage sono state ripristinate."
+msgstr ""
+
+#: template-parts/card.php
+msgid "Leggi la storia"
+msgstr ""
+
+#: functions.php
+msgid "Link pulsante (facoltativo)"
+msgstr ""
+
+#: inc/design.php
+msgid "LinkedIn: URL completo"
+msgstr ""
+
+#: template-parts/shop-hero.php
+msgid "Lo stile di ogni giorno, con semplicità."
+msgstr ""
+
+#: inc/design.php
+msgid "Logo a sinistra, menu in linea"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Logo e identità"
+msgstr ""
+
+#: inc/design.php
+msgid "Logo e menu centrati"
+msgstr ""
+
+#: inc/design.php
+msgid "Logo e menu su colonne"
+msgstr ""
+
+#: template-parts/hero.php
+msgid "L’arte di abitare, con semplicità."
+msgstr ""
+
+#: inc/blog.php
+msgid "L’autore"
+msgstr ""
+
+#: inc/shop.php
+msgid "L’essenziale, da vivere."
+msgstr ""
+
+#: inc/design.php
+msgid "Mantieni header visibile durante lo scorrimento"
+msgstr ""
+
+#: functions.php
+msgid "Marchio testuale"
+msgstr ""
+
+#: home.php
+msgid "Materia, intuizione e attenzione ai dettagli. Scopri ciò a cui abbiamo dato forma."
+msgstr ""
+
+#: home.php
+msgid "Meno rumore. Più significato."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Menu e sottocategorie"
+msgstr ""
+
+#: functions.php
+msgid "Menu footer"
+msgstr ""
+
+#: functions.php header.php
+msgid "Menu principale"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Menu principale: assegnato"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Menu principale: da assegnare"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Modalità non valida."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Modelli blog e articoli"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Modello Landing Forma dedicato"
+msgstr ""
+
+#: inc/blog.php
+msgid "Modello articolo"
+msgstr ""
+
+#: single.php
+msgid "Modifica"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Modifica e prova la landing"
+msgstr ""
+
+#: inc/design.php
+msgid "Mostra area widget del footer"
+msgstr ""
+
+#: inc/design.php
+msgid "Mostra credito Design Forma"
+msgstr ""
+
+#: inc/design.php
+msgid "Mostra descrizione del sito"
+msgstr ""
+
+#: inc/blog.php
+msgid "Mostra gli articoli correlati"
+msgstr ""
+
+#: inc/blog.php
+msgid "Mostra il riquadro autore"
+msgstr ""
+
+#: inc/design.php
+msgid "Mostra pulsante di contatto"
+msgstr ""
+
+#: template-parts/none.php
+msgid "Nessun contenuto trovato."
+msgstr ""
+
+#: inc/blog.php
+msgid "Nessuna"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Non hai i permessi per modificare la homepage."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Non hai i permessi per modificare questa landing."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Non hai i permessi per pubblicare pagine."
+msgstr ""
+
+#: inc/blog.php
+msgid "Numero massimo di articoli correlati"
+msgstr ""
+
+#: home.php
+msgid "Oggetti"
+msgstr ""
+
+#: inc/shop.php template-parts/shop-hero.php
+msgid "Oggetti quotidiani. Bellezza senza tempo."
+msgstr ""
+
+#: home.php
+msgid "POSSIBILITÀ CREATIVE"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Pagina statica personalizzata"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Pagine e landing"
+msgstr ""
+
+#: inc/design.php inc/welcome.php
+msgid "Palette colori"
+msgstr ""
+
+#: header.php inc/design.php
+msgid "Parliamone"
+msgstr ""
+
+#: inc/shop.php
+msgid "Parola in corsivo"
+msgstr ""
+
+#: home.php
+msgid "Pensato per lasciare il segno."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Per un sottomenu: in Aspetto → Menu trascina la voce sotto il genitore, leggermente a destra, poi salva."
+msgstr ""
+
+#: inc/blog.php
+msgid "Presentazione articoli"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Prezzi, offerte e prodotti reali"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Prima di attivare la home Shop, completa la configurazione WooCommerce e pubblica la pagina Negozio."
+msgstr ""
+
+#: footer.php
+msgid "Privacy"
+msgstr ""
+
+#: footer.php
+msgid "Profili social"
+msgstr ""
+
+#: template-parts/hero.php
+msgid "Progettiamo identità, spazi ed esperienze che mettono al centro ciò che conta. Con cura, carattere e un punto di vista diverso."
+msgstr ""
+
+#: template-parts/none.php
+msgid "Prova con una ricerca diversa."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Pubblica la landing e usala come home"
+msgstr ""
+
+#: inc/blog.php
+msgid "Quattro"
+msgstr ""
+
+#: home.php
+msgid "Relazioni."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Richiede WooCommerce configurato"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Ripristina homepage precedente"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Ripristina l’ultima configurazione. Le pagine create restano disponibili."
+msgstr ""
+
+#: search.php
+msgid "Risultati di ricerca"
+msgstr ""
+
+#: home.php
+msgid "STORIE"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Scegli da dove iniziare. Personalizza colori, contenuti e navigazione con gli strumenti di WordPress."
+msgstr ""
+
+#: inc/shop.php
+msgid "Scopri il prodotto"
+msgstr ""
+
+#: template-parts/shop-hero.php
+msgid "Scopri la collezione ↗"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Sezioni modificabili a blocchi"
+msgstr ""
+
+#: inc/design.php
+msgid "Sfondo delle sezioni"
+msgstr ""
+
+#: inc/design.php
+msgid "Sfondo principale"
+msgstr ""
+
+#: inc/blog.php
+msgid "Sidebar blog"
+msgstr ""
+
+#: sidebar-blog.php
+msgid "Sidebar del blog"
+msgstr ""
+
+#: inc/blog.php
+msgid "Sidebar del blog e degli archivi"
+msgstr ""
+
+#: inc/blog.php
+msgid "Sidebar negli articoli"
+msgstr ""
+
+#: inc/design.php
+msgid "Sistema"
+msgstr ""
+
+#: inc/shop.php
+msgid "Sopratitolo"
+msgstr ""
+
+#: functions.php
+msgid "Sopratitolo copertina"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Spazio alle"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Stile dell’header"
+msgstr ""
+
+#: functions.php
+msgid "Storie, idee e nuove prospettive. Uno spazio per ciò che conta."
+msgstr ""
+
+#: inc/design.php
+msgid "Telefono di contatto"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Tema attivo: %s"
+msgstr ""
+
+#: functions.php
+msgid "Testo approccio"
+msgstr ""
+
+#: functions.php inc/shop.php
+msgid "Testo copertina"
+msgstr ""
+
+#: inc/design.php
+msgid "Testo di presentazione nel footer"
+msgstr ""
+
+#: functions.php
+msgid "Testo pulsante"
+msgstr ""
+
+#: inc/design.php
+msgid "Testo pulsante di contatto"
+msgstr ""
+
+#: inc/design.php
+msgid "Testo secondario"
+msgstr ""
+
+#: functions.php
+msgid "Titolo approccio"
+msgstr ""
+
+#: inc/shop.php
+msgid "Titolo collezione"
+msgstr ""
+
+#: functions.php inc/shop.php
+msgid "Titolo copertina"
+msgstr ""
+
+#: functions.php
+msgid "Titolo invito finale"
+msgstr ""
+
+#: home.php
+msgid "Togliere il superfluo per dare spazio all’identità."
+msgstr ""
+
+#: 404.php
+msgid "Torna alla home"
+msgstr ""
+
+#: inc/blog.php
+msgid "Tre"
+msgstr ""
+
+#: inc/blog.php
+msgid "Tre colonne"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Tre modi di iniziare"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Trova WooCommerce"
+msgstr ""
+
+#: home.php
+msgid "Trova i contatti ↗"
+msgstr ""
+
+#: home.php
+msgid "Troviamo insieme la sua forma."
+msgstr ""
+
+#: inc/blog.php
+msgid "Tutti gli articoli"
+msgstr ""
+
+#: home.php
+msgid "UN UNIVERSO DI"
+msgstr ""
+
+#: functions.php
+msgid "URL contatto"
+msgstr ""
+
+#: inc/shop.php
+msgid "Una collezione pensata per dare carattere al tuo guardaroba. Piccoli gesti, grandi dettagli."
+msgstr ""
+
+#: 404.php
+msgid "Una nuova direzione."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Una pagina completa per presentare attività, servizi e contatti."
+msgstr ""
+
+#: inc/shop.php template-parts/shop-hero.php
+msgid "Una selezione di capi e accessori dal carattere essenziale. Linee sincere, dettagli curati e il piacere di scegliere con cura."
+msgstr ""
+
+#: home.php
+msgid "Una selezione, il nostro punto di vista"
+msgstr ""
+
+#: home.php
+msgid "Una visione coerente, dal primo gesto all’ultimo dettaglio."
+msgstr ""
+
+#: home.php
+msgid "Un’idea da sviluppare, un progetto da immaginare."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Usa Blog come homepage"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Usa Landing come homepage"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Usa Shop come homepage"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Usa gli articoli già presenti"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Usa la pagina demo esistente; se manca, crea una nuova pagina con le sezioni iniziali. I tuoi testi non vengono sovrascritti."
+msgstr ""
+
+#: header.php
+msgid "Vai al contenuto"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Vuoi tornare alla homepage precedente?"
+msgstr ""
+
+#: inc/blog.php
+msgid "Widget per blog, archivi e articoli. Attiva la sidebar in Personalizza → Forma: blog e articoli."
+msgstr ""
+
+#: inc/welcome.php
+msgid "WooCommerce: attivo"
+msgstr ""
+
+#: inc/welcome.php
+msgid "WooCommerce: non attivo, facoltativo per blog e landing"
+msgstr ""
+
+#: inc/design.php
+msgid "YouTube: URL completo"
+msgstr ""
+
+#: inc/welcome.php
+msgid "alle"
+msgstr ""
+
+#: template-parts/hero.php
+msgid "forma."
+msgstr ""
+
+#: inc/welcome.php
+msgid "idee."
+msgstr ""
+
+#: inc/shop.php template-parts/shop-hero.php
+msgid "somiglia."
+msgstr ""
+
+#: home.php
+msgid "spazio"
+msgstr ""
+
+#: inc/welcome.php
+msgid "storie."
+msgstr ""
+
+#: template-parts/hero.php
+msgid "una nuova"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Scegli come impostare la pagina iniziale del tuo sito."
+msgstr ""
+
+#: inc/welcome.php
+msgid "In Impostazioni → Lettura, scegli «Gli ultimi articoli»."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Crea una pagina con il modello Landing, inserisci il pattern «Landing Forma completa» e seleziona la pagina in Impostazioni → Lettura."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Se usi WooCommerce, puoi selezionare la pagina Negozio come homepage in Impostazioni → Lettura."
+msgstr ""
+
+#: inc/welcome.php
+msgid "Impostazioni di lettura"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Menu"
+msgstr ""
+
+#: inc/welcome.php
+msgid "Personalizza"
+msgstr ""

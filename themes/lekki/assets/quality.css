@@ -1,0 +1,74 @@
+/* Disclosure visibility follows the same state announced by aria-expanded. */
+.js .forma-menu li:hover>.sub-menu,.js .forma-menu li:focus-within>.sub-menu{display:none}
+.js .forma-menu li.open>.sub-menu{display:block}
+body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 2px var(--paper)}
+.forma-menu a,.forma-menu .submenu-toggle,.forma-nav-toggle,.tools>a{min-height:44px;min-width:44px}
+.submenu-toggle{width:44px;top:4px;right:-25px;font-size:16px}
+.forma-menu .menu-item-has-children>a{padding-right:24px}
+.forma-menu .sub-menu .menu-item-has-children>a{padding-right:44px}
+.forma-menu .sub-menu .submenu-toggle{right:0}
+.card,.hero>div,.sectionhead>div,.nav .branding{min-width:0}
+h1,h2,h3,.entry-meta,.forma-menu a{overflow-wrap:anywhere}
+.entry-content audio{max-width:100%}
+@media(max-width:800px){.submenu-toggle{right:0;top:2px}.forma-menu .menu-item-has-children>a{padding-right:48px}.tools{gap:12px}.nav{gap:12px}.forma-menu .sub-menu{min-width:0}}
+@media(max-width:480px){.forma-header-cta{display:none!important}.custom-logo-link img{max-width:min(var(--forma-logo-width,180px),45vw)}.actions{flex-wrap:wrap}.forma-postnav .nav-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.forma-menu .submenu-toggle,.forma-menu .sub-menu .submenu-toggle{top:2px}.forma-site-header .links{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}}
+
+/* Keep every navigation level inside the visible viewport, including browser zoom. */
+.forma-site-header.forma-compact-navigation .nav{position:static;flex-wrap:nowrap;justify-content:space-between;min-height:64px;height:auto;padding-top:0;gap:12px}
+.forma-site-header.forma-compact-navigation .branding{width:auto;text-align:left;min-height:0}
+.forma-site-header.forma-compact-navigation .tools{position:static;flex-shrink:0;gap:12px}
+.forma-site-header.forma-compact-navigation .forma-nav-toggle{display:block}
+.forma-site-header.forma-compact-navigation .links{display:none;position:fixed;top:var(--forma-menu-top,75px);left:0;right:0;width:auto;max-height:var(--forma-menu-height,calc(100dvh - 83px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding:12px;justify-content:start;align-items:stretch;padding:12px 5%;border-bottom:1px solid var(--line);background:var(--paper);z-index:100}
+.forma-site-header.forma-compact-navigation .links.open{display:block}
+.forma-site-header.forma-compact-navigation .forma-menu{display:block;max-width:100%;margin:0}
+.forma-site-header.forma-compact-navigation .forma-menu li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 4px;
+  min-width: 0;
+  margin: 0;
+}
+.forma-site-header.forma-compact-navigation .forma-menu > li + li {
+  border-top: 1px solid var(--line);
+}
+.forma-site-header.forma-compact-navigation .forma-menu li > a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.forma-site-header.forma-compact-navigation .forma-menu .sub-menu {
+  grid-column: 1 / -1;
+  position: static;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 8px 8px;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  box-shadow: none;
+}
+.forma-site-header.forma-compact-navigation .forma-menu .submenu-toggle {
+  display: grid;
+  place-items: center;
+  position: static;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 18px;
+  line-height: 1;
+}
+.forma-site-header.forma-compact-navigation .forma-menu .submenu-toggle[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media(max-height:350px){.forma-site-header.forma-compact-navigation .nav{min-height:56px}.forma-site-header.forma-compact-navigation .custom-logo-link img{max-height:44px}}

@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1100px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "forest",
+          "name": "Bosco",
+          "color": "#362206"
+        },
+        {
+          "slug": "ivory",
+          "name": "Avorio",
+          "color": "#f6f5f0"
+        },
+        {
+          "slug": "sage",
+          "name": "Salvia",
+          "color": "#ebe4df"
+        },
+        {
+          "slug": "lime",
+          "name": "Lime",
+          "color": "#e3ccad"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontSizes": [
+        {
+          "slug": "small",
+          "size": "0.875rem",
+          "name": "Piccolo"
+        },
+        {
+          "slug": "medium",
+          "size": "1.0625rem",
+          "name": "Normale"
+        },
+        {
+          "slug": "large",
+          "size": "2rem",
+          "name": "Grande"
+        },
+        {
+          "slug": "x-large",
+          "size": "3rem",
+          "name": "Titolo"
+        }
+      ]
+    }
+  }
+}

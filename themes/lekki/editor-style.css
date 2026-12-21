@@ -1,0 +1,5 @@
+body{line-height:1.8}
+.wp-block{max-width:1200px}
+.wp-block[data-align=wide]{max-width:1320px}
+.wp-block[data-align=full]{max-width:none}
+.thub-ticker__track{animation:none}
