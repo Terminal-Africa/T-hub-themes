@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Parcelloop</title>
+  <meta name="description" content="Why we started Parcelloop, what we stand for, and how we're making shipping feel effortless for Shopify sellers everywhere." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Zalando+Sans+Expanded:wght@700&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =================== Header / Nav (lifted from index.html) =================== -->
+  <header class="site-header">
+    <nav class="nav" id="main-nav">
+      <div class="nav__brand-group">
+        <a class="nav__logo" id="nav-logo" href="index.html">Parcell<span style="font-variation-settings:'wdth' 125">oo</span>p</a>
+        <ul class="nav__links" id="nav-links">
+          <li><a class="nav__link" href="about.html" aria-current="page">About Us</a></li>
+          <li><a class="nav__link" href="services.html">Our Services</a></li>
+          <li><a class="nav__link" href="contact.html">Contact Us</a></li>
+          <li class="nav__link-actions">
+            <a class="btn btn--outline btn--sm" href="#" id="cta-sign-up-mobile">Sign up</a>
+            <a class="btn btn--primary btn--sm" href="#" id="cta-login-mobile">Login</a>
+          </li>
+        </ul>
+      </div>
+      <div class="nav__actions">
+        <a class="btn btn--outline btn--sm" href="#" id="cta-sign-up">Sign up</a>
+        <a class="btn btn--primary btn--sm" href="#" id="cta-login">Login</a>
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================== Hero =================== -->
+    <section class="about-hero" id="about-hero">
+      <div class="about-hero__content">
+        <h1 class="about-hero__title">We&#39;re making shipping feel
+          <span class="highlight">effortless<img src="assets/img/underline-squiggle.svg" alt="" aria-hidden="true" /></span>
+        </h1>
+        <p class="about-hero__subtitle">Parcelloop started with a simple frustration: booking a courier shouldn&#39;t take longer than packing the box. So we built the tool we wished existed.</p>
+        <div class="about-hero__actions">
+          <a class="btn btn--mint" href="#" id="cta-about-get-started">Get started now!</a>
+          <button class="btn-text btn-text--invert" type="button" id="cta-about-get-quote">
+            <span class="btn-text__icon"><img src="assets/img/icon-currency-dollar-white.svg" alt="" /></span>
+            Get a quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== How it works ribbon marquee (lifted from index.html) =================== -->
+    <div class="ribbon-wrap" aria-hidden="true">
+      <div class="ribbon-tape ribbon-tape--gold">
+        <div class="ribbon-track">
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+        </div>
+      </div>
+      <div class="ribbon-tape ribbon-tape--red">
+        <div class="ribbon-track">
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== Why we started Parcelloop =================== -->
+    <section class="story-section" id="our-story">
+      <div class="story-grid">
+        <div class="story-copy">
+          <div class="feature-copy feature-copy--dark">
+            <h2>Why we started Parcelloop</h2>
+            <p>We were running a small Shopify store, drowning in courier spreadsheets and &ldquo;where&#39;s my order&rdquo; emails. Every carrier had its own portal, its own rates, its own way of losing a parcel. We figured there had to be a better way &mdash; so we built it.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <img class="timeline-item__dot" src="assets/img/icon-timeline-signal.svg" alt="" aria-hidden="true" />
+            <div class="timeline-item__card">
+              <span class="timeline-item__year">2024</span>
+              <span class="timeline-item__text">Founded to fix courier chaos for Shopify sellers.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <img class="timeline-item__dot" src="assets/img/icon-timeline-signal.svg" alt="" aria-hidden="true" />
+            <div class="timeline-item__card">
+              <span class="timeline-item__year">2025</span>
+              <span class="timeline-item__text">Crossed 1,000 parcels shipped through the platform.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <img class="timeline-item__dot" src="assets/img/icon-timeline-signal.svg" alt="" aria-hidden="true" />
+            <div class="timeline-item__card">
+              <span class="timeline-item__year">2026</span>
+              <span class="timeline-item__text">10K+ orders delivered across multiple courier networks.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== What we stand for =================== -->
+    <section class="values-section" id="our-values">
+      <div class="values-section__intro">
+        <span class="tag-tag">Our Values</span>
+        <div class="feature-copy">
+          <h2>What we stand for</h2>
+        </div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card value-card--violet">
+          <span class="value-card__icon" aria-hidden="true">🤝</span>
+          <div>
+            <h3 class="value-card__title">Reliability</h3>
+            <p class="value-card__text">Sign up with your email address in just a few seconds, no credit card required.</p>
+          </div>
+        </div>
+        <div class="value-card value-card--teal">
+          <span class="value-card__icon" aria-hidden="true">🔍</span>
+          <div>
+            <h3 class="value-card__title">Transparency</h3>
+            <p class="value-card__text">No hidden fees, no hidden tracking. You and your customers see exactly where every parcel is.</p>
+          </div>
+        </div>
+        <div class="value-card value-card--coral">
+          <span class="value-card__icon" aria-hidden="true">⚡</span>
+          <div>
+            <h3 class="value-card__title">Speed</h3>
+            <p class="value-card__text">Our parcels don&#39;t sit too long to be assigned or dispatched. We build for speed by default.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      NOTE: the Figma source (node 5871:28323) only had one slide's worth of content
+      (2 testimonials), reused the exact same stock photo for both named people, and
+      one quote referenced "Handgrid" — copy from an unrelated cleaning-service
+      template. Built out to a real 2-slide/4-testimonial carousel per request; swapped
+      photo avatars for colored initials badges throughout (rather than hunting down 4
+      more stock photos) so there's no duplicate-photo problem as more testimonials get
+      added later. Still placeholder copy/names — swap in real customer testimonials
+      before launch, same as the duplicate address note in index.html.
+    -->
+    <!-- =================== Customer Satisfaction =================== -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="testimonials-inner">
+        <div class="sticker-row" aria-hidden="true">
+          <span class="sticker sticker--a">Fast!</span>
+          <span class="sticker sticker--b">Safe!</span>
+          <span class="sticker sticker--c">Reliable!</span>
+        </div>
+        <div class="feature-copy feature-copy--center">
+          <h2>Customer Satisfaction is Our Priority</h2>
+          <p>We take care of everything. We speak logistics so you don&#39;t have to.</p>
+        </div>
+        <div class="testimonial-list" id="testimonial-list">
+          <div class="testimonial-grid is-active" role="group" aria-label="Slide 1 of 2">
+            <div class="testimonial-card">
+              <img class="testimonial-card__quote-mark" src="assets/img/icon-quote-mark.svg" alt="" aria-hidden="true" />
+              <div>
+                <p class="testimonial-card__title">Great value for money!</p>
+                <p class="testimonial-card__text">I was genuinely pleasantly surprised by the exceptional quality of service provided at such a competitive rate.</p>
+              </div>
+              <div class="testimonial-card__person">
+                <span class="testimonial-card__avatar testimonial-card__avatar--violet" aria-hidden="true">OM</span>
+                <div>
+                  <p class="testimonial-card__name">Olivia Martinez</p>
+                  <p class="testimonial-card__role">Vendor</p>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <img class="testimonial-card__quote-mark" src="assets/img/icon-quote-mark.svg" alt="" aria-hidden="true" />
+              <div>
+                <p class="testimonial-card__title">Exceptional customer service!</p>
+                <p class="testimonial-card__text">I had an urgent last-minute shipment and Parcelloop truly came to the rescue with a rider dispatched within the hour.</p>
+              </div>
+              <div class="testimonial-card__person">
+                <span class="testimonial-card__avatar testimonial-card__avatar--teal" aria-hidden="true">ST</span>
+                <div>
+                  <p class="testimonial-card__name">Sophia Turner</p>
+                  <p class="testimonial-card__role">Vendor</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-grid" role="group" aria-label="Slide 2 of 2">
+            <div class="testimonial-card">
+              <img class="testimonial-card__quote-mark" src="assets/img/icon-quote-mark.svg" alt="" aria-hidden="true" />
+              <div>
+                <p class="testimonial-card__title">Tracking that actually works!</p>
+                <p class="testimonial-card__text">I can finally tell my customers exactly when their parcel will arrive instead of guessing. Support tickets have dropped a lot.</p>
+              </div>
+              <div class="testimonial-card__person">
+                <span class="testimonial-card__avatar testimonial-card__avatar--coral" aria-hidden="true">AO</span>
+                <div>
+                  <p class="testimonial-card__name">Adaeze Okafor</p>
+                  <p class="testimonial-card__role">Shopify Seller</p>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <img class="testimonial-card__quote-mark" src="assets/img/icon-quote-mark.svg" alt="" aria-hidden="true" />
+              <div>
+                <p class="testimonial-card__title">Saved us so much time!</p>
+                <p class="testimonial-card__text">Comparing couriers used to take hours out of my week. Now it takes minutes and the rates are unbeatable.</p>
+              </div>
+              <div class="testimonial-card__person">
+                <span class="testimonial-card__avatar testimonial-card__avatar--gold" aria-hidden="true">DB</span>
+                <div>
+                  <p class="testimonial-card__name">Daniel Brooks</p>
+                  <p class="testimonial-card__role">Store Owner</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-dots" role="tablist" aria-label="Testimonial slides">
+            <button type="button" role="tab" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" role="tab" aria-label="Slide 2"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Opening hours & locations (lifted from index.html) =================== -->
+    <section class="value-section value-section--teal" id="hours-locations">
+      <div class="value-grid">
+        <div class="value-col">
+          <div class="feature-copy">
+            <h2>Opening Hours</h2>
+            <p>Mon&ndash;Fri: 9:00 AM &ndash; 5:00 PM<br />Saturdays: 10:00 AM &ndash; 6:00 PM<br />Sundays and Public Holidays: Closed</p>
+          </div>
+          <div class="value-mockup">
+            <div class="hours-widget">
+              <div class="hours-widget__days">
+                <div class="hours-widget__day"><span></span>M</div>
+                <div class="hours-widget__day"><span></span>T</div>
+                <div class="hours-widget__day"><span></span>W</div>
+                <div class="hours-widget__day"><span></span>Th</div>
+                <div class="hours-widget__day"><span></span>F</div>
+                <div class="hours-widget__day"><span></span>S</div>
+                <div class="hours-widget__day hours-widget__day--off"><span></span>S</div>
+              </div>
+              <div class="hours-widget__row">Open <span class="hours-widget__time"><b>9:00</b><b>AM</b></span></div>
+              <div class="hours-widget__row">Close <span class="hours-widget__time"><b>5:00</b><b>PM</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="value-col">
+          <div class="feature-copy">
+            <h2>Our Locations</h2>
+            <!-- NOTE: same duplicate-address placeholder flagged in index.html — carried over as-is. -->
+            <p>Drop off your shipments at any of our locations:</p>
+            <ul style="font-family:var(--font-heading); font-size:18px; color:rgba(255,255,255,0.92); padding-left:1.1em; margin:0; list-style:disc;">
+              <li>742 Enwerem St, Ikotun, Lagos, 08102334455</li>
+              <li>742 Enwerem St, Oshodi, Lagos, 08102334455</li>
+            </ul>
+          </div>
+          <div class="value-mockup">
+            <div class="locations-illustration">
+              <img src="assets/img/illustration-boxes-locations.svg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Stats + Footer (lifted from index.html; also serves as the
+         "Impact" anchor linked from both pages' footers) =================== -->
+    <section class="stats-footer" id="impact">
+      <div class="stats-footer__inner">
+        <div class="stats-row">
+          <h2>We&#39;ve helped <span class="highlight-underline">720+</span> happy customers ship <span class="highlight-underline">50K+</span> parcels within Nigeria and <span class="highlight-green">beyond</span>.</h2>
+          <div class="stats-rings">
+            <div class="stat-ring stat-ring--gold">
+              <strong>99<sup>%</sup></strong>
+              <span>Customer Satisfaction</span>
+            </div>
+            <div class="stat-ring stat-ring--coral">
+              <strong>99<sup>%</sup></strong>
+              <span>Successful Deliveries</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <span class="footer-brand__mark">Parcelloop</span>
+            <p>Parcelloop &mdash; the smart logistics partner for new age businesses.</p>
+            <div class="footer-socials">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="X (Twitter)">𝕏</a>
+              <a href="#" aria-label="Facebook">f</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="index.html#how-it-works">How it works</a></li>
+              <li><a href="#impact">Impact</a></li>
+              <li><a href="#" id="footer-get-started">Get started</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="careers.html">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="help.html">Help center</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; Parcelloop</span>
+          <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

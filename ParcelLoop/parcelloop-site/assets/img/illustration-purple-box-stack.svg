@@ -1,0 +1,32 @@
+<svg width="240" height="210" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Back box (darkest) -->
+  <rect x="50" y="120" width="160" height="80" rx="6" fill="#3e1e65" />
+  <rect x="50" y="120" width="160" height="18" rx="6" fill="#ffffff" fill-opacity="0.1" />
+  <!-- Ribbon: vertical + horizontal bands, crossed like gift wrap -->
+  <rect x="123" y="120" width="14" height="80" fill="#f4c430" />
+  <rect x="50" y="153" width="160" height="14" fill="#f4c430" />
+  <rect x="126" y="120" width="8" height="80" fill="#ffffff" fill-opacity="0.12" />
+
+  <!-- Middle box -->
+  <rect x="12" y="65" width="140" height="80" rx="6" fill="#45358a" />
+  <rect x="12" y="65" width="140" height="18" rx="6" fill="#ffffff" fill-opacity="0.12" />
+  <!-- Ribbon: vertical + horizontal bands -->
+  <rect x="75" y="65" width="14" height="80" fill="#f4c430" />
+  <rect x="12" y="98" width="140" height="14" fill="#f4c430" />
+  <rect x="78" y="65" width="8" height="80" fill="#ffffff" fill-opacity="0.14" />
+
+  <!-- Front box (lightest, topmost) -->
+  <rect x="48" y="10" width="120" height="80" rx="6" fill="#c0b3ff" />
+  <rect x="48" y="10" width="120" height="18" rx="6" fill="#ffffff" fill-opacity="0.35" />
+  <!-- Ribbon: vertical + horizontal bands -->
+  <rect x="101" y="10" width="14" height="80" fill="#f4c430" />
+  <rect x="48" y="43" width="120" height="14" fill="#f4c430" />
+  <rect x="104" y="10" width="8" height="80" fill="#ffffff" fill-opacity="0.3" />
+
+  <!-- Bow, centered on the front box's top edge -->
+  <path d="M108 15 C 96 4 80 4 78 14 C 76 24 94 25 108 15 Z" fill="#f4c430" />
+  <path d="M108 15 C 120 4 136 4 138 14 C 140 24 122 25 108 15 Z" fill="#f4c430" />
+  <path d="M105 17 L 96 30 L 106 25 Z" fill="#e0a402" />
+  <path d="M111 17 L 120 30 L 110 25 Z" fill="#e0a402" />
+  <rect x="101" y="8" width="14" height="13" rx="4" fill="#e0a402" />
+</svg>

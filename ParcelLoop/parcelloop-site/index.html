@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParcelLoop — Send and receive parcels with ease</title>
+  <meta name="description" content="Compare couriers, book a collection in seconds, and track every step from your door to theirs. Ease, guaranteed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Zalando+Sans+Expanded:wght@700&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =================== Header / Nav =================== -->
+  <header class="site-header">
+    <nav class="nav" id="main-nav">
+      <div class="nav__brand-group">
+        <button class="nav__logo" id="nav-logo" type="button">Parcell<span style="font-variation-settings:'wdth' 125">oo</span>p</button>
+        <ul class="nav__links" id="nav-links">
+          <li><a class="nav__link" href="about.html">About Us</a></li>
+          <li><a class="nav__link" href="services.html">Our Services</a></li>
+          <li><a class="nav__link" href="contact.html">Contact Us</a></li>
+          <!-- Mobile-only: same Sign up/Login pair as .nav__actions, shown inside the
+               dropdown instead of the always-visible header bar (see CSS). -->
+          <li class="nav__link-actions">
+            <a class="btn btn--outline btn--sm" href="#" id="cta-sign-up-mobile">Sign up</a>
+            <a class="btn btn--primary btn--sm" href="#" id="cta-login-mobile">Login</a>
+          </li>
+        </ul>
+      </div>
+      <div class="nav__actions">
+        <a class="btn btn--outline btn--sm" href="#" id="cta-sign-up">Sign up</a>
+        <a class="btn btn--primary btn--sm" href="#" id="cta-login">Login</a>
+        <!-- Mobile nav toggle: hooks up in main.js -->
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================== Hero =================== -->
+    <section class="hero" id="hero">
+      <div class="hero__clouds" aria-hidden="true">
+        <!-- Each cluster of cloud-part-a/b/c (or small-a/b) images forms one cloud shape;
+             every image in a cluster shares a hero__cloud--N class so they drift together
+             as a single unit instead of separating. -->
+        <img class="hero__cloud hero__cloud--a" src="assets/img/cloud-part-a.svg" alt="" style="width:79px; left:calc(50% - 630px); top:210px;" />
+        <img class="hero__cloud hero__cloud--a" src="assets/img/cloud-part-b.svg" alt="" style="width:56px; left:calc(50% - 605px); top:200px;" />
+        <img class="hero__cloud hero__cloud--a" src="assets/img/cloud-part-c.svg" alt="" style="width:51px; left:calc(50% - 660px); top:200px;" />
+        <img class="hero__cloud hero__cloud--a" src="assets/img/cloud-part-a.svg" alt="" style="width:79px; left:calc(50% - 990px); top:455px; opacity:0;" />
+        <img src="assets/img/hero-route-icon.svg" alt="" style="width:189px; left:127px; top:135px;" />
+        <img class="hero__cloud hero__cloud--c" src="assets/img/cloud-small-a.svg" alt="" style="width:58px; left:calc(50% + 314px); top:112px;" />
+        <img class="hero__cloud hero__cloud--c" src="assets/img/cloud-small-b.svg" alt="" style="width:37px; left:calc(50% + 293px); top:106px;" />
+        <img class="hero__cloud hero__cloud--d" src="assets/img/cloud-small-a.svg" alt="" style="width:58px; left:calc(50% + 602px); top:129px;" />
+        <img class="hero__cloud hero__cloud--d" src="assets/img/cloud-small-b.svg" alt="" style="width:37px; left:calc(50% + 581px); top:127px;" />
+        <!-- Extra clouds for a fuller sky -->
+        <img class="hero__cloud hero__cloud--e" src="assets/img/cloud-small-a.svg" alt="" style="width:58px; left:calc(50% - 340px); top:118px;" />
+        <img class="hero__cloud hero__cloud--e" src="assets/img/cloud-small-b.svg" alt="" style="width:37px; left:calc(50% - 361px); top:112px;" />
+        <img class="hero__cloud hero__cloud--f" src="assets/img/cloud-small-a.svg" alt="" style="width:34px; left:calc(50% - 180px); top:335px; opacity:0.45;" />
+        <img class="hero__cloud hero__cloud--b" src="assets/img/cloud-part-a.svg" alt="" style="width:79px; left:calc(50% + 472px); top:377px;" />
+        <img class="hero__cloud hero__cloud--b" src="assets/img/cloud-part-b.svg" alt="" style="width:56px; left:calc(50% + 500px); top:374px;" />
+        <img class="hero__cloud hero__cloud--b" src="assets/img/cloud-part-c.svg" alt="" style="width:51px; left:calc(50% + 444px); top:375px;" />
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__copy">
+          <h1 class="hero__title">Send and receive parcels
+            <span class="highlight">with ease<img src="assets/img/underline-squiggle.svg" alt="" aria-hidden="true" /></span>
+          </h1>
+          <p class="hero__subtitle">Compare couriers, book a collection in seconds, and track every step from your door to theirs. Ease, guaranteed.</p>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#" id="cta-get-started">Get started <span aria-hidden="true">→</span></a>
+          <button class="btn-text" type="button" id="cta-get-quote">
+            <span class="btn-text__icon"><img src="assets/img/icon-currency-dollar.svg" alt="" /></span>
+            Get a quote
+          </button>
+        </div>
+      </div>
+
+      <div class="floating-cards">
+        <div class="feature-card feature-card--yellow">
+          <div class="feature-card__icon"><img src="assets/img/illustration-fast-delivery.png" alt="" /></div>
+          <h3>Fast Delivery</h3>
+          <p>Ship parcels anywhere within Nigeria and internationally.</p>
+        </div>
+        <div class="feature-card feature-card--teal">
+          <div class="feature-card__icon"><img src="assets/img/illustration-affordable-rates.png" alt="" /></div>
+          <h3>Affordable Rates</h3>
+          <p>Competitive pricing with no hidden fees or surcharges.</p>
+        </div>
+        <div class="feature-card feature-card--violet">
+          <div class="feature-card__icon"><img src="assets/img/illustration-realtime-tracking.png" alt="" /></div>
+          <h3>Real-Time Tracking</h3>
+          <p>Monitor your shipment status from pickup to doorstep.</p>
+        </div>
+      </div>
+
+      <div class="hero__dark-band" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================== CTA banner =================== -->
+    <section class="cta-banner" id="cta-banner">
+      <button class="cta-banner__pill" type="button" id="cta-watch-video">
+        <span class="cta-banner__play" aria-hidden="true">▶</span>
+        <span class="cta-banner__pill-text">Need logistics services?<strong>Watch our video</strong></span>
+      </button>
+      <p class="cta-banner__heading">
+        Use Parcelloop to get <span class="pill-outline">reliable</span> and
+        <span class="underline-accent">super-fast</span>
+        <span class="pill-solid">door&#8209;to&#8209;door</span> shipping
+        <span class="struck">without</span> breaking the bank.
+      </p>
+    </section>
+
+    <!-- =================== Partners / trusted couriers =================== -->
+    <section class="partners" id="partners">
+      <h2 class="partners__heading">Send your parcel with trusted delivery companies</h2>
+      <div class="partners__carousel" id="partners-carousel">
+        <div class="partners__slides">
+          <div class="partners__slide is-active" role="group" aria-label="Slide 1 of 4">
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Aramex.png" alt="Aramex" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Canadapost.png" alt="Canada Post" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/chowdeck.jpg" alt="Chowdeck" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/centered_blue_cube_logo.png" alt="Delivery partner logo" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/output-onlinepngtools%2B(4).png" alt="Delivery partner logo" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/DHL.png" alt="DHL" /></div>
+          </div>
+          <div class="partners__slide" role="group" aria-label="Slide 2 of 4">
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Darum.png" alt="Darum" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Dellyman.png" alt="Dellyman" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Deutsche+Post+Logo.png" alt="Deutsche Post" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/EvriUK.png" alt="Evri" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/FedEx.png" alt="FedEx" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Aramex.png" alt="Aramex" /></div>
+          </div>
+          <div class="partners__slide" role="group" aria-label="Slide 3 of 4">
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Canadapost.png" alt="Canada Post" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/chowdeck.jpg" alt="Chowdeck" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/centered_blue_cube_logo.png" alt="Delivery partner logo" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/output-onlinepngtools%2B(4).png" alt="Delivery partner logo" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/DHL.png" alt="DHL" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Darum.png" alt="Darum" /></div>
+          </div>
+          <div class="partners__slide" role="group" aria-label="Slide 4 of 4">
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Dellyman.png" alt="Dellyman" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Deutsche+Post+Logo.png" alt="Deutsche Post" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/EvriUK.png" alt="Evri" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/FedEx.png" alt="FedEx" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Aramex.png" alt="Aramex" /></div>
+            <div class="partners__logo-box"><img src="https://terminal-static-file.s3.us-east-1.amazonaws.com/images/Carrier+Logos+2/Canadapost.png" alt="Canada Post" /></div>
+          </div>
+        </div>
+        <!-- Carousel dots: wire up slide-switching in main.js -->
+        <div class="partners__dots" role="tablist" aria-label="Courier partner slides">
+          <button type="button" role="tab" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" role="tab" aria-label="Slide 2"></button>
+          <button type="button" role="tab" aria-label="Slide 3"></button>
+          <button type="button" role="tab" aria-label="Slide 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Why choose us: visibility & flexibility =================== -->
+    <section class="value-section value-section--violet" id="why-choose-us">
+      <div class="value-section__dark-band" aria-hidden="true"></div>
+      <div class="value-grid">
+        <div class="value-col">
+          <div class="feature-copy">
+            <h2>End-to-End Visibility</h2>
+            <p>From pickup to delivery, you get full visibility with live tracking, delivery status updates, and proof of delivery—all in one platform.</p>
+          </div>
+          <div class="value-mockup">
+            <div class="monitor">
+              <div class="monitor-screen">
+                <div class="monitor-row"><span class="dot"></span><span class="track-line"></span></div>
+                <div class="monitor-card">
+                  <span>To be delivered by Tuesday</span>
+                  <span class="badge">In Transit</span>
+                </div>
+                <div class="monitor-bars" aria-hidden="true">
+                  <i style="height:21px"></i><i style="height:38px"></i><i style="height:30px"></i><i style="height:46px"></i><i style="height:32px"></i>
+                </div>
+              </div>
+              <div class="monitor-stand"></div>
+            </div>
+          </div>
+        </div>
+        <div class="value-col">
+          <div class="feature-copy">
+            <h2>Tailored To Your Needs</h2>
+            <p>Whether you're a small or large enterprise, our flexible shipping solutions and multi-carrier options scale with your needs.</p>
+          </div>
+          <div class="value-mockup">
+            <div class="courier-panel">
+              <h4>Select Courier</h4>
+              <div class="courier-row">
+                <span class="courier-row__logo"><img src="assets/img/logo-dhl.png" alt="DHL" /></span>
+                <span class="courier-row__name">DHL Express</span>
+                <span class="courier-row__price">₦2,500.10</span>
+              </div>
+              <div class="courier-row">
+                <span class="courier-row__logo" style="background:#e32219;"><img src="assets/img/logo-aramex.png" alt="Aramex" /></span>
+                <span class="courier-row__name">Aramex</span>
+                <span class="courier-row__price">₦3,800.00</span>
+              </div>
+              <div class="courier-row">
+                <span class="courier-row__logo" style="background:#472f92; padding:6px;"><img src="assets/img/logo-fedex.svg" alt="FedEx" /></span>
+                <span class="courier-row__name">FedEx</span>
+                <span class="courier-row__price">₦3,217.36</span>
+              </div>
+              <div class="courier-row">
+                <span class="courier-row__logo"><img src="assets/img/logo-parcelforce.svg" alt="ParcelForce" /></span>
+                <span class="courier-row__name">ParcelForce</span>
+                <span class="courier-row__price">₦3,217.36</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== How it works ribbon marquee =================== -->
+    <div class="ribbon-wrap" aria-hidden="true">
+            <div class="value-section__darker-band" aria-hidden="true"></div>
+      <div class="ribbon-tape ribbon-tape--gold">
+        <div class="ribbon-track">
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <!-- duplicated set for seamless loop -->
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+        </div>
+      </div>
+      <div class="ribbon-tape ribbon-tape--red">
+        <div class="ribbon-track">
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <!-- duplicated set for seamless loop -->
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+          <span class="ribbon-headline">How it works</span><span>✦</span>
+          <span class="ribbon-sub">Delivery management made Simple</span><span>✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== How it works: numbered steps =================== -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="steps">
+        <div class="step-row">
+          <div class="step-card step-card--purple">
+            <span class="step-num">1</span>
+            <h3>Create an account</h3>
+            <p>Sign up with your email address in just a few seconds, no credit card required.</p>
+            <div class="step-card__art step-card__art--phone" aria-hidden="true">
+              <div class="step-card__art-rotate">
+                <svg viewBox="0 0 108 216" width="108" height="216" role="presentation">
+                  <rect x="2" y="2" width="104" height="212" rx="18" fill="#fff" stroke="#150e2b" stroke-width="5"/>
+                  <rect x="38" y="14" width="31" height="4" rx="2" fill="#150e2b"/>
+                  <rect x="12" y="34" width="66" height="8" rx="4" fill="#f0526b"/>
+                  <rect x="12" y="50" width="84" height="8" rx="4" fill="#ece6f9"/>
+                  <rect x="12" y="66" width="84" height="8" rx="4" fill="#ece6f9"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-row step-row--end">
+          <div class="step-card step-card--teal">
+            <span class="step-num">2</span>
+            <h3>Arrange a shipment</h3>
+            <p>Compare quotes from top carriers, select your preferred courier and manage payments securely</p>
+            <div class="step-card__monitor" aria-hidden="true">
+              <div class="monitor">
+                <div class="monitor-screen">
+                  <div class="monitor-row"><span class="track-line"></span><span class="dot"></span></div>
+                  <div class="monitor-card monitor-card--stacked">
+                    <span>Lagos → Abidjan</span>
+                    <span class="badge">Book Shipment</span>
+                  </div>
+                </div>
+                <div class="monitor-stand"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-card step-card--coral">
+            <span class="step-num">3</span>
+            <h3>Track until delivery</h3>
+            <p>Monitor every shipment from origin to destination. All your orders arrive when expected.</p>
+            <div class="step-card__art step-card__art--boxes" aria-hidden="true">
+              <img src="assets/img/illustration-boxes-step3.svg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Services split =================== -->
+    <section class="services" id="services">
+      <div class="services__col services__col--dark">
+        <div class="services__inner">
+          <div class="sticker-row" aria-hidden="true">
+            <span class="sticker sticker--a">FDA?</span>
+            <span class="sticker sticker--b">MSDS?</span>
+            <span class="sticker sticker--c">AWB?</span>
+          </div>
+          <div class="feature-copy">
+            <h2>Skip the hassle. Ship with Parcelloop.</h2>
+            <p>We take care of everything. We speak logistics so you don't have to.</p>
+          </div>
+          <div class="dash-panel">
+            <h4>Manage Shipments</h4>
+            <div class="dash-row">
+              <input type="checkbox" checked disabled />
+              <span>Shipment #10083</span>
+              <em class="delivered">Delivered</em>
+            </div>
+            <div class="dash-row">
+              <input type="checkbox" disabled />
+              <span>Shipment #10084</span>
+              <em class="pending">In Transit</em>
+            </div>
+            <div class="dash-row">
+              <input type="checkbox" checked disabled />
+              <span>Shipment #10085</span>
+              <em class="delivered">Delivered</em>
+            </div>
+          </div>
+          <a class="btn btn--primary" href="#" id="cta-get-started-now">Get started now!</a>
+        </div>
+      </div>
+      <div class="services__col services__col--light">
+        <div class="services__inner">
+          <span class="tag-tag">Our Services</span>
+          <div class="feature-copy">
+            <h2>What We Do Best</h2>
+            <p>From seamless logistics to real-time tracking, we deliver end-to-end shipping solutions tailored to businesses of every size.</p>
+          </div>
+          <div class="service-grid">
+            <div class="service-tile service-tile--teal">Express Delivery</div>
+            <div class="service-tile service-tile--coral">Real-Time Tracking</div>
+            <div class="service-tile service-tile--violet">Quotes Calculator</div>
+            <div class="service-tile service-tile--gold service-tile--dark-text">Online Booking</div>
+            <div class="service-tile service-tile--teal">Last-Mile Delivery</div>
+            <div class="service-tile service-tile--coral">Customs Clearance</div>
+            <div class="service-tile service-tile--violet">Documents (FDA, etc.)</div>
+            <div class="service-tile service-tile--gold service-tile--dark-text">Returns Management</div>
+            <div class="service-tile service-tile--teal">Warehouse Storage</div>
+          </div>
+          <a class="btn btn--primary" href="services.html" id="cta-see-all-services">See all services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Opening hours & locations =================== -->
+    <section class="value-section value-section--teal" id="hours-locations">
+      <div class="value-grid">
+        <div class="value-col">
+          <div class="feature-copy">
+            <h2>Opening Hours</h2>
+            <p>Mon&ndash;Fri: 9:00 AM &ndash; 5:00 PM<br />Saturdays: 10:00 AM &ndash; 6:00 PM<br />Sundays and Public Holidays: Closed</p>
+          </div>
+          <div class="value-mockup">
+            <div class="hours-widget">
+              <div class="hours-widget__days">
+                <div class="hours-widget__day"><span></span>M</div>
+                <div class="hours-widget__day"><span></span>T</div>
+                <div class="hours-widget__day"><span></span>W</div>
+                <div class="hours-widget__day"><span></span>Th</div>
+                <div class="hours-widget__day"><span></span>F</div>
+                <div class="hours-widget__day"><span></span>S</div>
+                <div class="hours-widget__day hours-widget__day--off"><span></span>S</div>
+              </div>
+              <div class="hours-widget__row">Open <span class="hours-widget__time"><b>9:00</b><b>AM</b></span></div>
+              <div class="hours-widget__row">Close <span class="hours-widget__time"><b>5:00</b><b>PM</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="value-col">
+          <div class="feature-copy">
+            <h2>Our Locations</h2>
+            <!--
+              NOTE: both locations in the Figma design share the exact same street
+              address and phone number (742 Enwerem St / 08102334455), only the
+              area name differs (Ikotun vs Oshodi). This looks like placeholder
+              data rather than two real addresses — flagged for the content owner
+              to confirm/replace before launch.
+            -->
+            <p>Drop off your shipments at any of our locations:</p>
+            <ul style="font-family:var(--font-heading); font-size:18px; color:rgba(255,255,255,0.92); padding-left:1.1em; margin:0; list-style:disc;">
+              <li>742 Enwerem St, Ikotun, Lagos, 08102334455</li>
+              <li>742 Enwerem St, Oshodi, Lagos, 08102334455</li>
+            </ul>
+          </div>
+          <div class="value-mockup">
+            <div class="locations-illustration">
+              <img src="assets/img/illustration-boxes-locations.svg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Stats + Footer =================== -->
+    <section class="stats-footer" id="stats-footer">
+      <div class="stats-footer__inner">
+        <div class="stats-row">
+          <h2>We've helped <span class="highlight-underline">720+</span> happy customers ship <span class="highlight-underline">50K+</span> parcels within Nigeria and <span class="highlight-green">beyond</span>.</h2>
+          <div class="stats-rings">
+            <div class="stat-ring stat-ring--gold">
+              <strong>99<sup>%</sup></strong>
+              <span>Customer Satisfaction</span>
+            </div>
+            <div class="stat-ring stat-ring--coral">
+              <strong>99<sup>%</sup></strong>
+              <span>Successful Deliveries</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <span class="footer-brand__mark">Parcelloop</span>
+            <p>Parcelloop &mdash; the smart logistics partner for new age businesses.</p>
+            <div class="footer-socials">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="X (Twitter)">𝕏</a>
+              <a href="#" aria-label="Facebook">f</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#how-it-works">How it works</a></li>
+              <li><a href="about.html#impact">Impact</a></li>
+              <li><a href="#" id="footer-get-started">Get started</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="careers.html">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="help.html">Help center</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; Parcelloop</span>
+          <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
