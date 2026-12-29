@@ -22,10 +22,12 @@ body main a:not(.wp-block-button__link, .btn, .atmo-service, .logo) { text-under
 body .wp-block-button__link.wp-block-button__link, body .btn { font-weight: 600; letter-spacing: 0; text-transform: none; min-height: 52px; padding: 0 28px !important; transition: background-color .15s, color .15s; }
 body .atmo .wp-block-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .atmo .wp-block-button { margin: 0; }
-.wp-block-cover.wp-block-cover .wp-block-button__link { background: var(--atmo-photo-btn, #fff); color: var(--atmo-photo-btn-text, #000); border: 1px solid var(--atmo-photo-btn, #fff); filter: none; }
-.wp-block-cover.wp-block-cover .wp-block-button__link:hover { background: #000; color: #fff; border-color: #fff; }
-.wp-block-cover.wp-block-cover .is-style-outline .wp-block-button__link { background: transparent; color: #fff; border-color: #fff; }
-.wp-block-cover.wp-block-cover .is-style-outline .wp-block-button__link:hover { background: #fff; color: #000; }
+/* Primary and secondary colours come from Customize > Atmosphere: buttons. Pointing at a button swaps its two colours. */
+body:is(body, .editor-styles-wrapper) :is(.wp-block-button__link, .btn, .comment-form .submit, .search-submit, .wp-block-search__button, .thub-signup):hover { background: var(--btn-text); color: var(--btn-bg); border-color: var(--btn-bg); filter: none; }
+body :is(.is-style-outline.is-style-outline .wp-block-button__link.wp-block-button__link.wp-block-button__link, .btn.btn.outline) { background: var(--btn2-bg); color: var(--btn2-text); border: 1px solid var(--btn-outline); }
+body :is(.is-style-outline.is-style-outline .wp-block-button__link.wp-block-button__link.wp-block-button__link, .btn.btn.outline):hover { background: var(--btn2-text); color: var(--btn2-bg); border-color: var(--btn-outline); }
+.wp-block-cover.wp-block-cover .wp-block-button__link:not(:hover) { border-color: var(--atmo-btn-edge); }
+.wp-block-cover.wp-block-cover .is-style-outline.is-style-outline .wp-block-button__link.wp-block-button__link.wp-block-button__link { border-color: var(--atmo-btn2-edge); }
 
 /* ---------- Header: menu left, logo centre, account right ---------- */
 body .thub-announcement { background: var(--ink); color: var(--paper); font-size: 13px; padding: 9px 16px; }
@@ -68,7 +70,7 @@ body .forma-site-header.forma-compact-navigation .forma-menu > li > a { font-siz
 body.atmo-over .atmo-hero { margin-top: calc(-1 * var(--atmo-bar)); }
 body.atmo-over:not(.atmo-stuck) .forma-site-header:not(:has(.links.open)) { background: transparent; color: #fff; }
 body.atmo-over:not(.atmo-stuck) .forma-site-header:not(:has(.links.open)) :is(.logo, .thub-login, .forma-menu > li > a, .submenu-toggle, .forma-nav-toggle) { color: #fff; }
-body.atmo-over:not(.atmo-stuck) .forma-site-header:not(:has(.links.open)) .btn { background: #fff; color: #000; border-color: #fff; }
+body.atmo-over:not(.atmo-stuck) .forma-site-header:not(:has(.links.open)) .thub-signup:not(:hover), body.thub-header-dark .forma-site-header .thub-signup:not(:hover) { border-color: var(--atmo-btn-edge); }
 body.atmo-over:not(.atmo-stuck) .forma-site-header:not(:has(.links.open)) .custom-logo { display: none; }
 body.atmo-over:not(.atmo-stuck) .forma-site-header:not(:has(.links.open)) .atmo-logo-white { display: block !important; height: auto; }
 
@@ -199,7 +201,8 @@ a.atmo-service:hover h3 { text-decoration: underline; text-underline-offset: 4px
 .atmo .thub-contact .wpforms-container { margin: 0 !important; }
 .atmo .thub-contact .wpforms-container .wpforms-field-label { font-size: 15px !important; font-weight: 600 !important; }
 .atmo .thub-contact .wpforms-container :is(input:not([type=checkbox], [type=radio]), textarea, select) { border: 1px solid var(--ink) !important; min-height: 52px; font-size: 16px !important; }
-.atmo .thub-contact .wpforms-container button[type=submit] { min-height: 52px; font-weight: 600 !important; }
+.atmo .thub-contact .wpforms-container button[type=submit] { min-height: 52px; font-weight: 600 !important; border: 1px solid var(--btn-bg) !important; }
+.atmo .thub-contact .wpforms-container button[type=submit]:hover { background: var(--btn-text) !important; color: var(--btn-bg) !important; }
 
 /* Privacy, Terms and other plain pages */
 body .thub-page-hero--simple { position: static; border: 0; background: none; padding: clamp(56px, calc(7 * var(--atmo-vw)), 110px) 0 0; overflow: visible; }

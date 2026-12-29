@@ -50,7 +50,7 @@ function atmosphere_customize( $c ) {
 		'atmosphere',
 		array(
 			'title'       => __( 'Atmosphere: style', 'forma-studio' ),
-			'description' => __( 'Colours, sizes, header and footer are under Lekki: design.', 'forma-studio' ),
+			'description' => __( 'Buttons have their own section below. Colours, sizes, header and footer are under Lekki: design.', 'forma-studio' ),
 			'priority'    => 27,
 		)
 	);
@@ -74,6 +74,71 @@ function atmosphere_customize( $c ) {
 }
 add_action( 'customize_register', 'atmosphere_customize', 50 );
 
+/** Secondary button colours that Lekki has no setting for: id => [ label, default ]. */
+function atmosphere_button_colours() {
+	return array(
+		'atmosphere_btn2_bg'   => array( __( 'Secondary button background', 'forma-studio' ), '#ffffff' ),
+		'atmosphere_btn2_text' => array( __( 'Secondary button text', 'forma-studio' ), '#000000' ),
+	);
+}
+
+function atmosphere_colour( $id ) {
+	$default = atmosphere_button_colours()[ $id ][1];
+	$value   = sanitize_hex_color( (string) get_theme_mod( $id, $default ) );
+	return $value ? $value : $default;
+}
+
+function atmosphere_is_dark( $hex ) {
+	$hex = ltrim( $hex, '#' );
+	$hex = 3 === strlen( $hex ) ? $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2] : $hex;
+	list( $r, $g, $b ) = array_map( 'hexdec', str_split( $hex, 2 ) );
+	return ( 0.299 * $r + 0.587 * $g + 0.114 * $b ) < 70;
+}
+
+/** One place for every button setting. Lekki's own ones move here from its palette and layout sections. */
+function atmosphere_customize_buttons( $c ) {
+	$c->add_section(
+		'atmosphere_buttons',
+		array(
+			'title'       => __( 'Atmosphere: buttons', 'forma-studio' ),
+			'description' => __( 'These colours apply to every button on the site. When someone points at a button, its background and text colours swap. To use a secondary button in a page, select the button and pick the Secondary style.', 'forma-studio' ),
+			'priority'    => 27,
+		)
+	);
+	foreach ( atmosphere_button_colours() as $id => $def ) {
+		$c->add_setting( $id, array( 'default' => $def[1], 'sanitize_callback' => 'sanitize_hex_color' ) );
+		$c->add_control( new WP_Customize_Color_Control( $c, $id, array( 'section' => 'atmosphere_buttons', 'label' => $def[0] ) ) );
+	}
+	$order = array( 'forma_btn_bg', 'forma_btn_text', 'atmosphere_btn2_bg', 'atmosphere_btn2_text', 'forma_btn_outline', 'forma_button_radius' );
+	foreach ( $order as $i => $id ) {
+		$control = $c->get_control( $id );
+		if ( $control ) {
+			$control->section  = 'atmosphere_buttons';
+			$control->priority = 10 + $i;
+		}
+	}
+	$border = $c->get_control( 'forma_btn_outline' );
+	if ( $border ) {
+		$border->label       = __( 'Secondary button border', 'forma-studio' );
+		$border->description = __( 'Shown on plain backgrounds. On photos the edge is chosen automatically so the button stays visible.', 'forma-studio' );
+	}
+}
+add_action( 'customize_register', 'atmosphere_customize_buttons', 50 );
+
+/** The editor calls WordPress's second button style "Outline"; here it is the secondary button. */
+function atmosphere_name_button_style( $metadata ) {
+	if ( isset( $metadata['name'], $metadata['styles'] ) && 'core/button' === $metadata['name'] ) {
+		$names = array( 'fill' => __( 'Primary', 'forma-studio' ), 'outline' => __( 'Secondary', 'forma-studio' ) );
+		foreach ( $metadata['styles'] as $i => $style ) {
+			if ( isset( $names[ $style['name'] ] ) ) {
+				$metadata['styles'][ $i ]['label'] = $names[ $style['name'] ];
+			}
+		}
+	}
+	return $metadata;
+}
+add_filter( 'block_type_metadata', 'atmosphere_name_button_style' );
+
 /** Per-site values as CSS variables, for the site and the editor. */
 function atmosphere_css() {
 	$archivo = atmosphere_option( 'atmosphere_font' );
@@ -87,9 +152,10 @@ function atmosphere_css() {
 	$css .= '--atmo-tracking:' . ( $archivo ? '-.012em' : '-.035em' ) . ';';
 	$css .= '--atmo-caps:' . ( atmosphere_option( 'atmosphere_caps' ) ? 'uppercase' : 'none' ) . ';';
 	$css .= '--atmo-photo:' . ( atmosphere_option( 'atmosphere_mono' ) ? 'grayscale(1)' : 'none' ) . ';';
-	// Buttons on dark photos: plain black buttons turn white, brand-coloured ones stay.
-	$same = strtolower( forma_design_value( 'forma_btn_bg' ) ) === strtolower( forma_design_value( 'forma_ink' ) );
-	$css .= '--atmo-photo-btn:' . ( $same ? '#fff' : 'var(--btn-bg)' ) . ';--atmo-photo-btn-text:' . ( $same ? '#000' : 'var(--btn-text)' ) . ';';
+	$css .= '--btn2-bg:' . atmosphere_colour( 'atmosphere_btn2_bg' ) . ';--btn2-text:' . atmosphere_colour( 'atmosphere_btn2_text' ) . ';';
+	// A dark button on a dark photo or header gets a thin edge in its text colour so its shape stays visible.
+	$css .= '--atmo-btn-edge:' . ( atmosphere_is_dark( forma_design_value( 'forma_btn_bg' ) ) ? 'var(--btn-text)' : 'var(--btn-bg)' ) . ';';
+	$css .= '--atmo-btn2-edge:' . ( atmosphere_is_dark( atmosphere_colour( 'atmosphere_btn2_bg' ) ) ? 'var(--btn2-text)' : 'var(--btn2-bg)' ) . ';';
 	return $css . '}';
 }
 
