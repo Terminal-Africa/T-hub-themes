@@ -37,4 +37,4 @@ They resolve to app.<site domain> with the right path.
 
 - All interface text and Customizer labels are in English (Forma shipped in Italian). The text domain is still `forma-studio`.
 - WooCommerce and blog layouts from Forma are kept but are not part of the T-Hub setup.
-- The block pattern "T-Hub landing" is available in the editor for rebuilding the home page.
+- Every section is a block pattern under "T-Hub sections", and whole pages are under "T-Hub full pages". Both are cut from the layouts in `patterns/`. A child theme lists its own sections with the `thub_lekki_section_patterns` filter (see `inc/sections.php`).

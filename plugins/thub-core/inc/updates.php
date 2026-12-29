@@ -179,6 +179,11 @@ add_filter( 'pre_set_site_transient_update_themes', function ( $transient ) {
 	return $transient;
 } );
 
+/** T-Hub Core's icon on the Updates screen. */
+function thub_updates_icons() {
+	return array( 'svg' => plugins_url( 'assets/icon.svg', THUB_CORE_DIR . 'thub-core.php' ) );
+}
+
 /** Plugins: WordPress asks this for every plugin whose Update URI is on github.com. */
 add_filter( 'update_plugins_github.com', function ( $update, $plugin_data, $plugin_file ) {
 	if ( 'https://github.com/' . THUB_UPDATES_REPO !== $plugin_data['UpdateURI'] ) {
@@ -193,6 +198,7 @@ add_filter( 'update_plugins_github.com', function ( $update, $plugin_data, $plug
 				'package'      => $package['package'],
 				'requires'     => $package['requires'],
 				'requires_php' => $package['requires_php'],
+				'icons'        => 'thub-core' === $package['slug'] ? thub_updates_icons() : array(),
 			);
 		}
 	}
@@ -248,6 +254,7 @@ add_filter( 'plugins_api', function ( $result, $action, $args ) {
 				'requires'      => $package['requires'],
 				'requires_php'  => $package['requires_php'],
 				'download_link' => $package['package'],
+				'icons'         => thub_updates_icons(),
 				'sections'      => array( 'changelog' => thub_updates_notes_html( 'thub-core' ) ),
 			);
 		}
