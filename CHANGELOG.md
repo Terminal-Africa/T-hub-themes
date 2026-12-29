@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- thub-core 1.3.0: sites on a T-Hub theme with no services get six ready-written ones (International shipping, Local delivery, Imports, Customs clearance, Packaging, Shipping advice) on the next wp-admin visit. Edit or delete them under Services; deleted ones don't come back. Sites that already have services are not touched.
+- lekki 1.9.3: the "No services yet" message only shows in the page editor, never on the site, even when you're logged in.
 - thub-core 1.2.0: theme and plugin updates come from GitHub. When a new version is merged to main, it appears in Network Admin > Updates, with release notes and optional auto-updates. No more zip uploads after this one. Shows a warning in Network Admin if GitHub can't be reached.
 - lekki 1.9.2 and bole 2.2.1: marked as updated from GitHub, so WordPress never offers a same-named theme from wordpress.org. No visual change.
 
