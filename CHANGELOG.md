@@ -2,7 +2,9 @@
 
 ## 2026-12-29
 
-- bole 2.3.0: new "Why choose us" section for the home page, with the same kind of layout as Testimonials. Appearance > Customize > Bole: home page sections has a switch for each, so a site can show one, both or neither. Existing home pages get the section on the next wp-admin visit, switched off, so it only appears when you turn it on. Also evens out the spacing between the Testimonials cards.
+- lekki 1.9.4: Home, About, Services, Contact and FAQ now open at full width in the page editor, with the same side spacing as the site. Works for Lekki and themes built on it. The value cards on About line up, and the theme has its own thumbnail.
+- thub-core 1.3.1: has its own icon on the Updates screen.
+- bole 2.3.0: new "Why choose us" section for the home page, with the same kind of layout as Testimonials. Appearance > Customize > Bole: home page sections has a switch for each, so a site can show one, both or neither. Existing home pages get the section on the next wp-admin visit, switched off, so it only appears when you turn it on. Also lines up the cards in Our vision and mission, How it works and Testimonials, and gives Bole its own thumbnail.
 - thub-core 1.3.0: sites on a T-Hub theme with no services get six ready-written ones (International shipping, Local delivery, Imports, Customs clearance, Packaging, Shipping advice) on the next wp-admin visit. Edit or delete them under Services; deleted ones don't come back. Sites that already have services are not touched.
 - lekki 1.9.3: the "No services yet" message only shows in the page editor, never on the site, even when you're logged in.
 - thub-core 1.2.0: theme and plugin updates come from GitHub. When a new version is merged to main, it appears in Network Admin > Updates, with release notes and optional auto-updates. No more zip uploads after this one. Shows a warning in Network Admin if GitHub can't be reached.

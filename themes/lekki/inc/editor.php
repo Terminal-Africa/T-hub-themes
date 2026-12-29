@@ -14,13 +14,22 @@ function thub_lekki_editor_styles() {
 add_action( 'after_setup_theme', 'thub_lekki_editor_styles', 20 );
 
 /** Customizer colours, fonts and sizes in the editor too. */
-function thub_lekki_editor_settings( $settings ) {
+function thub_lekki_editor_settings( $settings, $context ) {
 	if ( function_exists( 'forma_design_css' ) ) {
 		$settings['styles'][] = array( 'css' => forma_design_css() );
 	}
+	// Pages on the landing template are full width on the site, so edit them that
+	// way. WordPress otherwise squeezes every block into theme.json's 800px text
+	// column, and its own admin styles change the margins of .wrap.
+	if ( ! empty( $context->post ) && 'template-landing.php' === get_page_template_slug( $context->post ) ) {
+		$settings['styles'][] = array(
+			'css' => '.is-root-container > * { max-width: none !important; }'
+				. '.is-root-container .wrap:not(.bole-cta) { max-width: 1420px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 5% !important; padding-right: 5% !important; }',
+		);
+	}
 	return $settings;
 }
-add_filter( 'block_editor_settings_all', 'thub_lekki_editor_settings' );
+add_filter( 'block_editor_settings_all', 'thub_lekki_editor_settings', 10, 2 );
 
 function thub_lekki_editor_assets() {
 	if ( function_exists( 'forma_design_fonts' ) ) {
