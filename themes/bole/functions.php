@@ -43,3 +43,5 @@ function bole_editor_styles() {
 	add_editor_style( 'assets/bole.css' );
 }
 add_action( 'after_setup_theme', 'bole_editor_styles', 30 );
+
+require_once __DIR__ . '/inc/home-sections.php';
