@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_stylesheet_directory() . '/inc/design.php';
+require_once get_stylesheet_directory() . '/inc/photos.php';
 require_once get_stylesheet_directory() . '/inc/services.php';
 require_once get_stylesheet_directory() . '/inc/sections.php';
 require_once get_stylesheet_directory() . '/inc/switching.php';

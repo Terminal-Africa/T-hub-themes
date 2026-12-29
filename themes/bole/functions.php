@@ -45,6 +45,7 @@ function bole_editor_styles() {
 add_action( 'after_setup_theme', 'bole_editor_styles', 30 );
 
 require_once __DIR__ . '/inc/home-sections.php';
+require_once __DIR__ . '/inc/photos.php';
 
 /** Bole's sections in the editor's pattern list: title, layout file, and text found only in that section. */
 function bole_sections() {

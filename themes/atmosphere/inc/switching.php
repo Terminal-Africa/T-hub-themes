@@ -28,8 +28,9 @@ function atmosphere_main_pages() {
 	);
 }
 
-/** Same text apart from spacing, and from the -- that WordPress rewrites when it saves a page. */
+/** Same text apart from spacing, the -- that WordPress rewrites when it saves a page, and the site address in theme photos. */
 function atmosphere_normalise( $html ) {
+	$html = preg_replace( '#https?://[^\s"\'<>()\\\\]+?(/themes/(?:atmosphere|bole|lekki)/assets/)#', '$1', (string) $html );
 	return preg_replace( '/\s+/', '', str_replace( '\u002d', '-', (string) $html ) );
 }
 
