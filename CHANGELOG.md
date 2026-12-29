@@ -4,6 +4,7 @@
 
 - thub-core 1.3.0: sites on a T-Hub theme with no services get six ready-written ones (International shipping, Local delivery, Imports, Customs clearance, Packaging, Shipping advice) on the next wp-admin visit. Edit or delete them under Services; deleted ones don't come back. Sites that already have services are not touched.
 - lekki 1.9.3: the "No services yet" message only shows in the page editor, never on the site, even when you're logged in.
+- atmosphere 1.0.0: new black and white theme. Full-width photos, very large condensed headlines, square edges, a see-through header on the home page and a services row that scrolls sideways. Has its own Home, About, Services, Contact, FAQ and 404 layouts, and its own black and white images that each site can replace. Colour photos show in black and white unless that is turned off in Customize > Atmosphere: style. A service can have its own picture (Featured image). Built on Lekki, so Lekki must be installed.
 - thub-core 1.2.0: theme and plugin updates come from GitHub. When a new version is merged to main, it appears in Network Admin > Updates, with release notes and optional auto-updates. No more zip uploads after this one. Shows a warning in Network Admin if GitHub can't be reached.
 - lekki 1.9.2 and bole 2.2.1: marked as updated from GitHub, so WordPress never offers a same-named theme from wordpress.org. No visual change.
 
