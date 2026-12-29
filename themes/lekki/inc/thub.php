@@ -179,7 +179,8 @@ function thub_lekki_services_shortcode( $atts = array() ) {
 	$compact  = ! empty( $atts['compact'] ) && 'false' !== $atts['compact'];
 	$services = thub_lekki_services();
 	if ( ! $services ) {
-		return current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'No services yet. Add them under Services > Add New.', 'forma-studio' ) . '</p>' : '';
+		// Only in the block editor's preview (a REST request), never on the site itself.
+		return defined( 'REST_REQUEST' ) && REST_REQUEST && current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'No services yet. Add them under Services > Add New.', 'forma-studio' ) . '</p>' : '';
 	}
 	if ( $compact ) {
 		$page = get_page_by_path( 'services' );
