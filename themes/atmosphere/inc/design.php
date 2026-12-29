@@ -150,6 +150,7 @@ function atmosphere_css() {
 	$css .= '--atmo-display:' . ( forma_design_value( 'forma_heading_size' ) * ( $archivo ? 2 : 1 ) ) . 'px;';
 	$css .= '--atmo-fluid:' . ( $archivo ? '13.2' : '8' ) . ';--atmo-scale:' . ( $archivo ? '1' : '.7' ) . ';';
 	$css .= '--atmo-tracking:' . ( $archivo ? '-.012em' : '-.035em' ) . ';';
+	$css .= '--atmo-site:' . (int) forma_design_value( 'forma_site_width' ) . 'px;';
 	$css .= '--atmo-caps:' . ( atmosphere_option( 'atmosphere_caps' ) ? 'uppercase' : 'none' ) . ';';
 	$css .= '--atmo-photo:' . ( atmosphere_option( 'atmosphere_mono' ) ? 'grayscale(1)' : 'none' ) . ';';
 	$css .= '--btn2-bg:' . atmosphere_colour( 'atmosphere_btn2_bg' ) . ';--btn2-text:' . atmosphere_colour( 'atmosphere_btn2_text' ) . ';';
@@ -184,15 +185,13 @@ add_filter( 'block_editor_settings_all', 'atmosphere_editor_settings', 20 );
 
 /** True when this page opens with the full-height photo and the header can sit on it. */
 function atmosphere_has_overlay() {
-	if ( ! atmosphere_option( 'atmosphere_overlay' ) || ! is_page() || post_password_required() ) {
+	if ( ! atmosphere_option( 'atmosphere_overlay' ) ) {
 		return false;
 	}
 	if ( has_custom_logo() && ! get_theme_mod( 'atmosphere_white_logo' ) ) {
 		return false;
 	}
-	$content = ltrim( (string) get_post_field( 'post_content', get_queried_object_id() ) );
-	$first   = substr( $content, 0, (int) strpos( $content, '-->' ) );
-	return 0 === strpos( $first, '<!-- wp:cover' ) && false !== strpos( $first, 'atmo-hero' );
+	return false !== strpos( atmosphere_first_section(), 'atmo-hero' );
 }
 
 function atmosphere_body_class( $classes ) {
