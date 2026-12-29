@@ -174,6 +174,10 @@ add_action( 'after_setup_theme', 'atmosphere_editor_styles', 30 );
 
 function atmosphere_editor_settings( $settings ) {
 	$settings['styles'][] = array( 'css' => atmosphere_css() );
+	// Same section width and side space as on the site. Lekki sets its own for the editor, so this has to be more specific.
+	$settings['styles'][] = array(
+		'css' => '.is-root-container.is-root-container .atmo.wrap.wrap{max-width:' . (int) forma_design_value( 'forma_site_width' ) . 'px !important;margin-left:auto !important;margin-right:auto !important;padding-left:var(--atmo-edge) !important;padding-right:var(--atmo-edge) !important;}',
+	);
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', 'atmosphere_editor_settings', 20 );
