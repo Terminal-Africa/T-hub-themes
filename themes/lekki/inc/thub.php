@@ -285,14 +285,14 @@ function thub_lekki_pattern_file( $name ) {
 }
 function thub_lekki_patterns() {
 	foreach ( array( 'page-about' => __( 'T-Hub About page', 'forma-studio' ), 'page-services' => __( 'T-Hub Services page', 'forma-studio' ), 'page-contact' => __( 'T-Hub Contact page', 'forma-studio' ), 'page-faq' => __( 'T-Hub FAQ page', 'forma-studio' ) ) as $name => $title ) {
-		register_block_pattern( 'thub/lekki-' . $name, array( 'title' => $title, 'categories' => array( 'featured' ), 'content' => thub_lekki_pattern_file( $name ) ) );
+		register_block_pattern( 'thub/lekki-' . $name, array( 'title' => $title, 'categories' => array( 'thub-pages' ), 'content' => thub_lekki_pattern_file( $name ) ) );
 	}
 	register_block_pattern(
 		'thub/lekki-landing',
 		array(
 			'title'       => __( 'T-Hub logistics landing', 'forma-studio' ),
 			'description' => __( 'Hero, about, services, how it works and contact, wired to Site Settings.', 'forma-studio' ),
-			'categories'  => array( 'featured' ),
+			'categories'  => array( 'thub-pages' ),
 			'content'     => thub_lekki_landing_content(),
 		)
 	);

@@ -63,7 +63,7 @@ add_action( 'customize_register', 'forma_studio_fields' );
 
 require_once get_template_directory().'/inc/shop.php';
 
-function forma_landing_pattern(){register_block_pattern('forma/landing-completa',array('title'=>__('Complete Forma landing page','forma-studio'),'description'=>__('Cover, introduction, services, approach and contact details. All sections are editable.','forma-studio'),'categories'=>array('featured'),'content'=>forma_landing_pattern_content()));}
+function forma_landing_pattern(){register_block_pattern('forma/landing-completa',array('title'=>__('Complete Forma landing page','forma-studio'),'description'=>__('Cover, introduction, services, approach and contact details. All sections are editable.','forma-studio'),'categories'=>array('thub-pages'),'content'=>forma_landing_pattern_content()));}
 add_action('init','forma_landing_pattern');
 
 require_once get_template_directory().'/inc/welcome.php';
@@ -82,4 +82,5 @@ function forma_landing_pattern_content(){
  return file_get_contents(get_template_directory().'/patterns/'.$file);
 }
 require_once get_template_directory().'/inc/thub.php';
+require_once get_template_directory().'/inc/sections.php';
 require_once get_template_directory().'/inc/editor.php';
