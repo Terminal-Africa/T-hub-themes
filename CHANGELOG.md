@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+- thub-core 1.2.0: theme and plugin updates come from GitHub. When a new version is merged to main, it appears in Network Admin > Updates, with release notes and optional auto-updates. No more zip uploads after this one. Shows a warning in Network Admin if GitHub can't be reached.
+- lekki 1.9.2 and bole 2.2.1: marked as updated from GitHub, so WordPress never offers a same-named theme from wordpress.org. No visual change.
+
 ## 2026-12-21
 
 - lekki 1.9.1: Appearance > Menus has a "T-Hub app links" box with Track a package, Get a quote, Book a shipment, Log in and Sign up. Each points to the site's app (app.<domain>) automatically.

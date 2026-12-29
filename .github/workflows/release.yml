@@ -1,0 +1,47 @@
+# On every merge to main: if any theme or plugin version went up, publish a
+# release with all the zips and updates.json. T-Hub Core on the network reads
+# the latest release and offers the new versions in Network Admin > Updates.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build zips and updates.json
+        env:
+          RUN: ${{ github.run_number }}
+        run: |
+          find themes plugins bin -name '*.php' -print0 | xargs -0 -n1 php -l
+          bin/build.sh
+          echo "TAG=release-$(date -u +%Y.%m.%d)-$RUN" >> "$GITHUB_ENV"
+      - name: Publish if a version changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          php bin/make-manifest.php "$TAG" > dist/updates.json
+          versions() { jq -r '.packages[] | "\(.slug) \(.version)"' "$1" | sort; }
+          mkdir -p previous
+          # No release yet is fine. Any other failure to read the last one stops here.
+          if [ "$(gh release list --limit 1 --json tagName --jq length)" != 0 ]; then
+            gh release download --pattern updates.json --dir previous
+            if [ "$(versions previous/updates.json)" = "$(versions dist/updates.json)" ]; then
+              echo "No version changed, nothing to release."
+              exit 0
+            fi
+          fi
+          jq -r '.packages[] | "**\(.name) \(.version)**\n" + ([.notes[] | "- " + .] | join("\n")) + "\n"' dist/updates.json > notes.md
+          gh release create "$TAG" dist/*.zip dist/updates.json --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md --latest
