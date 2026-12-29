@@ -85,14 +85,6 @@ function bole_why_section() {
 	return ( false === $start || false === $end ) ? '' : substr( $layout, $start, $end - $start );
 }
 
-// To put the section back after deleting it from the page.
-add_action(
-	'init',
-	static function () {
-		register_block_pattern( 'bole/why-choose-us', array( 'title' => __( 'Why choose us', 'forma-studio' ), 'categories' => array( 'featured' ), 'content' => bole_why_section() ) );
-	}
-);
-
 /**
  * Home pages made before Bole 2.3 get the section above Testimonials, once.
  * It is switched off by default, so the site looks the same until it's turned on.

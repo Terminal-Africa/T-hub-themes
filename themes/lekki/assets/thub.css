@@ -211,6 +211,15 @@ body footer p, body .footerlinks, body .thub-footer-cols { font-size: 14px; }
 .thub-contact .wpforms-container input:not([type=checkbox]):not([type=radio]), .thub-contact .wpforms-container textarea, .thub-contact .wpforms-container select { border: 1px solid var(--line) !important; border-radius: min(var(--forma-card-radius, 8px), 12px) !important; background: var(--paper) !important; padding: 12px 14px !important; font: inherit; color: var(--ink); max-width: 100% !important; }
 .thub-contact .wpforms-container button[type=submit] { background: var(--btn-bg, var(--ink)) !important; color: var(--btn-text, var(--paper)) !important; border: 0 !important; border-radius: var(--forma-button-radius, 0) !important; min-height: 48px; padding: 0 28px !important; font-size: 15px !important; }
 
+/* Ordinary pages with T-Hub sections: sections full width, everything else in the text column. */
+.thub-sections > :not(.wrap, .atmo, .alignfull, [class*="bole-"], [class*="thub-"], [class*="forma-"]) { width: 90%; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+.thub-sections > .alignwide:not(.wrap, .atmo, [class*="bole-"], [class*="thub-"], [class*="forma-"]) { max-width: 1100px; }
+.thub-sections > :is(p, ul, ol):not([class]) { margin-top: 25px; margin-bottom: 25px; }
+.thub-sections > :is(h2, h3).wp-block-heading { margin-top: 45px; margin-bottom: 20px; }
+.thub-sections > p:not([class]) a { text-decoration: underline; text-underline-offset: 3px; }
+.thub-sections > :is(.thub-services, .thub-contact, .thub-legal) { width: 90%; max-width: 1278px; margin-left: auto; margin-right: auto; }
+.thub-sections > .thub-legal { max-width: 760px; }
+
 /* Legal */
 .thub-legal { max-width: 760px; }
 .thub-legal h2 { font-size: 24px !important; letter-spacing: -.02em; margin: 0 0 14px !important; }

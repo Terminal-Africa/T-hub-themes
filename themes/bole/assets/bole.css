@@ -55,7 +55,7 @@ body .bole-hero .is-style-outline .wp-block-button__link:hover, body .bole-cta .
 .bole-about { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
 .bole-about__media { position: relative; }
 .bole-about__img, .bole-about__img img { width: 100%; border-radius: var(--forma-card-radius, 16px); display: block; aspect-ratio: 8 / 9; object-fit: cover; }
-.bole-badge, body .forma-landing p.bole-badge { position: absolute; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-size: 14px !important; font-weight: 700; color: #fff; box-shadow: var(--bole-shadow); }
+.bole-badge, body .forma-landing p.bole-badge { position: absolute !important; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-size: 14px !important; font-weight: 700; color: #fff; box-shadow: var(--bole-shadow); }
 .bole-badge::before { content: ''; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5 6 12.5 14 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5 6 12.5 14 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
 .bole-badge--top { top: 22px; right: 22px; background: var(--lime); }
 .bole-badge--bottom { bottom: 22px; left: 22px; background: var(--ink); }

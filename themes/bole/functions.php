@@ -45,3 +45,23 @@ function bole_editor_styles() {
 add_action( 'after_setup_theme', 'bole_editor_styles', 30 );
 
 require_once __DIR__ . '/inc/home-sections.php';
+
+/** Bole's sections in the editor's pattern list: title, layout file, and text found only in that section. */
+function bole_sections() {
+	return array(
+		'hero'            => array( __( 'Hero', 'forma-studio' ), 'landing-thub', '"bole-hero"' ),
+		'page-title'      => array( __( 'Page title', 'forma-studio' ), 'page-about', '"bole-banner"' ),
+		'about-us'        => array( __( 'About us', 'forma-studio' ), 'landing-thub', 'bole-dark-card' ),
+		'our-story'       => array( __( 'Our story', 'forma-studio' ), 'page-about', 'bole-dark-card' ),
+		'services'        => array( __( 'Services', 'forma-studio' ), 'landing-thub', 'wp:thub/services' ),
+		'services-full'   => array( __( 'Services (full list)', 'forma-studio' ), 'page-services', 'wp:thub/services' ),
+		'how-it-works'    => array( __( 'How it works', 'forma-studio' ), 'landing-thub', 'bole-steps' ),
+		'why-choose-us'   => array( __( 'Why choose us', 'forma-studio' ), 'landing-thub', 'bole-why"' ),
+		'testimonials'    => array( __( 'Testimonials', 'forma-studio' ), 'landing-thub', 'bole-feature__name' ),
+		'questions'       => array( __( 'Questions', 'forma-studio' ), 'landing-thub', 'bole-faq__list' ),
+		'questions-topic' => array( __( 'Questions on one topic', 'forma-studio' ), 'page-faq', 'bole-faq__list' ),
+		'contact'         => array( __( 'Contact', 'forma-studio' ), 'page-contact', 'wp:thub/contact' ),
+		'call-to-action'  => array( __( 'Call to action', 'forma-studio' ), 'page-about', 'bole-cta wrap' ),
+	);
+}
+add_filter( 'thub_lekki_section_patterns', 'bole_sections' );

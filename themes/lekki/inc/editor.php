@@ -18,12 +18,16 @@ function thub_lekki_editor_settings( $settings, $context ) {
 	if ( function_exists( 'forma_design_css' ) ) {
 		$settings['styles'][] = array( 'css' => forma_design_css() );
 	}
-	// Pages on the landing template are full width on the site, so edit them that
-	// way. WordPress otherwise squeezes every block into theme.json's 800px text
-	// column, and its own admin styles change the margins of .wrap.
-	if ( ! empty( $context->post ) && 'template-landing.php' === get_page_template_slug( $context->post ) ) {
+	// Pages are full width on the site, so edit them that way. WordPress
+	// otherwise squeezes every block into theme.json's 800px text column, and
+	// its own admin styles change the margins of .wrap. On ordinary pages only
+	// the T-Hub sections are full width; text stays in the column.
+	if ( ! empty( $context->post ) && 'page' === $context->post->post_type ) {
+		$wide = 'template-landing.php' === get_page_template_slug( $context->post )
+			? '.is-root-container > *'
+			: '.is-root-container > :is(.wrap, .atmo, [class*="bole-"], [class*="thub-"], [class*="forma-landing"])';
 		$settings['styles'][] = array(
-			'css' => '.is-root-container > * { max-width: none !important; }'
+			'css' => $wide . ' { max-width: none !important; }'
 				. '.is-root-container .wrap:not(.bole-cta) { max-width: 1420px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 5% !important; padding-right: 5% !important; }',
 		);
 	}
