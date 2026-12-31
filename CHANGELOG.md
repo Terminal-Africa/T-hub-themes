@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- apapa 1.0.0: new green theme with lime accents. A dark hero with three sliding headlines (arrows, dots and a pause button), a services grid with one large card, numbered "Who we help" rows, a three-step "How it works" card, latest posts, and a dark footer. Has its own Home, About, Services, Contact, FAQ and 404 layouts, with ready-written text to edit. All 19 sections can be added to any page from + > Patterns > T-Hub sections. Colours, the header button, the top bar, search, Log in, button arrows and the sliding are under Customize > Apapa: style. The Contact page shows a Google map of the office address in Site Settings, and hides that section without one. The two pictures are neutral placeholders each site can replace. Built on Lekki, so Lekki must be installed.
+
 ## 2026-12-29
 
 - lekki 1.9.4: Home, About, Services, Contact and FAQ now open at full width in the page editor, with the same side spacing as the site. Works for Lekki and themes built on it. Every section of the page layouts can now be added to any page: in the editor, + > Patterns > T-Hub sections (whole pages are under T-Hub full pages). Sections show at full width on ordinary pages too, and a page that starts with a Hero or Page title section uses that instead of the automatic title. The value cards on About line up, and the theme has its own thumbnail.

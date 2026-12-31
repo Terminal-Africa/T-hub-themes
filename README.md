@@ -6,6 +6,7 @@ WordPress themes and the shared core plugin for T-Hub customer sites on the Term
 | --- | --- | --- |
 | `themes/bole/` | Bole: its own layouts and look (photo hero, navy and orange, Plus Jakarta Sans). A child theme of Lekki, so Lekki must be installed too. Layout inspired by Roofing Maintenance Company by ScintillawpThemes (GPL) | Network Admin > Themes |
 | `themes/atmosphere/` | Atmosphere: black and white, minimalist, with full-width photos and very large condensed headlines (Archivo). A child theme of Lekki, so Lekki must be installed too | Network Admin > Themes |
+| `themes/apapa/` | Apapa: green with lime accents, a dark hero with sliding headlines, rounded cards and a services grid with one large card. A child theme of Lekki, so Lekki must be installed too | Network Admin > Themes |
 | `themes/lekki/` | Lekki, the main theme: editable pages, T-Hub blocks, Customizer design settings. Based on Forma Studio | Network Admin > Themes |
 | `plugins/thub-core/` | T-Hub Core: Site Settings page, Services, shared legal text | Network Admin > Plugins |
 
@@ -33,17 +34,17 @@ Only needed for the first install of a theme or plugin.
 bin/build.sh
 ```
 
-This writes `dist/atmosphere-<version>.zip`, `dist/bole-<version>.zip`, `dist/lekki-<version>.zip` and `dist/thub-core-<version>.zip`.
+This writes `dist/apapa-<version>.zip`, `dist/atmosphere-<version>.zip`, `dist/bole-<version>.zip`, `dist/lekki-<version>.zip` and `dist/thub-core-<version>.zip`.
 
 ## Install on the network (once)
 
 1. Network Admin > Plugins: make sure ACF Pro is network-activated.
 2. Network Admin > Plugins > Add New > Upload: upload `thub-core-<version>.zip`, then **Network Activate**.
-3. Network Admin > Themes > Add New > Upload: upload `lekki-<version>.zip`, `bole-<version>.zip` and `atmosphere-<version>.zip`, then **Network Enable** them (not activate). Bole and Atmosphere need Lekki installed.
+3. Network Admin > Themes > Add New > Upload: upload `lekki-<version>.zip`, `bole-<version>.zip`, `atmosphere-<version>.zip` and `apapa-<version>.zip`, then **Network Enable** them (not activate). Bole, Atmosphere and Apapa need Lekki installed.
 
 ## Set up a customer site
 
-1. Appearance > Themes: activate **Lekki**, **Bole** or **Atmosphere**. Starter pages and the main menu are created automatically.
+1. Appearance > Themes: activate **Lekki**, **Bole**, **Atmosphere** or **Apapa**. Starter pages and the main menu are created automatically.
 2. Site Settings: fill in contact details, the WPForms shortcode and the legal details. The app address is worked out automatically as `app.<site domain>`; only set **App URL** to override it.
 3. Appearance > Customize > Lekki: design: colours, button colours, fonts, sizes, corner radius, header and footer. Site Identity: upload the logo.
 4. Edit page text directly in the page editor. Services are edited under Services; contact details and legal details in Site Settings.
